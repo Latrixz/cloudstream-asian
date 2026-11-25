@@ -1,0 +1,1748 @@
+[
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Aigua.png",
+        "fileHash": "sha256-c34ef2d6687be9039e6f25ba9c2aea81d5eb777f5bd237715e404e7ea29de5b6",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 229974,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama",
+            "Documentary"
+        ],
+        "version": 14,
+        "internalName": "Aigua",
+        "description": "\u7231\u74dcTV Aigua\uff08\u539f\u74dc\u5b50TV\uff09\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u548c\u7eaa\u5f55\u7247\uff0c1080P \u65e0\u5e7f\u544a / Chinese movies, dramas, variety shows, anime and documentaries in ad-free 1080p",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Aigua.cs3",
+        "name": "Aigua"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/AniKoto.png",
+        "fileHash": "sha256-1186f1ae185588a863480fe0a47a97ed63231181cab4c09c8de863f61f703420",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 248200,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 13,
+        "internalName": "AniKoto",
+        "description": "AniKoto (anikototv.bz): anime and anime movies with English sub and dub, plus subtitles in several languages",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/AniKoto.cs3",
+        "name": "AniKoto"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Animenosub.png",
+        "fileHash": "sha256-8293abc01e6a1d10bf64295ce03933033221878418f283a1fbe533c4c8109603",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 281293,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 7,
+        "internalName": "Animenosub",
+        "description": "Animenosub (animenosub.to): anime series and movies with English sub, English dub and raw, English dub listed first",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Animenosub.cs3",
+        "name": "Animenosub"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Animepahe.png",
+        "fileHash": "sha256-f81c29bb9f7dacdb94eba23a31faaf1cb5ec0abc8b416cff000fc854b07e7786",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 278350,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 7,
+        "internalName": "Animepahe",
+        "description": "Animepahe (animepahe.ch): anime series and movies with English sub and some English dubs",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Animepahe.cs3",
+        "name": "Animepahe"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/AnimeSuge.png",
+        "fileHash": "sha256-1464070f38d8a79c308985a9865164bb64af0bc5d6033d30929d5a2688b15f18",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 248192,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 13,
+        "internalName": "AnimeSuge",
+        "description": "AnimeSuge (animesuge.cz): anime and anime movies with English sub and dub, plus subtitles in several languages",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/AnimeSuge.cs3",
+        "name": "AnimeSuge"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Anizone.png",
+        "fileHash": "sha256-6fa33e748e167c156a5731c84887e7d1847fbb7b4233eaca2648a6930c4c3bdd",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 227313,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 5,
+        "internalName": "Anizone",
+        "description": "AniZone (anizone.to): anime with many audio tracks in one stream (Japanese, English, Spanish, French, German, Arabic, Filipino and more: switch the audio track) and subtitles in dozens of languages",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Anizone.cs3",
+        "name": "Anizone"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/logo-512.png",
+        "fileHash": "sha256-9b9f67617b0b8f1bc3215bc2f22c5f127910e9bbeed942187bca69bff9825bb3",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 256098,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama",
+            "Live"
+        ],
+        "version": 19,
+        "internalName": "AsianHome",
+        "description": "One home screen with your favourite rows from all your sources, search across them, and a source status check",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/AsianHome.cs3",
+        "name": "AsianHome"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Chartdrama.png",
+        "fileHash": "sha256-ee207585043b8aedeb1e1360232848df35df3bad5a6867badb2eb9b72ed06e85",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 233869,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 9,
+        "internalName": "Chartdrama",
+        "description": "Short dramas from ReelShort, DramaBox, GoodShort, ShortMax and 40 more apps",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Chartdrama.cs3",
+        "name": "Chartdrama"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Cilixiong.png",
+        "fileHash": "sha256-372a21f26390cddc519029256fe947f3af84f9edb45dc87f0471a52ab0d6be91",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 226323,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 11,
+        "internalName": "Cilixiong",
+        "description": "\u78c1\u529b\u718a Cilixiong\uff1a\u8c46\u74e3\u9ad8\u5206\u7535\u5f71\u548c\u5267\u96c6\uff0c\u7535\u5f71\u53ef\u5728\u7ebf\u64ad\u653e\uff0c\u5e76\u9644\u78c1\u529b\u94fe\u63a5\uff08\u5267\u96c6\u4ec5\u7b2c\u4e00\u96c6\u5728\u7ebf\u9884\u89c8\uff0c\u5176\u4f59\u7528\u78c1\u529b\u4e0b\u8f7d\u64ad\u653e\uff09 / Highly rated movies and series: movies stream online, plus magnet links (series stream episode 1 only; whole seasons as magnets)",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Cilixiong.cs3",
+        "name": "Cilixiong"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Cinejoy.png",
+        "fileHash": "sha256-6e4a348d4ee51b210e52df02754360e3e9d26fd1eaa405367ea190dd52bb867f",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 236519,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 10,
+        "internalName": "Cinejoy",
+        "description": "Cinejoy (cinejoy.pk): English movies and TV series from the TMDB catalogue, streamed in up to 4K HDR, with curated lists and subtitles in dozens of languages",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Cinejoy.cs3",
+        "name": "Cinejoy"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Crackle.png",
+        "fileHash": "sha256-3ff4914e64b1e9a8bf5c44ba6d370ade85663ad48d2c1904aaa07bfcf820fbdd",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 230606,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 19,
+        "internalName": "Crackle",
+        "description": "Crackle (crackle.beauty): movies and TV series from the TMDB catalogue, streamed via VixSrc",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Crackle.cs3",
+        "name": "Crackle"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Csxyy.png",
+        "fileHash": "sha256-13c9f9fb1780b30a3e27a57fa854e7a6eaf8fc77b03941a6872af598052ab602",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 232571,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama"
+        ],
+        "version": 11,
+        "internalName": "Csxyy",
+        "description": "CN\u5f71\u9662 Csxyy\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u548c\u77ed\u5267\uff0c\u81ea\u52a8\u53bb\u9664\u63d2\u64ad\u5e7f\u544a / Chinese movies, dramas, variety shows, anime and short dramas, with spliced-in ads removed",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Csxyy.cs3",
+        "name": "Csxyy"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Darkvod.png",
+        "fileHash": "sha256-905366bc72a2579d2283238bd923691da3be29fb717d6b95608402921d0fdceb",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 245912,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama"
+        ],
+        "version": 11,
+        "internalName": "Darkvod",
+        "description": "\u9ed1\u591c\u5f71\u9662 Darkvod\uff1a\u7535\u5f71\u3001\u8fde\u7eed\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u548c\u723d\u6587\u77ed\u5267\uff0c\u591a\u6761\u7ebf\u8def\uff0c\u81ea\u52a8\u53bb\u9664\u63d2\u64ad\u5e7f\u544a / Chinese movies, dramas, variety shows, anime and short dramas from several servers, with spliced-in ads removed",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Darkvod.cs3",
+        "name": "Darkvod"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Ddys.png",
+        "fileHash": "sha256-c648accae19ade4727ba63ac5ea1bc7668603f874a2fb4b0feab5615f012a83a",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 221895,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime"
+        ],
+        "version": 18,
+        "internalName": "Ddys",
+        "description": "\u4f4e\u7aef\u5f71\u89c6 ddys\uff1a\u7535\u5f71\u3001\u5267\u96c6\u3001\u7efc\u827a\u548c\u52a8\u6f2b\uff08\u9700\u901a\u8fc7 Cloudflare \u9a8c\u8bc1\uff09",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Ddys.cs3",
+        "name": "Ddys"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dm233.png",
+        "fileHash": "sha256-c1c7e1e4abccdd5e7efaf57675fac6e98e0cfa3af9b8355a6e51aa02a31b95d7",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 244703,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie"
+        ],
+        "version": 10,
+        "internalName": "Dm233",
+        "description": "233\u52a8\u6f2b Dm233\uff1a\u65e5\u6f2b\u3001\u56fd\u6f2b\u3001\u5267\u573a\u7248\u3001\u7f8e\u6f2b\u548c\u7279\u6444\uff0c\u4e2d\u6587\u5b57\u5e55\uff0c\u7cbe\u54c1\u7ebf\u8def 1080P \u76f4\u8fde / Japanese, Chinese and American anime, anime movies and tokusatsu with Chinese subtitles, including the site's own 1080p server",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Dm233.cs3",
+        "name": "Dm233"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Donghuastream.png",
+        "fileHash": "sha256-464d7f6ce7c59d827e74acc0a0e7bfa27ee0d04574d415569a8362cc1d426ca4",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 224749,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie"
+        ],
+        "version": 12,
+        "internalName": "Donghuastream",
+        "description": "Donghuastream: Chinese donghua (anime) series and movies with English and multi-language subtitles, up to 4K",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Donghuastream.cs3",
+        "name": "Donghuastream"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-52146818f5846d71bd9a2515450f4b087f741b587eb75898443e48edab94d6b3",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243672,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 7,
+        "internalName": "Dramadunyam",
+        "description": "DramaD\u00fcnyam (dramadunyam.com): short dramas from DramaWave, FreeReels, ReelShort, NetShort, GoodShort, FlickReels and 40 more apps, in English, with over 5,000 English-dubbed series. Categories by app with a genre filter, the site's most liked viewer lists, and English subtitles where the app has them. Adds two sources: DramaD\u00fcnyam Shorts (English) and DramaD\u00fcnyam Indo (Indonesian subtitles and dubbing)",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Dramadunyam.cs3",
+        "name": "Dramadunyam"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-76822a8390049bf644e932dd2adbd2bd211e02524ef39dc3e407e973a816955b",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243661,
+        "status": 1,
+        "language": "ar",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamAr",
+        "description": "DramaD\u00fcnyam \u0627\u0644\u0639\u0631\u0628\u064a\u0629: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Arabic, with Arabic dubbing where the app has it. Categories by app with a genre filter, in the site's own Arabic words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamAr.cs3",
+        "name": "DramadunyamAr"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-a84f3f79c4038552ab0cbe28e504c343a7e5bd4c329ea6cecbbce1b7290f5797",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243610,
+        "status": 1,
+        "language": "de",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamDe",
+        "description": "DramaD\u00fcnyam Deutsch: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in German, with German dubbing where the app has it. Categories by app with a genre filter, in the site's own German words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamDe.cs3",
+        "name": "DramadunyamDe"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-1c8d622c4c53a8c9be02d98f83190b787cc82b95157b7a6a4cc831e140668fc7",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243617,
+        "status": 1,
+        "language": "es",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamEs",
+        "description": "DramaD\u00fcnyam Espa\u00f1ol: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Spanish, with Spanish dubbing where the app has it. Categories by app with a genre filter, in the site's own Spanish words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamEs.cs3",
+        "name": "DramadunyamEs"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-64ec7ecc3139da04567e8490605d84352d3c3ae0d0ffdeb433179308c12f4f40",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243600,
+        "status": 1,
+        "language": "fil",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamFil",
+        "description": "DramaD\u00fcnyam Filipino: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Filipino, with Filipino dubbing where the app has it. Categories by app with a genre filter, in the site's own Filipino words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamFil.cs3",
+        "name": "DramadunyamFil"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-8d6de4c6f98c70212821369f1840964a919e78c7cccc36368d6242f39b85a450",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243619,
+        "status": 1,
+        "language": "fr",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamFr",
+        "description": "DramaD\u00fcnyam Fran\u00e7ais: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in French, with French dubbing where the app has it. Categories by app with a genre filter, in the site's own French words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamFr.cs3",
+        "name": "DramadunyamFr"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-fcaccca4fc5dc7632868674fc4b8be7e16c22e558e97e4ac3226a6c12d5868c7",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243636,
+        "status": 1,
+        "language": "hi",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamHi",
+        "description": "DramaD\u00fcnyam \u0939\u093f\u0928\u094d\u0926\u0940: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Hindi, with Hindi dubbing where the app has it. Categories by app with a genre filter, in the site's own Hindi words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamHi.cs3",
+        "name": "DramadunyamHi"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-d887be3f580f2099c9b61c193616c6256f71bc6b38a107714841fc5f10e0a468",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243621,
+        "status": 1,
+        "language": "ja",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamJa",
+        "description": "DramaD\u00fcnyam \u65e5\u672c\u8a9e: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Japanese, with Japanese dubbing where the app has it. Categories by app with a genre filter, in the site's own Japanese words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamJa.cs3",
+        "name": "DramadunyamJa"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-b312dd7a8908a7750efb1f1984fa87ff7d28dd2086fb4ec2dcce077605a0e730",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243632,
+        "status": 1,
+        "language": "ko",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamKo",
+        "description": "DramaD\u00fcnyam \ud55c\uad6d\uc5b4: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Korean, with Korean dubbing where the app has it. Categories by app with a genre filter, in the site's own Korean words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamKo.cs3",
+        "name": "DramadunyamKo"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-d86cecf823077791434ad01b7d279d7c9a6e6d7fbd2bf0d468e78c27f9e5c73a",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243619,
+        "status": 1,
+        "language": "ms",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamMs",
+        "description": "DramaD\u00fcnyam Melayu: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Malay, with Malay dubbing where the app has it. Categories by app with a genre filter, in the site's own Malay words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamMs.cs3",
+        "name": "DramadunyamMs"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-554bbdb5d1c6385207e99ba7cb6bb27159d65f428edd9e9799d967db71c5f73e",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243623,
+        "status": 1,
+        "language": "pt",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamPt",
+        "description": "DramaD\u00fcnyam Portugu\u00eas: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Portuguese, with Portuguese dubbing where the app has it. Categories by app with a genre filter, in the site's own Portuguese words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamPt.cs3",
+        "name": "DramadunyamPt"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-39664a17e1a887f9e51d5fa6b70167afb337a134efab7fc95963569eee94568e",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243619,
+        "status": 1,
+        "language": "ru",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamRu",
+        "description": "DramaD\u00fcnyam \u0420\u0443\u0441\u0441\u043a\u0438\u0439: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Russian, with Russian dubbing where the app has it. Categories by app with a genre filter, in the site's own Russian words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamRu.cs3",
+        "name": "DramadunyamRu"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-3467791bb6df440088efdbefba0a09ef7f1399de7fcd96b8681d292a30691f84",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243623,
+        "status": 1,
+        "language": "th",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamTh",
+        "description": "DramaD\u00fcnyam \u0e44\u0e17\u0e22: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Thai, with Thai dubbing where the app has it. Categories by app with a genre filter, in the site's own Thai words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamTh.cs3",
+        "name": "DramadunyamTh"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png",
+        "fileHash": "sha256-91f7733b07b1a50ade32f5b32e6f6131afc3c10f83ec0b096a0419758ef57516",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243616,
+        "status": 1,
+        "language": "vi",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "DramadunyamVi",
+        "description": "DramaD\u00fcnyam Ti\u1ebfng Vi\u1ec7t: DramaD\u00fcnyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Vietnamese, with Vietnamese dubbing where the app has it. Categories by app with a genre filter, in the site's own Vietnamese words",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramadunyamVi.cs3",
+        "name": "DramadunyamVi"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/DramaExpress.png",
+        "fileHash": "sha256-9303e24500a8e88c37a9502d6aaf99340b5ad0213985699630c3e79bd517675d",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 216897,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 2,
+        "internalName": "DramaExpress",
+        "description": "DramaExpress (dramaexpress.net): over 140,000 English short dramas from ShortTV, NetShort, MyDramaWave, BlinkDrama, DramaBox, GoodShort, ReelShort and 100+ more apps. Categories by genre and by app, up to 1080p, English subtitles where the app has them",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/DramaExpress.cs3",
+        "name": "DramaExpress"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramafren.png",
+        "fileHash": "sha256-87504fa044e35dbf3c68831027220256822fd89176dd9c2e3207789639245b3e",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 259968,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "TvSeries"
+        ],
+        "version": 9,
+        "internalName": "Dramafren",
+        "description": "Chinese short dramas with English subtitles, plus DramaBox in English",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Dramafren.cs3",
+        "name": "Dramafren"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramanice.png",
+        "fileHash": "sha256-bc1dbe6bd1c340682297a3fd895d732f1db0c391de54a808ec7a94c79739c7c6",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 246230,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 6,
+        "internalName": "Dramanice",
+        "description": "Dramanice (dramanice.cyou): Korean, Chinese, Japanese, Thai, Filipino and Taiwanese dramas, movies and K-shows with English subtitles",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Dramanice.cs3",
+        "name": "Dramanice"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramatip.png",
+        "fileHash": "sha256-ec105aaab07eccd15f94ae9c8b777ed520d5a3e50efed732ab419b42bf84bdeb",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 236654,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 9,
+        "internalName": "Dramatip",
+        "description": "Short dramas from 90+ apps: YourChannel, ShortWave, MyDramaWave, ReelShort and more",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Dramatip.cs3",
+        "name": "Dramatip"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Duboku.png",
+        "fileHash": "sha256-60bd3e81e368790fc60f139445c7413ece867ae2f781f1d27bad328ec851bc7f",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 236387,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime"
+        ],
+        "version": 18,
+        "internalName": "Duboku",
+        "description": "\u72ec\u64ad\u5e93 Duboku\uff1a\u7535\u5f71\u3001\u8fde\u7eed\u5267\uff08\u9646\u5267\u3001\u65e5\u97e9\u5267\u3001\u53f0\u6cf0\u5267\uff09\u3001\u77ed\u5267\u3001\u7efc\u827a\u548c\u52a8\u6f2b",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Duboku.cs3",
+        "name": "Duboku"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Flixvision.png",
+        "fileHash": "sha256-dbe39cb58358873774a42667285ea48e0f23b142ce06e85e8866b7fea1da4804",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 250451,
+        "status": 0,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 19,
+        "internalName": "Flixvision",
+        "description": "FlixVision (flixvision.st): free movies and TV shows in English",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Flixvision.cs3",
+        "name": "Flixvision"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/FourKHDHub.png",
+        "fileHash": "sha256-3c0ee043f4f090ccee272a5a6080a8a99a57e23d611f5533b0285bed20f71ba0",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 235999,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "AsianDrama",
+            "Anime"
+        ],
+        "version": 12,
+        "internalName": "FourKHDHub",
+        "description": "4KHDHub (4khdhub.one): Hollywood, Bollywood, Korean and anime movies and series with Hindi/English audio. Plays the site's HubCloud files directly; normal 1080p/720p files are listed first, 4K/Dolby Vision/remux last",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/FourKHDHub.cs3",
+        "name": "FourKHDHub"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Framextv.png?v=2",
+        "fileHash": "sha256-6848e344c367d83e268d1205df1dc40a0b474278526cc5f4b863fbd748ac18f2",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 230274,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 18,
+        "internalName": "Framextv",
+        "description": "frameXTV (framextv.cc): movies and TV series from the TMDB catalogue, streamed from the site's own multi-server backend",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Framextv.cs3",
+        "name": "Framextv"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Gimy.png",
+        "fileHash": "sha256-3cb7daa4d9b18e88fded81b9800f9ec9b70fb333800caa87f47f8667839f5e5d",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 235487,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "Documentary"
+        ],
+        "version": 5,
+        "internalName": "Gimy",
+        "description": "\u5267\u8ff7 Gimy\uff1a\u7535\u89c6\u5267\u3001\u7535\u5f71\u3001\u52a8\u6f2b\u3001\u7efc\u827a\u3001\u77ed\u5267\u548c\u6f2b\u5267",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Gimy.cs3",
+        "name": "Gimy"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Gqc.png",
+        "fileHash": "sha256-d0c1404219746fb2e3248543c08a03650b2a7b2ace9b3d055229f27f1143139e",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 232396,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama",
+            "Documentary"
+        ],
+        "version": 11,
+        "internalName": "Gqc",
+        "description": "\u5171\u9752\u6625\u5f71\u9662 Gqc\uff08Cloudflare \u9a8c\u8bc1\uff09\uff1a\u7535\u5f71\u3001\u8fde\u7eed\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u3001\u77ed\u5267\u3001\u7eaa\u5f55\u7247\u548c\u97f3\u4e50\uff0c1080P \u7ebf\u8def\u4f18\u5148\uff0c\u81ea\u52a8\u53bb\u9664\u63d2\u64ad\u5e7f\u544a / Chinese movies, dramas, variety, anime, short dramas, documentaries and concerts; 1080p lines first, spliced-in ads removed",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Gqc.cs3",
+        "name": "Gqc"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Haotv.png",
+        "fileHash": "sha256-455d2f92357227fa884c44f8119c1bb191179aab605c9b7d0ed9eb778e727caa",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 238181,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama",
+            "Documentary"
+        ],
+        "version": 14,
+        "internalName": "Haotv",
+        "description": "\u534e\u89c6\u754c Haotv (huashijie.tv)\uff1a\u7535\u5f71\u3001\u8fde\u7eed\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u3001\u77ed\u5267\u548c\u7eaa\u5f55\u7247\uff0c\u534e\u89c6\u754cVIP\u7ebf\u8def\u65e0\u5e7f\u544a / Chinese movies, dramas, variety shows, anime, short dramas and documentaries, with ad-free VIP streams",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Haotv.cs3",
+        "name": "Haotv"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Huarw.png",
+        "fileHash": "sha256-54bc894a4f6a32727b6daa7e57c4d3ffbd5df62a2291b4b355746b89b9e6a879",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 230082,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama",
+            "Documentary"
+        ],
+        "version": 14,
+        "internalName": "Huarw",
+        "description": "\u534e\u4eba\u5f71\u9662 Huarw\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u548c\u77ed\u5267 / Chinese movies, dramas, variety shows, anime and short dramas",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Huarw.cs3",
+        "name": "Huarw"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Huavod.png",
+        "fileHash": "sha256-59720fe7ff7c702b667a3160b941c655f771a68602589f2f195ea0a601d3b417",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 233987,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "Documentary"
+        ],
+        "version": 18,
+        "internalName": "Huavod",
+        "description": "\u534e\u89c6\u5f71\u9662 Huavod\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u3001\u77ed\u5267\u548c\u7eaa\u5f55\u7247",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Huavod.cs3",
+        "name": "Huavod"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Idlix.png",
+        "fileHash": "sha256-a6ad4817e688522430396b0c65cfd7d887a44f44eeb45620ffa9ea5e4af9de73",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 223348,
+        "status": 1,
+        "language": "id",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "AsianDrama",
+            "Anime"
+        ],
+        "version": 6,
+        "internalName": "Idlix",
+        "description": "IDLIX (idlixku.com): films, series, anime and Korean dramas with Indonesian subtitles. To play, IDLIX's own page opens (in CloudStream a window of its own, in StreamLah and SkyStream their own browser) for its countdown and robot check, then the film plays with Indonesian subtitles. Up to 720p",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Idlix.cs3",
+        "name": "Idlix"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Kankanya.png",
+        "fileHash": "sha256-62a31ddd4ef1b2d087509b67e3280cc8dc1699fe352a72da30f5896613045854",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 242955,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AnimeMovie"
+        ],
+        "version": 11,
+        "internalName": "Kankanya",
+        "description": "\u770b\u770b\u9e2d Kankanya\uff1a\u7535\u5f71\u3001\u5267\u96c6\u3001\u52a8\u6f2b\u548c\u7efc\u827a\uff0c\u591a\u6761\u64ad\u653e\u7ebf\u8def / Chinese and international movies, dramas, anime and variety shows, with several servers per title",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Kankanya.cs3",
+        "name": "Kankanya"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Kickassanime.png",
+        "fileHash": "sha256-03397143ef42b486fd9358d8ff6ff9fc7533cd55924dbd4429b699d6c52beed4",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 222983,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "version": 3,
+        "internalName": "Kickassanime",
+        "description": "KickAssAnime (kaa.lt): anime with English sub and dub (one stream, switch the audio track) and Chinese donghua, 360p to 1080p, with English subtitles",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Kickassanime.cs3",
+        "name": "Kickassanime"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Kissasian.png",
+        "fileHash": "sha256-f036217be398d0618396d9d7b0a00ecc6ce30ebdb3516d36a13c174fe0c06898",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 233541,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 18,
+        "internalName": "Kissasian",
+        "description": "Kissasian (kissasian.ng): Korean, Chinese, Japanese and Thai dramas and movies with English subtitles",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Kissasian.cs3",
+        "name": "Kissasian"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Kisskh.png",
+        "fileHash": "sha256-8bdad332df173c104a2ca5c6e7e26ceb484b752dd4d6fc46f1bb27e7b96c1d0b",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 227186,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "TvSeries",
+            "Movie",
+            "Anime"
+        ],
+        "version": 12,
+        "internalName": "Kisskh",
+        "description": "Kisskh (kisskh.co): Korean, Chinese, Thai and Japanese dramas, Asian movies and anime with English and other subtitles",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Kisskh.cs3",
+        "name": "Kisskh"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Kkys.png",
+        "fileHash": "sha256-170ecdb6e86d63409f3d7d9730fd048bd35cbd2b73f18f189a46b1f8f6a998e8",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 245308,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama"
+        ],
+        "version": 11,
+        "internalName": "Kkys",
+        "description": "\u53ef\u53ef\u5f71\u89c6 Kkys\uff1a\u7535\u5f71\u3001\u8fde\u7eed\u5267\u3001\u52a8\u6f2b\u3001\u7efc\u827a\u7eaa\u5f55\u548c\u77ed\u5267\uff0c\u81ea\u6709 1080P \u8d85\u6e05\u7ebf\u8def\u4f18\u5148\uff0c\u81ea\u52a8\u53bb\u9664\u63d2\u64ad\u5e7f\u544a / Movies, dramas, anime, variety shows and short dramas from kkys14.com, with the site's own 1080p server first and spliced-in ads removed",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Kkys.cs3",
+        "name": "Kkys"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Kokotv.png",
+        "fileHash": "sha256-94426e0357b50840fe77a8e41b56cec80b8abbe9f69502cfd92e8d51e0c2dcf3",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 237277,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 5,
+        "internalName": "Kokotv",
+        "description": "KokoTV (kokotv.me)\uff1a\u6e2f\u5267\u3001\u9999\u6e2f\u7efc\u827a\u3001\u7535\u5f71\u3001\u7ca4\u8bed\u914d\u97f3\u5267\u548c\u77ed\u5267 \u00b7 Hong Kong dramas, variety, movies and Cantonese-dubbed series with Chinese subtitles",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Kokotv.cs3",
+        "name": "Kokotv"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Kpkuang.png",
+        "fileHash": "sha256-7c0bb8ccc99a3ce8102b6970d15890e07834ee211f4f74470bdd0f46cf5bcf4e",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 247486,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama"
+        ],
+        "version": 12,
+        "internalName": "Kpkuang",
+        "description": "\u770b\u7247\u72c2\u4eba Kpkuang\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u548c\u77ed\u5267\uff0c\u591a\u6761\u7ebf\u8def\uff0c\u81ea\u52a8\u53bb\u9664\u63d2\u64ad\u5e7f\u544a / Movies, TV dramas, variety shows, anime and short dramas from many servers, with spliced-in ads removed",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Kpkuang.cs3",
+        "name": "Kpkuang"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Kubb.png",
+        "fileHash": "sha256-07f7d1ad0515d6d95909f878f2330b45e10c46d04e396bc6e48d4ebb07c9cc0e",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 245746,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "Documentary"
+        ],
+        "version": 22,
+        "internalName": "Kubb",
+        "description": "\u9177\u64ad Kubb\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u3001\u7eaa\u5f55\u7247\u548c\u77ed\u5267",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Kubb.cs3",
+        "name": "Kubb"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Len.png",
+        "fileHash": "sha256-e2cae098457b1d1d30752cb33be2ac4288c015d5358d5cb92543e831a14e8182",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 239499,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AnimeMovie"
+        ],
+        "version": 19,
+        "internalName": "Len",
+        "description": "\u51b7\u6620 Len\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u56fd\u4ea7\u5267\u3001\u6b27\u7f8e\u5267\u3001\u97e9\u5267\u3001\u65e5\u5267\u3001\u6e2f\u53f0\u5267\u3001\u6cf0\u5267\u548c\u52a8\u6f2b",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Len.cs3",
+        "name": "Len"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/LiveTv.png",
+        "fileHash": "sha256-35d3a97dba4b9a27d0f2e10809e4bf61f747caf1baccebfe4f480c947e410b92",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 233556,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Live"
+        ],
+        "version": 16,
+        "internalName": "LiveTv",
+        "description": "Free, publicly available live TV channels from the iptv-org project",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/LiveTv.cs3",
+        "name": "LiveTv"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Movies321.png",
+        "fileHash": "sha256-5488c05c3bd2a6b7aa1450d21ff27e525219675d5db4de15e96c719daac5222f",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 248037,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "AsianDrama",
+            "Anime"
+        ],
+        "version": 10,
+        "internalName": "Movies321",
+        "description": "321Movies (321movies.xyz): movies, TV series, K-dramas and anime from the TMDB catalogue, streamed from the site's vidsrc.sh player with 40+ subtitle languages. Plays in CloudStream; in SkyStream it only plays when the site's own servers are up",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Movies321.cs3",
+        "name": "Movies321"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Moviesmod.png",
+        "fileHash": "sha256-5bc28d88d9036a184b76f6878074dc27ad0c114c5ad9685035469fb1c17276f0",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 237887,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "AsianDrama",
+            "Anime"
+        ],
+        "version": 3,
+        "internalName": "Moviesmod",
+        "description": "MoviesMod (moviesmod.free): Hollywood and world movies and web series, many in dual or multi audio (English, Hindi, Korean, Japanese\u2026), in 480p, 720p and 1080p. Plays the site's driveseed files directly",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Moviesmod.cs3",
+        "name": "Moviesmod"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Movy.png",
+        "fileHash": "sha256-7bd478611a7dc11001b2f2dd9dc716dad73eea51af1966a152de589b30b4484a",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 232292,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 16,
+        "internalName": "Movy",
+        "description": "Movy (movy.sx): movies and TV series from the TMDB catalogue, streamed from the site's own multi-server backend",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Movy.cs3",
+        "name": "Movy"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Mujizy.png",
+        "fileHash": "sha256-7615b6cd8577bd925e99831fbcebc2027fdaea16c4ae97509a2d7cd98a8c9986",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 225736,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama"
+        ],
+        "version": 11,
+        "internalName": "Mujizy",
+        "description": "\u6bcd\u9e21\u8d44\u6e90 Mujizy\uff1a\u76f4\u8fde\u6bcd\u9e21\u8d44\u6e90\u7ad9\uff08mjzy 4K60\u5e27\u7ebf\u8def\uff09\uff0c\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u548c\u77ed\u5267\uff0c1080P \u65e0\u5e7f\u544a / Direct feed from the Mujizy (\u6bcd\u9e21\u8d44\u6e90) collection network: Chinese movies, dramas, variety shows, anime and short dramas in clean, ad-free 1080p",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Mujizy.cs3",
+        "name": "Mujizy"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Mvffm.png",
+        "fileHash": "sha256-7001f5aaa7578ec62066973f91a4ea966fde1b9171201318459e7c2f51cf5a2d",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 229302,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "Documentary"
+        ],
+        "version": 18,
+        "internalName": "Mvffm",
+        "description": "Movieffm \u96fb\u5f71\u7dda\u4e0a\u770b\uff1a\u96fb\u5f71\u3001\u9023\u7e8c\u5287\u3001\u7d9c\u85dd\u3001\u52d5\u6f2b\u548c\u7d00\u9304\u7247",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Mvffm.cs3",
+        "name": "Mvffm"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Myasiantv.png",
+        "fileHash": "sha256-e1cbf454e39eada1d0d6770452d92059b562bc64f77998538952b92c71a83a1d",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 255045,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 5,
+        "internalName": "Myasiantv",
+        "description": "MyAsianTV (myasiantv.es): Thai, Hong Kong, Korean, Chinese, Japanese and Taiwanese dramas, movies and K-shows with English subtitles",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Myasiantv.cs3",
+        "name": "Myasiantv"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Nangua.png",
+        "fileHash": "sha256-0ae47be8d2231d40dfd9af1a7432864e9679c481f9adc1173f2f3c65fcfe60dd",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 228796,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama",
+            "Documentary"
+        ],
+        "version": 11,
+        "internalName": "Nangua",
+        "description": "\u5357\u74dc\u5f71\u89c6 Nangua\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u3001\u77ed\u5267\u548c\u7eaa\u5f55\u7247\uff0c\u591a\u6761\u7ebf\u8def\uff0c\u63d2\u64ad\u5e7f\u544a\u81ea\u52a8\u53bb\u9664 / Chinese movies, dramas, variety shows, anime, short dramas and documentaries, with several servers and spliced-in ads removed",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Nangua.cs3",
+        "name": "Nangua"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Nbyy.png",
+        "fileHash": "sha256-9eb906c43f0dafa864c6428b53b55f944206dcd60bad457c1542da16faf057f0",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 228840,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama"
+        ],
+        "version": 14,
+        "internalName": "Nbyy",
+        "description": "\u6ce5\u5df4\u5f71\u9662 Nbyy\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u548c\u52a8\u6f2b\uff0c\u591a\u6761\u7ebf\u8def / Chinese movies, dramas, variety shows and anime with multiple servers",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Nbyy.cs3",
+        "name": "Nbyy"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Ncat.png",
+        "fileHash": "sha256-eb4e85896be95fc85adbaee9e10b765aa2bdd7f07ff327355282b6e2a6089dd0",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243542,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama"
+        ],
+        "version": 11,
+        "internalName": "Ncat",
+        "description": "\u7f51\u98de\u732b Ncat\uff1a\u7535\u5f71\u3001\u8fde\u7eed\u5267\u3001\u52a8\u6f2b\u3001\u7efc\u827a\u7eaa\u5f55\u548c\u77ed\u5267\uff0c\u81ea\u6709 1080P \u8d85\u6e05\u7ebf\u8def\u4f18\u5148\uff0c\u81ea\u52a8\u53bb\u9664\u63d2\u64ad\u5e7f\u544a / Movies, dramas, anime, variety shows and short dramas from ncat30.com, with the site's own 1080p server first and spliced-in ads removed",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Ncat.cs3",
+        "name": "Ncat"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Netflixgc.png",
+        "fileHash": "sha256-e1d009ca614a02d1664b328e54930079d759407c8f3ebcd6bf74494171832a48",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243288,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "Documentary"
+        ],
+        "version": 11,
+        "internalName": "Netflixgc",
+        "description": "\u5948\u98de\u5de5\u5382 Netflixgc\uff1aNetflix \u53ca\u6d77\u5916\u7535\u5f71\u3001\u5267\u96c6\u3001\u6f2b\u5267\u3001\u7efc\u827a\u548c\u7eaa\u5f55\u7247\uff0c\u81ea\u5e26\u84dd\u5149\u7ebf\u8def\uff0c\u63d2\u64ad\u5e7f\u544a\u81ea\u52a8\u53bb\u9664 / Netflix and international movies, series, anime, variety shows and documentaries, with the site's own Blu-ray server and spliced-in ads removed",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Netflixgc.cs3",
+        "name": "Netflixgc"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Olevod.png",
+        "fileHash": "sha256-1823dafc910b00cf55032fe99f9f324309f8c02084e3722197227e81eea474db",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 230079,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime"
+        ],
+        "version": 22,
+        "internalName": "Olevod",
+        "description": "\u6b27\u4e50\u5f71\u9662\uff1a\u7535\u5f71\u3001\u8fde\u7eed\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u548c\u77ed\u5267\uff08\u516c\u5f00\u975e VIP \u64ad\u653e\uff09",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Olevod.cs3",
+        "name": "Olevod"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Onepace.png",
+        "fileHash": "sha256-2357accf40f4c418dae1635e4ed80e493da86ed446039704311a33326892ec4b",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 213946,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Anime"
+        ],
+        "version": 4,
+        "internalName": "Onepace",
+        "description": "One Pace (onepace.net): One Piece re-edited arc by arc to follow the manga, without filler and padding. English subtitles or English dub, 480p to 1080p",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Onepace.cs3",
+        "name": "Onepace"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/OneTouchTV.png",
+        "fileHash": "sha256-68f22f8376ae3cbc9fe71f86ccc7da64544ddd6e946560db869e59155edb852a",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 225144,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "AsianDrama",
+            "TvSeries",
+            "Movie"
+        ],
+        "version": 12,
+        "internalName": "OneTouchTV",
+        "description": "OneTouchTV (onetouchtv.xyz): Korean, Chinese, Thai, Japanese, Taiwanese and Filipino dramas and movies with English and 20+ other subtitles",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/OneTouchTV.cs3",
+        "name": "OneTouchTV"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Qwfilm.png",
+        "fileHash": "sha256-ffc0051f70620a31bcc521316f032edaba9395c4de1e6d37f2bddde26d088eaa",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 230370,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama"
+        ],
+        "version": 11,
+        "internalName": "Qwfilm",
+        "description": "\u4e03\u5473\u7f51 Qwfilm\uff08\u8bd5\u7528\u7248\uff0cCloudflare \u9a8c\u8bc1\uff09\uff1a\u7535\u5f71\u3001\u5267\u96c6\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u548c\u77ed\u5267 / Trial: Chinese movies, dramas, variety, anime and short dramas",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Qwfilm.cs3",
+        "name": "Qwfilm"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Reelfren.png",
+        "fileHash": "sha256-cb43fcafa085411580163bcedc0c51006d441fc62e3c3d7b3c2a6db31a84c517",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 247544,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 10,
+        "internalName": "Reelfren",
+        "description": "Short dramas from ReelShort, DramaBox, ShortMax and more apps, in one place",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Reelfren.cs3",
+        "name": "Reelfren"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Rivestream.png",
+        "fileHash": "sha256-7afb7288f4370090f5e29e654ffd8953741a638c07afaa4772c8630ad28cdf27",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243196,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime"
+        ],
+        "version": 16,
+        "internalName": "Rivestream",
+        "description": "Rivestream (rivestream.app): movies, TV series, K-dramas and anime from the TMDB catalogue, streamed from the site's own multi-server backend",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Rivestream.cs3",
+        "name": "Rivestream"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Rivo.png",
+        "fileHash": "sha256-f89192e78c9053dd2893c20afbdaa101d681b1fa0b2eaf6d982f05c5bf9f0caa",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 221940,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 17,
+        "internalName": "Rivo",
+        "description": "Rivo (rivo.st): movies and TV series from the TMDB catalogue, streamed from the site's own HLS servers with subtitles",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Rivo.cs3",
+        "name": "Rivo"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/StreamPlay.png",
+        "fileHash": "sha256-9abb62566ac76901ee85670e584f2094c2d2b9a3576afaf46c3f4dab3f4976fd",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 530047,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "AsianDrama",
+            "Anime",
+            "AnimeMovie"
+        ],
+        "version": 6,
+        "internalName": "StreamPlay",
+        "description": "StreamPlay CS: one TMDB catalogue (movies, TV, K-dramas, C-dramas and anime) that plays from all our TMDB sources at once: Cinejoy, ZXCStream, Rivestream, 321Movies, Movy, Rivo, frameXTV and Crackle. Adds two sources: StreamPlay CS and StreamPlay Anime CS. Its \u2699 settings turn sources on or off, test them, and set how long it waits and how many subtitles it keeps",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/StreamPlay.cs3",
+        "name": "StreamPlay"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Suikan.png",
+        "fileHash": "sha256-e17bf807e4398e385ba9cf81eb23b1103b0f91c260b786715236b21873c0e237",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 232033,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama"
+        ],
+        "version": 14,
+        "internalName": "Suikan",
+        "description": "\u968f\u4fbf\u770b\u5f71\u9662 Suikan\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u548c\u77ed\u5267 / Chinese movies, dramas, variety shows, anime and short dramas",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Suikan.cs3",
+        "name": "Suikan"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Trjvod.png",
+        "fileHash": "sha256-258caad0a01348b712dee86639e7e71f014b702e58207336009b3e9d5c5e251f",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 235786,
+        "status": 0,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama"
+        ],
+        "version": 11,
+        "internalName": "Trjvod",
+        "description": "\u5510\u4eba\u8857\u5f71\u9662 Trjvod\uff1a\u7535\u5f71\u3001\u8fde\u7eed\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u3001\u77ed\u5267\u548c\u4f53\u80b2\uff0c\u591a\u6761\u7ebf\u8def / Chinese movies, dramas, variety shows, anime, short dramas and sports with multiple servers",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Trjvod.cs3",
+        "name": "Trjvod"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Twitch.png",
+        "fileHash": "sha256-8316152f6be828e436d56e5c5541c6f2b592128f425b4c125a4d2c84699c94a6",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 217051,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Live",
+            "TvSeries"
+        ],
+        "version": 1,
+        "internalName": "Twitch",
+        "description": "Twitch (twitch.tv): live esports and gaming in English. Rows for Counter-Strike, Dota 2, VALORANT, League of Legends, Mobile Legends and PUBG Mobile, tournament channels (ESL, PGL, BLAST, Riot and more), search by game or channel, and past broadcasts of offline channels. Up to 1080p60, with Twitch's own ads",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Twitch.cs3",
+        "name": "Twitch"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Uhdmovies.png",
+        "fileHash": "sha256-6b5fbe4e10515abc48008dc2864a00ac497e03d27fac378b3040b9b6aec505c7",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 229961,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime"
+        ],
+        "version": 3,
+        "internalName": "Uhdmovies",
+        "description": "UHDMovies (uhdmovies.ceo): movies and series in 1080p x264, 1080p 10-bit HEVC and 4K HDR / Dolby Vision, many in dual audio. Plays the site's driveseed files directly; plain 1080p first, 4K last",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Uhdmovies.cs3",
+        "name": "Uhdmovies"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Uvod.png",
+        "fileHash": "sha256-98d04c4c440ee43001cf03b292230ab27687aab2f44fa57c51ed8adcd9497c2f",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 243708,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama",
+            "Documentary"
+        ],
+        "version": 9,
+        "internalName": "Uvod",
+        "description": "\u4f18\u89c6\u9891 UVOD\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u3001\u7eaa\u5f55\u7247\u3001\u7ca4\u8bed\u548c\u513f\u7ae5\u8282\u76ee\uff08\u514d\u8d39\u6807\u6e05\uff09 / Chinese movies, dramas, variety shows, anime, documentaries, Cantonese and kids' titles (free SD tier)",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Uvod.cs3",
+        "name": "Uvod"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Xiaobao.png",
+        "fileHash": "sha256-c483a8a8a695e2adb7223892ceda080671e8ba17475290d69ff490b1d5ea3c47",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 232687,
+        "status": 1,
+        "language": "zh",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AsianDrama",
+            "Documentary"
+        ],
+        "version": 18,
+        "internalName": "Xiaobao",
+        "description": "\u5c0f\u5b9d\u5f71\u9662 Xiaobao\uff1a\u7535\u5f71\u3001\u7535\u89c6\u5267\u3001\u7efc\u827a\u3001\u52a8\u6f2b\u3001\u77ed\u5267\u548c\u7eaa\u5f55\u7247",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Xiaobao.cs3",
+        "name": "Xiaobao"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Zxcstream.png",
+        "fileHash": "sha256-4510e559a38c22379153848115e66b2afe18aebfd9b792c49be39b86a59d88a5",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Latrixz/cloudstream-asian",
+        "fileSize": 274668,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "cloudstream-asian"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "AsianDrama",
+            "Anime"
+        ],
+        "version": 9,
+        "internalName": "Zxcstream",
+        "description": "ZXCStream (zxcstream.com): movies, TV series, K-dramas and anime from the TMDB catalogue. Plays from several servers without a WebView: 1080p multi-audio HLS, 4K on many movies, and dubbed audio (Hindi, Tagalog, Indonesian, Tamil, Telugu and more), with subtitles",
+        "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/Zxcstream.cs3",
+        "name": "Zxcstream"
+    }
+]
