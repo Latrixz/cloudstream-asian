@@ -1,19 +1,18 @@
-# Source status, 2026-11-28
+# Source status, 2026-11-29
 
-✅ 42 play · 🟡 3 unverified · ⚠️ 2 no video · ❌ 2 down
+✅ 48 play · 🟡 3 unverified · ⚠️ 1 no video · ❌ 0 down
 
 | | Source | Status | 7 days | 30 days | Details |
 |---|---|---|---|---|---|
-| ❌ | DramaTip Shorts | site or home page not working | 0% | 0% | IllegalStateException: home page and search returned nothing |
-| ❌ | 酷播 Kubb | site or home page not working | 0% | 0% | IllegalStateException: home page and search returned nothing |
 | ⚠️ | Donghuastream CS | site up, but no video played | 0% | 0% | Spiritual Realm Walker: no links found (https://donghuastream.org/spiritual-realm-walker-episode-1-multiple-subtitles/) |
-| ⚠️ | 南瓜影视 Nangua | site up, but no video played | 0% | 0% | 奥德赛2026: SocketTimeoutException: timeout |
 | 🟡 | 共青春影院 Gqc | site up, needs the app to verify (Cloudflare / WebView) | 100% | 100% | needs the app's WebView to verify (site HTTP 403). IllegalStateException: home page and search returned nothing |
-| 🟡 | 321Movies CS | site up, needs the app to verify (Cloudflare / WebView) | 100% | 100% | needs the app's WebView to verify (site HTTP 200). Street Fighter: no links found (https://321movies.xyz/watch/movie/1153576) |
+| 🟡 | 321Movies CS | site up, needs the app to verify (Cloudflare / WebView) | 100% | 100% | needs the app's WebView to verify (site HTTP 200). TimeoutCancellationException: Timed out waiting for 90000 ms |
 | 🟡 | 七味网 Qwfilm | site up, needs the app to verify (Cloudflare / WebView) | 100% | 100% | needs the app's WebView to verify (site HTTP 403). IllegalStateException: home page and search returned nothing |
 | ✅ | 爱瓜TV Aigua | plays | 100% | 100% | 兰香如故 via 爱瓜TV Aigua (M3U8) |
-| ✅ | AniKoto CS | plays | 100% | 100% | Eclipse of Illusion SP: The Miasma War via AniKoto CS (M3U8) |
-| ✅ | AnimeSuge CS | plays | 100% | 100% | Eclipse of Illusion SP: The Miasma War via AnimeSuge CS (M3U8) |
+| ✅ | AniKoto CS | plays | 100% | 100% | Sound! Euphonium: The Final Movie Part 1 via AniKoto CS (M3U8) |
+| ✅ | AnimeSuge CS | plays | 100% | 100% | Sound! Euphonium: The Final Movie Part 1 via AnimeSuge CS (M3U8) |
+| ✅ | Animenosub CS | plays | 100% | 100% | Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest! via Animenosub CS (M3U8) |
+| ✅ | Animepahe CS | plays | 100% | 100% | Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest! via Animepahe CS (VIDEO) |
 | ✅ | ChartDrama Shorts | plays | 100% | 100% | My Secret Billionaire Mom via ChartDrama Shorts (VIDEO) |
 | ✅ | 磁力熊 Cilixiong | plays | 100% | 100% | 峡湾 via 磁力熊 Cilixiong: magnet/torrent (not test-played) |
 | ✅ | Cinejoy CS | plays | 100% | 100% | Avengers: Doomsday via Cinejoy CS (M3U8) |
@@ -21,32 +20,36 @@
 | ✅ | CN影院 Csxyy | plays | 100% | 100% | 仙逆 via CN影院 Csxyy (M3U8) |
 | ✅ | 黑夜影院 Darkvod | plays | 100% | 100% | 欢迎来龙餐馆 via 黑夜影院 Darkvod (M3U8) |
 | ✅ | 低端影视 Ddys | plays | 100% | 100% | 镖人：风起大漠 via 低端影视 ddys (M3U8) |
-| ✅ | 233动漫 Dm233 | plays | 100% | 100% | 炼气十万年 via 233动漫 Dm233 (M3U8) |
+| ✅ | 233动漫 Dm233 | plays | 100% | 100% | 新·乱马1/2第三季 via 233动漫 Dm233 (M3U8) |
 | ✅ | DramaFren | plays | 100% | 100% | Let the Sea Breeze Embrace You for Me via DramaFren (VIDEO) |
-| ✅ | 独播库 Duboku | plays | 100% | 100% | 两京十五日 via 独播库 Duboku (M3U8) |
+| ✅ | Dramanice | plays | 100% | 100% | Story Starts from Bed (2026) Episode 2 via StreamTape (VIDEO) |
+| ✅ | DramaTip Shorts | plays | 50% | 50% | The Mermaid's Tear via DramaTip Shorts (M3U8) |
+| ✅ | 独播库 Duboku | plays | 100% | 100% | 宝珠 via 独播库 Duboku (M3U8) |
 | ✅ | FlixVision | plays | 100% | 100% | Street Fighter via FlixVision (M3U8) |
-| ✅ | 4KHDHub CS | plays | 100% | 100% | 7 Dogs via 4KHDHub CS (VIDEO) |
+| ✅ | 4KHDHub CS | plays | 100% | 100% | Sense and Sensibility via 4KHDHub CS (VIDEO) |
 | ✅ | FrameXTV | plays | 100% | 100% | The Hunger Games: Sunrise on the Reaping via frameXTV (M3U8) |
-| ✅ | 华视界 Haotv | plays | 100% | 100% | 黑鸽第2季 via 华视界 Haotv (M3U8) |
+| ✅ | 华视界 Haotv | plays | 100% | 100% | 璀璨之城(粤) via 华视界 Haotv (M3U8) |
 | ✅ | 华人影院 Huarw | plays | 100% | 100% | 仙逆 via 华人影院 Huarw (M3U8) |
 | ✅ | 华视影院 Huavod | plays | 100% | 100% | 给阿嬷的情书 via 华视影院 Huavod (M3U8) |
-| ✅ | 看看鸭 Kankanya | plays | 100% | 100% | 两京十五日 via 看看鸭 Kankanya (VIDEO) |
-| ✅ | Kissasian | plays | 100% | 100% | Gamitan (2026) Full Filipino VMX Movie via StreamTape (VIDEO) |
+| ✅ | 看看鸭 Kankanya | plays | 100% | 100% | 两京十五日 via 看看鸭 Kankanya (M3U8) |
+| ✅ | Kissasian | plays | 100% | 100% | Lost 10 Episode 7 via StreamTape (VIDEO) |
 | ✅ | Kisskh Asia | plays | 100% | 100% | The Remarried Empress via Kisskh Asia (M3U8) |
 | ✅ | 可可影视 Kkys | plays | 100% | 100% | 可能的爱 via 可可影视 Kkys (M3U8) |
-| ✅ | 看片狂人 Kpkuang | plays | 100% | 100% | 两京十五日 via 看片狂人 Kpkuang (M3U8) |
+| ✅ | 看片狂人 Kpkuang | plays | 100% | 100% | 大富翁世界旅行4 via 看片狂人 Kpkuang (M3U8) |
+| ✅ | 酷播 Kubb | plays | 50% | 50% | 哪吒之魔童降世 via 酷播 Kubb (M3U8) |
 | ✅ | 冷映 Len | plays | 100% | 100% | 蜘蛛侠：崭新之日 via 冷映 Len (M3U8) |
 | ✅ | 直播 Live TV | plays | 100% | 100% | Ando TV via 直播 Live TV (M3U8) |
 | ✅ | Movy | plays | 100% | 100% | Blade Runner 2099 via Movy (M3U8) |
 | ✅ | 母鸡资源 Mujizy | plays | 100% | 100% | 菲托·帕兹：歌中的世界 via 母鸡资源 Mujizy (M3U8) |
 | ✅ | Movieffm | plays | 100% | 100% | 飢餓遊戲1 via Movieffm (M3U8) |
+| ✅ | 南瓜影视 Nangua | plays | 50% | 50% | 两京十五日 via 南瓜影视 Nangua (M3U8) |
 | ✅ | 泥巴影院 Nbyy | plays | 100% | 100% | 偷天游戏 via 泥巴影院 Nbyy (M3U8) |
 | ✅ | 网飞猫 Ncat | plays | 100% | 100% | 可能的爱 via 网飞猫 Ncat (M3U8) |
 | ✅ | 奈飞工厂 Netflixgc | plays | 100% | 100% | 弗兰肯斯坦 via 奈飞工厂 Netflixgc (M3U8) |
 | ✅ | 欧乐影院 Olevod | plays | 100% | 100% | 孤注一掷 via 欧乐影院 Olevod (M3U8) |
-| ✅ | OneTouchTV Asia | plays | 100% | 100% | Police in Love via OneTouchTV Asia (M3U8) |
-| ✅ | ReelFren Shorts | plays | 100% | 100% | Fake Girlfriend Meets the Real Fiancée via ReelFren Shorts (M3U8) |
-| ✅ | Rivestream | plays | 100% | 100% | Street Fighter via Rivestream hera (M3U8) |
+| ✅ | OneTouchTV Asia | plays | 100% | 100% | The Summer You Kissed Me via OneTouchTV Asia (M3U8) |
+| ✅ | ReelFren Shorts | plays | 100% | 100% | The Loser Janitor is the Ultimate Legend via ReelFren Shorts (VIDEO) |
+| ✅ | Rivestream | plays | 100% | 100% | The Hunger Games: Sunrise on the Reaping via Rivestream riven (M3U8) |
 | ✅ | Rivo | plays | 100% | 100% | Avengers: Doomsday via Rivo (M3U8) |
 | ✅ | 随便看 Suikan | plays | 100% | 100% | 两京十五日 via 随便看 Suikan (M3U8) |
 | ✅ | 唐人街 Trjvod | plays | 100% | 100% | 独步逍遥 via 唐人街 Trjvod (M3U8) |
