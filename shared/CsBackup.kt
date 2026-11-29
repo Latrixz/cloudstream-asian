@@ -43,11 +43,12 @@ object CsBackup {
     /** Our sources, by the name each one shows in CloudStream. */
     private val OURS = setOf(
         "欧乐影院 Olevod", "酷播 Kubb", "Movieffm", "冷映 Len", "华视影院 Huavod", "华人影院 Huarw", "CN影院 Csxyy", "泥巴影院 Nbyy", "唐人街 Trjvod", "优视频 UVOD", "华视界 Haotv", "随便看 Suikan", "爱瓜TV Aigua", "低端影视 ddys", "七味网 Qwfilm", "南瓜影视 Nangua", "网飞猫 Ncat", "看看鸭 Kankanya", "看片狂人 Kpkuang", "可可影视 Kkys", "母鸡资源 Mujizy", "磁力熊 Cilixiong", "奈飞工厂 Netflixgc", "共青春影院 Gqc", "黑夜影院 Darkvod", "233动漫 Dm233", "321Movies CS", "Cinejoy CS", "ZXCStream CS", "ReelFren Shorts", "ChartDrama Shorts", "DramaTip Shorts", "DramaFren",
-        "独播库 Duboku", "小宝影院 Xiaobao", "Kissasian", "Crackle", "FlixVision", "frameXTV", "Rivestream", "Rivo", "Movy", "OneTouchTV Asia", "Kisskh Asia", "Donghuastream CS", "4KHDHub CS", "AniKoto CS", "AnimeSuge CS", "Animenosub CS", "Animepahe CS", "Dramanice",
+        "独播库 Duboku", "小宝影院 Xiaobao", "Kissasian", "Crackle", "FlixVision", "frameXTV", "Rivestream", "Rivo", "Movy", "OneTouchTV Asia", "Kisskh Asia", "Donghuastream CS", "4KHDHub CS", "AniKoto CS", "AnimeSuge CS", "Animenosub CS", "Animepahe CS", "Dramanice", "KokoTV", "剧迷 Gimy", "MyAsianTV",
     )
     /** Sources whose links only play through their own video interceptor (e.g. Haotv decrypts and
-     *  cleans its segments): never offered as backups under another source. */
-    private val NOT_AS_BACKUP = setOf("华视界 Haotv", "看看鸭 Kankanya")
+     *  cleans its segments): never offered as backups under another source. Gimy neither: its search
+     *  reads dozens of list pages, too much to ask of the site for every title played elsewhere. */
+    private val NOT_AS_BACKUP = setOf("华视界 Haotv", "看看鸭 Kankanya", "剧迷 Gimy")
     private const val MARKER = "csasian-backup"
     const val ENABLED_KEY = "csasian_backup_links"
 
@@ -136,10 +137,22 @@ object CsBackup {
             // time runs out doesn't make the ones already found count as nothing.
             val gotBackup = AtomicBoolean(false)
             val firstBackupAt = java.util.concurrent.atomic.AtomicLong(0L)
+            // SkyStream may play the first link it is given, so there the source's own come first:
+            // backups found before them wait. (CloudStream goes by quality, where backups rank last.)
+            val lock = Any()
+            var hold = CsLogos.onSkyStream
+            val held = mutableListOf<ExtractorLink>()
+            fun release() {
+                val links = synchronized(lock) {
+                    hold = false
+                    held.toList().also { held.clear() }
+                }
+                links.forEach(callback)
+            }
             fun startBackups(ep: Ep) = async {
                 findBackups(api, ep, subtitleCallback) { link ->
                     if (gotBackup.compareAndSet(false, true)) firstBackupAt.set(System.currentTimeMillis())
-                    callback(link)
+                    if (!synchronized(lock) { hold.also { if (it) held.add(link) } }) callback(link)
                 }
             }
             // Known episode: search our other sources alongside the source's own lookup.
@@ -157,6 +170,7 @@ object CsBackup {
                 ownError = e
                 false
             }
+            release()
             // A link that doesn't load on this device (a certificate it doesn't trust, a dead
             // host, a 404) is no link: then the backups get the full time, not the short one.
             val ownWorks = ownOk && anyLoads(ownLinks.toList())
@@ -316,7 +330,7 @@ object CsBackup {
         val hits = queries.flatMap { search(api, it) }.distinctBy { it.url }.filter { titleKey(it.name) == want }.take(3)
         for (hit in hits) {
             val loaded = api.load(hit.url) ?: continue
-            if (!sameYear(ep.year, loaded.year)) continue
+            if (!sameYear(ep.title, ep.year, loaded.year)) continue
             val data = episodeData(loaded, ep) ?: continue
             val links = mutableListOf<ExtractorLink>()
             api.loadLinks(data, false, subtitleCallback) { synchronized(links) { links += it } }
@@ -381,7 +395,14 @@ object CsBackup {
         return numbered.firstOrNull { (_, s, n) -> n == ep.episode && (s == null || ep.season == null || s == ep.season) }?.first
     }
 
-    private fun sameYear(a: Int?, b: Int?) = a == null || b == null || kotlin.math.abs(a - b) <= 1
+    /**
+     * Sites date a show a year apart (when it began, when they added it), which Chinese titles are
+     * distinct enough for. English ones aren't: "Good Boy" is a Korean show of 2025 and a Thai one of 2026.
+     */
+    private fun sameYear(title: String, a: Int?, b: Int?): Boolean {
+        val slack = if (title.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }) 1 else 0
+        return a == null || b == null || kotlin.math.abs(a - b) <= slack
+    }
 
     private val SEASON_MARKS = listOf(
         Regex("(?i)\\s*[-:：,，]?\\s*\\bseason\\s*(\\d{1,2})\\b"),

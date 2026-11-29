@@ -12,14 +12,19 @@ import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.Qualities
 import com.lagradost.cloudstream3.utils.newExtractorLink
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.ResponseBody.Companion.toResponseBody
 import java.net.URLEncoder
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
 
 /**
  * kisskh.co is an Angular app on a JSON API (https://kisskh.co/api/):
@@ -212,10 +217,16 @@ class KisskhProvider : MainAPI() {
                 this.recommendations = recommended
             }
         } else {
+            // The site lists an ongoing show's next episode early, with a countdown for its video.
+            // Only one without subtitles yet can be that, so most pages ask nothing more.
+            val newest = detail.path("episodes").maxByOrNull { it.path("number").asDouble(0.0) }
+            val airs = newest?.takeIf { status.equals("Ongoing", true) && it.path("sub").asInt(0) == 0 }
+                ?.path("id")?.asLong(0)?.takeIf { it > 0 }?.let { airTime(it) }
             val list = episodes.mapIndexed { index, (id, number) ->
                 newEpisode(episodeUrl(slug, dramaId, id, number)) {
                     name = "Episode ${numberText(number)}"
                     episode = if (number > 0 && number % 1.0 == 0.0) number.toInt() else index + 1
+                    if (airs != null && index == episodes.lastIndex) date = airs
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, if (type == TvType.Movie) TvType.TvSeries else type, list) {
@@ -224,6 +235,7 @@ class KisskhProvider : MainAPI() {
                 this.year = year
                 this.tags = tags
                 this.recommendations = recommended
+                if (airs != null) list.last().episode?.let { nextAiring = NextAiring(it, airs / 1000) }
                 showStatus = when {
                     status.equals("Completed", true) -> ShowStatus.Completed
                     status.equals("Ongoing", true) -> ShowStatus.Ongoing
@@ -232,6 +244,33 @@ class KisskhProvider : MainAPI() {
             }
         }
     }
+
+    private val airTimes = java.util.concurrent.ConcurrentHashMap<Long, Long>()
+
+    /** When an episode that isn't out yet is (ms), from the countdown in its video's place; else null. */
+    private suspend fun airTime(episodeId: Long): Long? {
+        airTimes[episodeId]?.let { known -> return known.takeIf { it > System.currentTimeMillis() } }
+        return try {
+            withTimeoutOrNull(AIR_MS) {
+                val video = getJson(
+                    "$api/DramaList/Episode/$episodeId.png?err=false&ts=null&time=null&kkey=${KisskhCrypto.videoKey(episodeId)}",
+                ).text("Video") ?: return@withTimeoutOrNull null
+                if (!isCountdown(video)) return@withTimeoutOrNull null
+                val page = app.get(if (video.startsWith("//")) "https:$video" else video, headers = mapOf("User-Agent" to userAgent)).text
+                val (date, sign, hours, minutes) = AIR_TIME.find(page)?.destructured ?: return@withTimeoutOrNull null
+                val utc = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
+                    .parse(date)?.time ?: return@withTimeoutOrNull null
+                val offset = (hours.toLong() * 60 + minutes.toLong()) * 60_000 * (if (sign == "-") -1 else 1)
+                (utc - offset).also { airTimes[episodeId] = it }.takeIf { it > System.currentTimeMillis() }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    private fun isCountdown(video: String) = video.contains("tickcounter.com") || video.contains("/countdown/")
 
     private suspend fun loadOwnLinks(
         data: String,
@@ -262,6 +301,8 @@ class KisskhProvider : MainAPI() {
             subs.await()
             val stream = video.text("Video")?.let { if (it.startsWith("//")) "https:$it" else it }
                 ?.takeIf { it.startsWith("http") } ?: return@coroutineScope false
+            // An episode that isn't out yet has a countdown page in its place.
+            if (isCountdown(stream)) return@coroutineScope false
             val isHls = stream.substringBefore('?').endsWith(".m3u8", true)
             callback(
                 newExtractorLink(
@@ -382,6 +423,8 @@ class KisskhProvider : MainAPI() {
     companion object {
         private const val PAGE_SIZE = 40
         private const val MAX_RECOMMENDATIONS = 20
+        private const val AIR_MS = 4_000L
+        private val AIR_TIME = Regex("""(20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})([+-])(\d{2}):(\d{2})""")
         /** CsBackup's CoroutineName while it collects backup links (see shared/CsBackup.kt). */
         private const val BACKUP_MARKER = "csasian-backup"
         private val COUNTRIES = mapOf(

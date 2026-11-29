@@ -128,14 +128,32 @@ class CsBrowse private constructor(
     data class Page(val items: List<Title>, val hasNext: Boolean, val total: Int? = null)
 
     /** Every section, without adult ones (and adult filters and options). */
-    val sections: List<Section> = sections.filterNot { CsCategories.isAdult(it.name) }.mapIndexed { i, s ->
-        s.copy(
-            filters = s.filters.filterNot { CsCategories.isAdult(it.name) }
-                .map { f -> f.copy(options = f.options.filterNot { CsCategories.isAdult(it.label) }) }
-                .filter { it.options.isNotEmpty() },
-            sorts = s.sorts.filterNot { CsCategories.isAdult(it.label) },
-            colors = s.colors ?: familyColors(s.name) ?: PALETTE[i % PALETTE.size],
-            slug = s.slug.replace(Regex("[^A-Za-z0-9_-]"), "_"),
+    val sections: List<Section> by lazy {
+        sections.filterNot { CsCategories.isAdult(it.name) }.mapIndexed { i, s ->
+            s.copy(
+                filters = s.filters.filterNot { CsCategories.isAdult(it.name) }
+                    .map { f -> f.copy(options = f.options.filterNot { CsCategories.isAdult(it.label) }) }
+                    .filter { it.options.isNotEmpty() },
+                sorts = s.sorts.filterNot { CsCategories.isAdult(it.label) },
+                colors = s.colors ?: familyColors(s.name) ?: PALETTE[i % PALETTE.size],
+                slug = s.slug.replace(Regex("[^A-Za-z0-9_-]"), "_"),
+            )
+        }.map { if (inEnglish) english(it) else it }
+    }
+
+    // Labels follow the site's own language. An English site's categories are in English alone
+    // ("Thai Dramas", "Genre"); a Chinese site's keep the English beside the Chinese on cards.
+    // Read late: a provider may build its CsBrowse before its own lang is set.
+    private val inEnglish: Boolean get() = (api.lang as String?).orEmpty().startsWith("en")
+
+    private fun english(s: Section): Section {
+        fun word(label: String) = englishOnly(label).ifEmpty { label }
+        val name = englishOnly(s.english).ifEmpty { s.name }
+        return s.copy(
+            name = name,
+            english = name,
+            filters = s.filters.map { f -> f.copy(name = word(f.name), options = f.options.map { o -> o.copy(label = word(o.label)) }) },
+            sorts = s.sorts.map { o -> o.copy(label = word(o.label)) },
         )
     }
 
@@ -145,7 +163,7 @@ class CsBrowse private constructor(
 
     /** [content] with the "分类 Categories" row first, only where we show categories ourselves (CloudStream). */
     fun mainPage(content: List<MainPageData>): List<MainPageData> =
-        if (!showsRow) content else listOf(MainPageData(ROW_NAME, ROW_DATA, true)) + content
+        if (!showsRow) content else listOf(MainPageData(if (inEnglish) "Categories" else ROW_NAME, ROW_DATA, true)) + content
 
     /** The row's cards for getMainPage, or null when [request] is another row. */
     fun rowPage(request: MainPageRequest): HomePageResponse? {
@@ -215,6 +233,15 @@ class CsBrowse private constructor(
             fetch(section, sort?.let { mapOf(CsCategories.SORT to it) }.orEmpty(), "", 1).items.map { it.response }
         }.getOrDefault(emptyList())
         val what = if (sort != null) "热播 · Popular" else "最新 · Newest"
+        if (inEnglish) {
+            return api.newMovieLoadResponse("${section.name} · Category", url, TvType.Others, url) {
+                posterUrl = tileUrl(section)
+                backgroundPosterUrl = tileUrl(section)
+                plot = "Press ▶ / OK to reopen the ${section.name} browser: filters, search and every title."
+                tags = listOf("Category", section.name)
+                recommendations = top
+            }
+        }
         return api.newMovieLoadResponse(if (section.sameName) "${section.name} · 分类 Category" else "${section.name} · 分类 ${section.english}", url, TvType.Others, url) {
             posterUrl = tileUrl(section)
             backgroundPosterUrl = tileUrl(section)
@@ -301,27 +328,8 @@ class CsBrowse private constructor(
     // ---- SkyStream Dev's own category screen (shared/CsCategories.kt) ----
 
     /** For `fun csCategories(): String`. */
-    fun categoriesJson(): String {
-        // English sources show English names in SkyStream's chips ("Movies", "Genre"), not "电影 / 类型 Genre".
-        if (!api.lang.startsWith("en")) {
-            return CsCategories.json(sections.map { CsCategories.Category(it.id, it.name, it.filters, it.sorts) })
-        }
-        return CsCategories.json(
-            sections.map { s ->
-                CsCategories.Category(
-                    s.id,
-                    englishOnly(s.english).ifEmpty { s.name },
-                    s.filters.map { f ->
-                        f.copy(
-                            name = englishOnly(f.name).ifEmpty { f.name },
-                            options = f.options.map { o -> o.copy(label = englishOnly(o.label).ifEmpty { o.label }) },
-                        )
-                    },
-                    s.sorts.map { o -> o.copy(label = englishOnly(o.label).ifEmpty { o.label }) },
-                )
-            },
-        )
-    }
+    fun categoriesJson(): String =
+        CsCategories.json(sections.map { CsCategories.Category(it.id, it.name, it.filters, it.sorts) })
 
     /** "类型 Genre" → "Genre"; a label with no Latin letters comes back empty (the caller keeps the original). */
     private fun englishOnly(label: String): String =
@@ -573,8 +581,8 @@ class CsBrowse private constructor(
         const val ROW_DATA = "csasian-categories"
         private const val PATH = "/csasian-category/"
         private const val TAG = "CsBrowse"
-        // v2: 30:19 tiles with a safe area (v1 was 16:9, and CloudStream's crop cut its text).
-        private const val TILE_VERSION = 3
+        // v4: English sites' tiles in English alone. v2: 30:19 tiles with a safe area (v1 was 16:9, and CloudStream's crop cut its text).
+        private const val TILE_VERSION = 4
         private const val TILE_W = 960
         private const val TILE_H = 608
 

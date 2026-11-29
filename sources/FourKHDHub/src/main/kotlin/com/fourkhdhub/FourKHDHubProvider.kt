@@ -371,8 +371,20 @@ class FourKHDHubProvider : MainAPI() {
             Stream("Pixel", "https://pixeldrain.dev/api/file/$id?download")
         }
         // The R2 "FSL" link is a real signed MKV URL; the others are fallbacks for when it is missing.
-        return listOf(fsl, fast, pixel).firstOrNull { it.isNotEmpty() }
-            ?.filter { it.url.startsWith("http") }?.distinctBy { it.url }.orEmpty()
+        // "10Gbps" often opens a web page instead of the file, which no player can play.
+        return listOf(fsl, fast, pixel).map { list -> list.filter { it.url.startsWith("http") }.distinctBy { it.url } }
+            .map { list -> if (list.firstOrNull()?.server == "10Gbps") list.filter { isFile(it.url) } else list }
+            .firstOrNull { it.isNotEmpty() }.orEmpty()
+    }
+
+    /** Whether [url] answers with a file rather than a web page. */
+    private suspend fun isFile(url: String): Boolean = try {
+        val response = app.head(url, headers = mapOf("User-Agent" to userAgent), timeout = 6L)
+        response.isSuccessful && !response.headers["Content-Type"].orEmpty().contains("text/html", true)
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (_: Throwable) {
+        false
     }
 
     private fun isHost(url: String, prefix: String): Boolean =

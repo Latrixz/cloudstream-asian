@@ -68,6 +68,9 @@ If these sources are useful to you, you can support their upkeep:
 | Darkvod (黑夜影院) | darkvod.com | Chinese |
 | Mujizy (母鸡资源) | mujiziyuan.com | Chinese |
 | Cilixiong (磁力熊) | cilixiong.org | Chinese (top-rated movies and series, with magnet links) |
+| KokoTV | kokotv.me | Chinese (Hong Kong dramas, variety, movies, Cantonese dubs, short dramas) |
+| Gimy (剧迷 Gimy) | gimyai.tw | Chinese (series, movies, anime, variety, short dramas) |
+| MyAsianTV | myasiantv.es | English (Thai, Hong Kong, Korean, Chinese and Japanese dramas) |
 | Kissasian | kissasian.ng | English (Asian dramas) |
 | Dramanice | dramanice.cyou | English (Asian dramas, movies, K-shows) |
 | Crackle | crackle.beauty | English |
