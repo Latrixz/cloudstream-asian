@@ -1,5 +1,6 @@
 package com.aigua
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
@@ -182,7 +183,7 @@ class AiguaProvider : MainAPI() {
             val id = videoIdOf(link.attr("href")) ?: return@mapNotNull null
             val title = titles[id]?.ifBlank { null } ?: return@mapNotNull null
             newTvSeriesSearchResponse(title, detailUrl(id), TvType.TvSeries) {
-                posterUrl = imageOf(link.selectFirst("img"))
+                posterUrl = csPoster(imageOf(link.selectFirst("img")))
             }
         }.distinctBy { it.url }
     }
@@ -286,7 +287,7 @@ class AiguaProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, pageUrl, type, episodeUrl(videoId, episodes[0].chapterId)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -301,7 +302,7 @@ class AiguaProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, pageUrl, type, list) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -420,12 +421,12 @@ class AiguaProvider : MainAPI() {
     private fun searchResult(title: String, href: String, poster: String?, type: TvType, score: Double?): SearchResponse =
         if (type == TvType.Movie) {
             newMovieSearchResponse(title, href, type) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.score = score?.let { Score.from10(it) }
             }
         } else {
             newTvSeriesSearchResponse(title, href, type) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.score = score?.let { Score.from10(it) }
             }
         }

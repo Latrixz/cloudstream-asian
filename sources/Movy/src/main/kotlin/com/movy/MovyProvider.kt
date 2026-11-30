@@ -1,5 +1,6 @@
 package com.movy
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsTmdbBrowse
 import com.csasian.shared.CsSearch
 import com.csasian.shared.CsBackup
@@ -150,8 +151,8 @@ class MovyProvider : MainAPI() {
 
         if (type == "movie") {
             return newMovieLoadResponse(title, url, TvType.Movie, "$mainUrl/movie/$id") {
-                posterUrl = poster
-                backgroundPosterUrl = backdrop
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(backdrop)
                 plot = plotText
                 year = yearValue
                 score = scoreValue
@@ -168,8 +169,8 @@ class MovyProvider : MainAPI() {
         val episodes = loadEpisodes(id, d)
         if (episodes.isEmpty()) throw ErrorLoadingException("No aired episodes")
         return newTvSeriesLoadResponse(title, url, TvType.TvSeries, episodes) {
-            posterUrl = poster
-            backgroundPosterUrl = backdrop
+            posterUrl = csPoster(poster)
+            backgroundPosterUrl = csPoster(backdrop)
             plot = plotText
             year = yearValue
             score = scoreValue
@@ -202,7 +203,7 @@ class MovyProvider : MainAPI() {
                     season = seasonNumber
                     episode = number
                     description = ep.text("overview")
-                    posterUrl = image(ep.text("still_path"), "w500")
+                    posterUrl = csPoster(image(ep.text("still_path"), "w500"))
                     runTime = ep["runtime"]?.asInt()?.takeIf { it > 0 }
                     score = ep["vote_average"]?.asDouble()?.takeIf { it > 0 }?.let { Score.from10(it) }
                     addDate(airDate)
@@ -398,13 +399,13 @@ class MovyProvider : MainAPI() {
             val scoreValue = item["vote_average"]?.asDouble()?.takeIf { it > 0 }?.let { Score.from10(it) }
             if (type == "movie") {
                 newMovieSearchResponse(title, url, TvType.Movie) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     year = yearValue
                     score = scoreValue
                 }
             } else {
                 newTvSeriesSearchResponse(title, url, TvType.TvSeries) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     year = yearValue
                     score = scoreValue
                 }

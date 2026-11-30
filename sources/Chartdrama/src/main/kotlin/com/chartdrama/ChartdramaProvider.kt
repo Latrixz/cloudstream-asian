@@ -1,5 +1,6 @@
 package com.chartdrama
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -147,7 +148,7 @@ class ChartdramaProvider : MainAPI() {
 
     private fun Card.toSearchResult(): SearchResponse =
         newTvSeriesSearchResponse(title, titleUrl(app, slug), typeOf(title)) {
-            posterUrl = poster(cover)
+            posterUrl = csPoster(poster(cover))
             posterHeaders = POSTER_HEADERS
         }
 
@@ -257,7 +258,7 @@ class ChartdramaProvider : MainAPI() {
             }
         }
         return newTvSeriesLoadResponse(title, titleUrl(app, slug), typeOf(title), episodes) {
-            posterUrl = poster(watch.text("cover"))
+            posterUrl = csPoster(poster(watch.text("cover")))
             posterHeaders = POSTER_HEADERS
             plot = watch.text("synopsis")
             tags = listOf(app.label) + watch.path("tags").mapNotNull { it.asText().trim().ifBlank { null } }

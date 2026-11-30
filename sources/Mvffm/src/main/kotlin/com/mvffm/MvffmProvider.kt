@@ -1,5 +1,6 @@
 package com.mvffm
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBase64
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -262,14 +263,14 @@ class MvffmProvider : MainAPI() {
 
         return if (type == TvType.Movie) {
             newMovieLoadResponse(title, url, type, "$url#ep=") {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
                 this.score = rating?.let { Score.from10(it) }
                 this.actors = actors
                 this.duration = duration
-                this.backgroundPosterUrl = background
+                this.backgroundPosterUrl = csPoster(background)
                 this.recommendations = recommended
             }
         } else {
@@ -282,14 +283,14 @@ class MvffmProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, url, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
                 this.score = rating?.let { Score.from10(it) }
                 this.actors = actors
                 this.duration = duration
-                this.backgroundPosterUrl = background
+                this.backgroundPosterUrl = csPoster(background)
                 this.recommendations = recommended
             }
         }
@@ -499,8 +500,8 @@ class MvffmProvider : MainAPI() {
         quality: SearchQuality? = null,
     ): SearchResponse =
         if (type == TvType.Movie) {
-            newMovieSearchResponse(title, href, type) { posterUrl = poster; this.quality = quality }
+            newMovieSearchResponse(title, href, type) { posterUrl = csPoster(poster); this.quality = quality }
         } else {
-            newTvSeriesSearchResponse(title, href, type) { posterUrl = poster; this.quality = quality }
+            newTvSeriesSearchResponse(title, href, type) { posterUrl = csPoster(poster); this.quality = quality }
         }
 }

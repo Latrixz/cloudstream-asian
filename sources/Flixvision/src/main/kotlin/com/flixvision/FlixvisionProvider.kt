@@ -1,5 +1,6 @@
 package com.flixvision
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsSearch
 import com.csasian.shared.CsCategories
 import com.csasian.shared.CsBrowse
@@ -149,12 +150,12 @@ class FlixvisionProvider : MainAPI() {
             val year = node.str("year")?.take(4)?.toIntOrNull()
             if (node.str("type") == "tv" || slugOf(href).startsWith("tv-")) {
                 newTvSeriesSearchResponse(title, href, TvType.TvSeries) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     this.year = year
                 }
             } else {
                 newMovieSearchResponse(title, href, TvType.Movie) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     this.year = year
                 }
             }
@@ -234,8 +235,8 @@ class FlixvisionProvider : MainAPI() {
         if (!isTv) {
             val data = if (tmdbId != null) "$pageUrl?tmdb=$tmdbId" else pageUrl
             return newMovieLoadResponse(title, pageUrl, TvType.Movie, data) {
-                posterUrl = poster
-                backgroundPosterUrl = backdrop
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(backdrop)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -249,8 +250,8 @@ class FlixvisionProvider : MainAPI() {
 
         val episodes = buildEpisodes(document, pageUrl, tmdbId)
         return newTvSeriesLoadResponse(title, pageUrl, TvType.TvSeries, episodes) {
-            posterUrl = poster
-            backgroundPosterUrl = backdrop
+            posterUrl = csPoster(poster)
+            backgroundPosterUrl = csPoster(backdrop)
             this.plot = plot
             this.year = year
             this.tags = tags
@@ -335,7 +336,7 @@ class FlixvisionProvider : MainAPI() {
                     this.name = s?.name ?: m?.name ?: "Episode $number"
                     this.season = season
                     this.episode = number
-                    this.posterUrl = m?.still
+                    this.posterUrl = csPoster(m?.still)
                     this.description = m?.overview
                     this.runTime = s?.runtime ?: m?.runtime
                 }
@@ -401,8 +402,8 @@ class FlixvisionProvider : MainAPI() {
         val backdrop = meta?.str("backdrop")
         if (!isTv) {
             return newMovieLoadResponse(name, pageUrl, TvType.Movie, "$pageUrl?tmdb=$tmdbId") {
-                posterUrl = poster ?: metaPoster
-                backgroundPosterUrl = backdrop
+                posterUrl = csPoster(poster ?: metaPoster)
+                backgroundPosterUrl = csPoster(backdrop)
                 this.year = year ?: metaYear
                 this.plot = plot
                 this.score = score
@@ -413,8 +414,8 @@ class FlixvisionProvider : MainAPI() {
             }
         }
         return newTvSeriesLoadResponse(name, pageUrl, TvType.TvSeries, buildEpisodes(null, pageUrl, tmdbId)) {
-            posterUrl = poster ?: metaPoster
-            backgroundPosterUrl = backdrop
+            posterUrl = csPoster(poster ?: metaPoster)
+            backgroundPosterUrl = csPoster(backdrop)
             this.year = year ?: metaYear
             this.plot = plot
             this.score = score
@@ -638,13 +639,13 @@ class FlixvisionProvider : MainAPI() {
         val quality = CsQuality.from(selectFirst(".bf-card__qual")?.text())
         return if (slugOf(url).startsWith("tv-")) {
             newTvSeriesSearchResponse(title, url, TvType.TvSeries) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.year = year
                 this.quality = quality
             }
         } else {
             newMovieSearchResponse(title, url, TvType.Movie) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.year = year
                 this.quality = quality
             }

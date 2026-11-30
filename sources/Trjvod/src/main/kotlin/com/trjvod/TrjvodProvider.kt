@@ -1,5 +1,6 @@
 package com.trjvod
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsMacCms
@@ -172,7 +173,7 @@ class TrjvodProvider : MainAPI() {
             val id = item.id ?: return@mapNotNull null
             val title = item.name?.trim()?.ifBlank { null } ?: return@mapNotNull null
             newTvSeriesSearchResponse(title, "$mainUrl/index.php/vod/detail/id/$id.html", TvType.TvSeries) {
-                posterUrl = item.pic?.takeIf { it.isNotBlank() }?.let { fixUrl(it) }
+                posterUrl = csPoster(item.pic?.takeIf { it.isNotBlank() }?.let { fixUrl(it) })
             }
         }
     }
@@ -260,7 +261,7 @@ class TrjvodProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(detailUrl, canonical[0], movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -276,7 +277,7 @@ class TrjvodProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -540,9 +541,9 @@ class TrjvodProvider : MainAPI() {
         val remark = link.selectFirst(".pic_text:not(.text_dy)")?.text()?.trim().orEmpty()
         val resolved = type ?: guessType(remark)
         return if (resolved == TvType.Movie) {
-            newMovieSearchResponse(title, href, resolved) { posterUrl = poster }
+            newMovieSearchResponse(title, href, resolved) { posterUrl = csPoster(poster) }
         } else {
-            newTvSeriesSearchResponse(title, href, resolved) { posterUrl = poster }
+            newTvSeriesSearchResponse(title, href, resolved) { posterUrl = csPoster(poster) }
         }
     }
 

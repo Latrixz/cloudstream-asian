@@ -1,5 +1,6 @@
 package com.qwfilm
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsQuality
@@ -178,7 +179,7 @@ class QwfilmProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(detailUrl, canonical[0], movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -194,7 +195,7 @@ class QwfilmProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -335,9 +336,9 @@ class QwfilmProvider : MainAPI() {
         val finalType = type ?: guessType(remark, tag)
         val poster = imageOf(img)
         return if (finalType == TvType.Movie) {
-            newMovieSearchResponse(title, href, finalType) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newMovieSearchResponse(title, href, finalType) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         } else {
-            newTvSeriesSearchResponse(title, href, finalType) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newTvSeriesSearchResponse(title, href, finalType) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         }
     }
 

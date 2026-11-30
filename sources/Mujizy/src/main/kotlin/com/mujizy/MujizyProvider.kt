@@ -1,5 +1,6 @@
 package com.mujizy
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsAdStrip
 import com.csasian.shared.CsBackup
@@ -213,7 +214,7 @@ class MujizyProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(id, 0)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -228,7 +229,7 @@ class MujizyProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, list) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -345,12 +346,12 @@ class MujizyProvider : MainAPI() {
         val movie = categoryType == TvType.Movie && episodeCount <= 1
         return if (movie) {
             newMovieSearchResponse(title, detailUrl(id), TvType.Movie) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 quality = CsQuality.from(remarks)
             }
         } else {
             newTvSeriesSearchResponse(title, detailUrl(id), if (categoryType == TvType.Movie) TvType.TvSeries else categoryType) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 quality = CsQuality.from(remarks)
             }
         }

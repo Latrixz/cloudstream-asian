@@ -1,5 +1,6 @@
 package com.myasiantv
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
@@ -386,10 +387,10 @@ class MyasiantvProvider : MainAPI() {
         val (title, cardYear) = splitYear(raw)
         if (poster != null && episode == null) posters[keyOf(url)] = poster
         return if (url.contains("/movies/")) {
-            newMovieSearchResponse(title, url, TvType.Movie) { posterUrl = poster; year = cardYear }
+            newMovieSearchResponse(title, url, TvType.Movie) { posterUrl = csPoster(poster); year = cardYear }
         } else {
             newTvSeriesSearchResponse(if (episode != null) "$title Episode $episode" else title, url, TvType.AsianDrama) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 year = cardYear
             }
         }
@@ -535,7 +536,7 @@ class MyasiantvProvider : MainAPI() {
 
         if (showUrl.contains("/movies/")) {
             return newMovieLoadResponse(title, showUrl, TvType.Movie, showUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -567,7 +568,7 @@ class MyasiantvProvider : MainAPI() {
             }
         }
         return newTvSeriesLoadResponse(title, showUrl, TvType.AsianDrama, episodes) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.plot = plot
             this.year = year
             this.tags = tags

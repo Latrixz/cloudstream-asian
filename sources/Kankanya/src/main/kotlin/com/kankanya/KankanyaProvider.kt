@@ -1,5 +1,6 @@
 package com.kankanya
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -303,7 +304,7 @@ class KankanyaProvider : MainAPI() {
 
         return if (type == TvType.Movie || type == TvType.AnimeMovie) {
             newMovieLoadResponse(title, detailUrl, type, detailUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -320,7 +321,7 @@ class KankanyaProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -658,12 +659,12 @@ class KankanyaProvider : MainAPI() {
     private fun searchResult(title: String, href: String, poster: String?, type: TvType, note: String?): SearchResponse =
         if (type == TvType.Movie) {
             newMovieSearchResponse(title, href, type) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 quality = CsQuality.from(note)
             }
         } else {
             newTvSeriesSearchResponse(title, href, type) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 quality = CsQuality.from(note)
             }
         }

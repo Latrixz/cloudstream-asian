@@ -1,5 +1,6 @@
 package com.nangua
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsAdStrip
 import com.csasian.shared.CsBackup
@@ -252,8 +253,8 @@ class NanguaProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, pageUrl, type, "$pageUrl#ep=") {
-                posterUrl = poster
-                backgroundPosterUrl = background
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(background)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -268,8 +269,8 @@ class NanguaProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, pageUrl, type, episodes) {
-                posterUrl = poster
-                backgroundPosterUrl = background
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(background)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -402,13 +403,13 @@ class NanguaProvider : MainAPI() {
         }
         return if (movie) {
             newMovieSearchResponse(title, href, TvType.Movie) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 quality = CsQuality.from(latest)
                 year = path("year").asInt(0).takeIf { it in 1900..2100 }
             }
         } else {
             newTvSeriesSearchResponse(title, href, seriesType(channel)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 quality = CsQuality.from(latest)
                 year = path("year").asInt(0).takeIf { it in 1900..2100 }
             }

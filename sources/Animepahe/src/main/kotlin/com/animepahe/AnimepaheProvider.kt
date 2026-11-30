@@ -1,5 +1,6 @@
 package com.animepahe
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBase64
 import com.csasian.anime.MegaPlay
 import com.csasian.shared.CsBackup
@@ -208,7 +209,7 @@ class AnimepaheProvider : MainAPI() {
         val type = tvTypeOf(selectFirst(".typez")?.text().orEmpty())
         val dub = DUB_TITLE.containsMatchIn(title) || selectFirst(".sb.Dub") != null
         return newAnimeSearchResponse(title, href, type) {
-            posterUrl = imageOf(selectFirst("img"))
+            posterUrl = csPoster(imageOf(selectFirst("img")))
             addDubStatus(dub, !dub)
         }
     }
@@ -312,7 +313,7 @@ class AnimepaheProvider : MainAPI() {
         if (type == TvType.AnimeMovie && episodes.size <= 1) {
             val movieUrl = episodes.firstOrNull()?.first ?: throw ErrorLoadingException("No video yet (not released)")
             return newMovieLoadResponse(title, seriesUrl, TvType.AnimeMovie, movieUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -335,7 +336,7 @@ class AnimepaheProvider : MainAPI() {
             }
         }
         return newAnimeLoadResponse(title, seriesUrl, type) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.plot = plot
             this.year = year
             this.tags = tags

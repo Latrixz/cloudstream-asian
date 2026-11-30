@@ -1,5 +1,6 @@
 package com.reelfren
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -324,7 +325,7 @@ class ReelfrenProvider : MainAPI() {
             }
         }
         return newTvSeriesLoadResponse(card.title, titleUrl(card), typeOf(card), episodes) {
-            posterUrl = card.cover
+            posterUrl = csPoster(card.cover)
             plot = card.intro
             tags = listOf(app, "Short drama")
         }
@@ -478,7 +479,7 @@ class ReelfrenProvider : MainAPI() {
 
     private fun Card.toSearchResult(): SearchResponse =
         newTvSeriesSearchResponse(title, titleUrl(this), typeOf(this)) {
-            posterUrl = cover
+            posterUrl = csPoster(cover)
         }
 
     /** https://reelfren.net/drama/<app>/<id>#t=..&c=..&i=..&n=.. : the card travels with the link. */

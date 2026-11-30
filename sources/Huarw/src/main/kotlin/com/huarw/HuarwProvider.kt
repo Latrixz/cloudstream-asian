@@ -1,5 +1,6 @@
 package com.huarw
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsMacCms
@@ -243,7 +244,7 @@ class HuarwProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(detailUrl, canonical[0], movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -259,7 +260,7 @@ class HuarwProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -503,9 +504,9 @@ class HuarwProvider : MainAPI() {
     /** [remark] is the card's own label ("HD中字", "TC", "更新至10集"); only real quality labels become a badge. */
     private fun searchResult(title: String, href: String, poster: String?, type: TvType, remark: String? = null): SearchResponse =
         if (type == TvType.Movie) {
-            newMovieSearchResponse(title, href, type) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newMovieSearchResponse(title, href, type) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         } else {
-            newTvSeriesSearchResponse(title, href, type) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newTvSeriesSearchResponse(title, href, type) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         }
 
     companion object {

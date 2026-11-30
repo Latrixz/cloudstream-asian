@@ -1,5 +1,6 @@
 package com.crackle
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsTmdbBrowse
 import com.csasian.shared.CsSearch
 import com.csasian.shared.CsBackup
@@ -165,8 +166,8 @@ class CrackleProvider : MainAPI() {
 
         if (type == "movie") {
             return newMovieLoadResponse(title, url, TvType.Movie, "$mainUrl/play/movie/$id") {
-                posterUrl = poster
-                backgroundPosterUrl = backdrop
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(backdrop)
                 plot = plotText
                 year = yearValue
                 score = scoreValue
@@ -185,8 +186,8 @@ class CrackleProvider : MainAPI() {
         val runtime = d["episode_run_time"]?.firstOrNull()?.asInt()?.takeIf { it > 0 }
             ?: d["last_episode_to_air"]?.get("runtime")?.asInt()?.takeIf { it > 0 }
         return newTvSeriesLoadResponse(title, url, TvType.TvSeries, episodes) {
-            posterUrl = poster
-            backgroundPosterUrl = backdrop
+            posterUrl = csPoster(poster)
+            backgroundPosterUrl = csPoster(backdrop)
             plot = plotText
             year = yearValue
             score = scoreValue
@@ -224,7 +225,7 @@ class CrackleProvider : MainAPI() {
                         season = seasonNumber
                         episode = number
                         description = ep.text("overview")
-                        posterUrl = image(ep.text("still_path"), "w300")
+                        posterUrl = csPoster(image(ep.text("still_path"), "w300"))
                         runTime = ep["runtime"]?.asInt()?.takeIf { it > 0 }
                         score = ep["vote_average"]?.asDouble()?.takeIf { it > 0 }?.let { Score.from10(it) }
                         addDate(airDate)
@@ -353,13 +354,13 @@ class CrackleProvider : MainAPI() {
             val scoreValue = item["vote_average"]?.asDouble()?.takeIf { it > 0 }?.let { Score.from10(it) }
             if (type == "movie") {
                 newMovieSearchResponse(title, url, TvType.Movie) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     year = yearValue
                     score = scoreValue
                 }
             } else {
                 newTvSeriesSearchResponse(title, url, TvType.TvSeries) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     year = yearValue
                     score = scoreValue
                 }

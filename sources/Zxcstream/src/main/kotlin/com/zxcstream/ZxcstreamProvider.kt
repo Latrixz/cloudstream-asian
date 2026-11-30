@@ -1,5 +1,6 @@
 package com.zxcstream
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsSearch
@@ -198,8 +199,8 @@ class ZxcstreamProvider : MainAPI() {
 
         if (type == "movie") {
             return newMovieLoadResponse(title, url, showType, "$mainUrl/watch/movie/$id") {
-                posterUrl = poster
-                backgroundPosterUrl = backdrop
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(backdrop)
                 logoUrl = logo
                 plot = plotText
                 year = yearValue
@@ -217,8 +218,8 @@ class ZxcstreamProvider : MainAPI() {
         val episodes = loadEpisodes(id, d)
         if (episodes.isEmpty()) throw ErrorLoadingException("No aired episodes")
         return newTvSeriesLoadResponse(title, url, showType, episodes) {
-            posterUrl = poster
-            backgroundPosterUrl = backdrop
+            posterUrl = csPoster(poster)
+            backgroundPosterUrl = csPoster(backdrop)
             logoUrl = logo
             plot = plotText
             year = yearValue
@@ -249,7 +250,7 @@ class ZxcstreamProvider : MainAPI() {
                     season = seasonNumber
                     episode = number
                     description = ep.text("overview")
-                    posterUrl = image(ep.text("still_path"), "w500")
+                    posterUrl = csPoster(image(ep.text("still_path"), "w500"))
                     runTime = ep["runtime"]?.asInt()?.takeIf { it > 0 }
                     score = ep["vote_average"]?.asDouble()?.takeIf { it > 0 }?.let { Score.from10(it) }
                     addDate(airDate)
@@ -297,13 +298,13 @@ class ZxcstreamProvider : MainAPI() {
             val tvType = typeOf(type, item)
             if (type == "movie") {
                 newMovieSearchResponse(title, url, tvType) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     year = yearValue
                     score = scoreValue
                 }
             } else {
                 newTvSeriesSearchResponse(title, url, tvType) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     year = yearValue
                     score = scoreValue
                 }

@@ -1,5 +1,6 @@
 package com.donghuastream
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsSearch
 import com.csasian.shared.CsCategories
 import com.csasian.shared.CsBrowse
@@ -216,7 +217,7 @@ class DonghuastreamProvider : MainAPI() {
 
         return if (isMovieType && entries.size == 1) {
             newMovieLoadResponse(title, detailUrl, TvType.AnimeMovie, entries[0].url) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -233,7 +234,7 @@ class DonghuastreamProvider : MainAPI() {
                 }
             }
             newAnimeLoadResponse(title, detailUrl, if (isMovieType) TvType.AnimeMovie else TvType.Anime) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -416,7 +417,7 @@ class DonghuastreamProvider : MainAPI() {
             val poster = imageOf(link.selectFirst("img"))
             val isMovie = link.selectFirst(".typez")?.text()?.contains("Movie", true) == true
             newAnimeSearchResponse(title, href, if (isMovie) TvType.AnimeMovie else TvType.Anime) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
             }
         }?.distinctBy { it.url }.orEmpty()
 

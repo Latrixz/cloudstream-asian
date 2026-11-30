@@ -1,5 +1,6 @@
 package com.kkys
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsAdStrip
 import com.csasian.shared.CsBackup
@@ -383,7 +384,7 @@ class KkysProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(detailUrl, servers, canonical, 0, movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -399,7 +400,7 @@ class KkysProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -611,13 +612,13 @@ class KkysProvider : MainAPI() {
     ): SearchResponse =
         if (type == TvType.Movie) {
             newMovieSearchResponse(title, href, type) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 quality = CsQuality.from(badge)
                 this.score = score?.let { Score.from10(it) }
             }
         } else {
             newTvSeriesSearchResponse(title, href, type) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 quality = CsQuality.from(badge)
                 this.score = score?.let { Score.from10(it) }
             }

@@ -1,5 +1,6 @@
 package com.uvod
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
@@ -231,7 +232,7 @@ class UvodProvider : MainAPI() {
         return if (isMovie) {
             val movieType = if (type == TvType.TvSeries || type == TvType.AsianDrama) TvType.Movie else type
             newMovieLoadResponse(video.title, detailUrl, movieType, episodeUrl(video.id, freeFragments[0].id)) {
-                posterUrl = video.pic?.ifBlank { null }
+                posterUrl = csPoster(video.pic?.ifBlank { null })
                 plot = plotText
                 this.year = year
                 this.tags = tags
@@ -252,7 +253,7 @@ class UvodProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(video.title, detailUrl, type, episodes) {
-                posterUrl = video.pic?.ifBlank { null }
+                posterUrl = csPoster(video.pic?.ifBlank { null })
                 plot = plotText
                 this.year = year
                 this.tags = tags
@@ -352,9 +353,9 @@ class UvodProvider : MainAPI() {
         val type = typeOf(parentCategoryId, categoryId, multipleFragment)
         val poster = pic?.ifBlank { null }
         return if (type == TvType.Movie) {
-            newMovieSearchResponse(title, playUrl(id), type) { posterUrl = poster }
+            newMovieSearchResponse(title, playUrl(id), type) { posterUrl = csPoster(poster) }
         } else {
-            newTvSeriesSearchResponse(title, playUrl(id), type) { posterUrl = poster }
+            newTvSeriesSearchResponse(title, playUrl(id), type) { posterUrl = csPoster(poster) }
         }
     }
 

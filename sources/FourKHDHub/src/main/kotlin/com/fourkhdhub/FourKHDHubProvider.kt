@@ -1,5 +1,6 @@
 package com.fourkhdhub
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsSearch
 
@@ -150,7 +151,7 @@ class FourKHDHubProvider : MainAPI() {
         if (!isSeries) {
             if (movieFiles(document).isEmpty()) throw ErrorLoadingException("No download files on this page")
             return newMovieLoadResponse(title, detailUrl, TvType.Movie, detailUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -177,7 +178,7 @@ class FourKHDHubProvider : MainAPI() {
             }
         }
         return newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.plot = plot
             this.year = year
             this.tags = tags
@@ -312,9 +313,9 @@ class FourKHDHubProvider : MainAPI() {
         val year = selectFirst(".movie-card-meta")?.text()?.let { Regex("""(19|20)\d{2}""").find(it)?.value?.toIntOrNull() }
         val badge = cardQuality(this)
         return if (url.contains("-series-")) {
-            newTvSeriesSearchResponse(title, url, hint ?: TvType.TvSeries) { posterUrl = poster; this.year = year; quality = badge }
+            newTvSeriesSearchResponse(title, url, hint ?: TvType.TvSeries) { posterUrl = csPoster(poster); this.year = year; quality = badge }
         } else {
-            newMovieSearchResponse(title, url, TvType.Movie) { posterUrl = poster; this.year = year; quality = badge }
+            newMovieSearchResponse(title, url, TvType.Movie) { posterUrl = csPoster(poster); this.year = year; quality = badge }
         }
     }
 

@@ -1,5 +1,6 @@
 package com.onetouchtv
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBase64
 import com.csasian.shared.CsSearch
 import com.csasian.shared.CsCategories
@@ -229,8 +230,8 @@ class OneTouchTVProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, TvType.Movie, episodeData(detailUrl, episodes[0].first, episodes[0].third)) {
-                posterUrl = poster
-                backgroundPosterUrl = background
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(background)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -249,8 +250,8 @@ class OneTouchTVProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, if (type == TvType.Movie) TvType.AsianDrama else type, list) {
-                posterUrl = poster
-                backgroundPosterUrl = background
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(background)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -374,11 +375,11 @@ class OneTouchTVProvider : MainAPI() {
             val year = item.text("year")?.take(4)?.toIntOrNull() ?: titleYear
             when (val type = typeOf(item.text("type"))) {
                 TvType.Movie -> newMovieSearchResponse(title, href, type) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     this.year = year
                 }
                 else -> newTvSeriesSearchResponse(title, href, type) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     this.year = year
                 }
             }

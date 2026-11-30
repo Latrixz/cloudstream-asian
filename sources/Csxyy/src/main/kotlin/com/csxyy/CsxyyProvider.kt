@@ -1,5 +1,6 @@
 package com.csxyy
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsAdStrip
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -247,7 +248,7 @@ class CsxyyProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(detailUrl, canonical[0], movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -263,7 +264,7 @@ class CsxyyProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -535,9 +536,9 @@ class CsxyyProvider : MainAPI() {
     /** No quality badges: the cards only say "全集", "更新至10集" etc. */
     private fun searchResult(title: String, href: String, poster: String?, type: TvType): SearchResponse =
         if (type == TvType.Movie) {
-            newMovieSearchResponse(title, href, type) { posterUrl = poster }
+            newMovieSearchResponse(title, href, type) { posterUrl = csPoster(poster) }
         } else {
-            newTvSeriesSearchResponse(title, href, type) { posterUrl = poster }
+            newTvSeriesSearchResponse(title, href, type) { posterUrl = csPoster(poster) }
         }
 
     companion object {

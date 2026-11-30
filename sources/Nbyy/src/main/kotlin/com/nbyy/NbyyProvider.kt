@@ -1,5 +1,6 @@
 package com.nbyy
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
@@ -189,7 +190,7 @@ class NbyyProvider : MainAPI() {
         return if (!isSeries) {
             // /d0vod/{id} returns the servers of every version (HD, 中字, ...) at once.
             newMovieLoadResponse(title, detailUrl, type, detailUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -207,7 +208,7 @@ class NbyyProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -323,13 +324,13 @@ class NbyyProvider : MainAPI() {
         val type = typeOf(remark)
         return if (type == TvType.Movie) {
             newMovieSearchResponse(title, href, type) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.score = score?.let { Score.from10(it) }
                 quality = CsQuality.from(remark)
             }
         } else {
             newTvSeriesSearchResponse(title, href, type) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.score = score?.let { Score.from10(it) }
                 quality = CsQuality.from(remark)
             }

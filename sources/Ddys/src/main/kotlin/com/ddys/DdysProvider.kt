@@ -1,5 +1,6 @@
 package com.ddys
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 
 import com.fasterxml.jackson.databind.ObjectMapper
@@ -136,7 +137,7 @@ class DdysProvider : MainAPI() {
 
         return if (!isSeries) {
             newMovieLoadResponse(title, url, TvType.Movie, "$url#ep=0") {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -152,7 +153,7 @@ class DdysProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, url, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -301,10 +302,10 @@ class DdysProvider : MainAPI() {
         // "2023 · 剧集"; the first div.text-xs is the hidden 暂无海报 placeholder, so match on the separator.
         val kind = select("div.text-xs").firstOrNull { it.text().contains('·') }?.text().orEmpty()
         return if (kind.contains("电影")) {
-            newMovieSearchResponse(title, href, TvType.Movie) { posterUrl = poster }
+            newMovieSearchResponse(title, href, TvType.Movie) { posterUrl = csPoster(poster) }
         } else {
             val type = if (kind.contains("动漫")) TvType.Anime else TvType.TvSeries
-            newTvSeriesSearchResponse(title, href, type) { posterUrl = poster }
+            newTvSeriesSearchResponse(title, href, type) { posterUrl = csPoster(poster) }
         }
     }
 

@@ -1,5 +1,6 @@
 package com.dramafren
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -169,7 +170,7 @@ class DramafrenProvider : MainAPI() {
             val title = (a.selectFirst("h2.entry-title")?.text() ?: a.attr("title")).trim().ifBlank { return@mapNotNull null }
             if (isAdult(title)) return@mapNotNull null
             newTvSeriesSearchResponse(title, href, TvType.AsianDrama) {
-                posterUrl = image(a.selectFirst("img"))
+                posterUrl = csPoster(image(a.selectFirst("img")))
             }
         }
 
@@ -262,7 +263,7 @@ class DramafrenProvider : MainAPI() {
 
     private fun Book.toSearchResult(): SearchResponse =
         newTvSeriesSearchResponse(title, bookUrl(id), TvType.TvSeries) {
-            posterUrl = cover
+            posterUrl = csPoster(cover)
         }
 
     // ---- title page ----
@@ -326,7 +327,7 @@ class DramafrenProvider : MainAPI() {
         if (episodes.isEmpty()) throw ErrorLoadingException("This title has no episodes on DramaFren yet")
         Log.i(TAG, "series '$title': ${episodes.size} episodes")
         return newTvSeriesLoadResponse(title, seriesUrl, TvType.AsianDrama, episodes) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.plot = plot
             showStatus = when {
                 status == null -> null
@@ -343,7 +344,7 @@ class DramafrenProvider : MainAPI() {
         val title = doc.selectFirst("h1.entry-title")?.text()?.trim()?.ifBlank { null }
             ?: throw ErrorLoadingException("Couldn't read this DramaFren episode")
         return newTvSeriesLoadResponse(title, url, TvType.AsianDrama, listOf(newEpisode(url) { name = "Full episode"; episode = 1 })) {
-            posterUrl = doc.selectFirst("meta[property=og:image]")?.attr("content")?.ifBlank { null }
+            posterUrl = csPoster(doc.selectFirst("meta[property=og:image]")?.attr("content")?.ifBlank { null })
         }
     }
 
@@ -377,7 +378,7 @@ class DramafrenProvider : MainAPI() {
         if (episodes.isEmpty()) throw ErrorLoadingException("This DramaBox title has no episodes yet")
         Log.i(TAG, "DramaBox '$title' ($id): ${episodes.size} episodes")
         return newTvSeriesLoadResponse(title, bookUrl(id), TvType.TvSeries, episodes) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.plot = plot
             this.tags = listOf("DramaBox") + tags
         }

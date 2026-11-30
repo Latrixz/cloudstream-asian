@@ -1,5 +1,6 @@
 package com.haotv
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsMacCms
@@ -249,7 +250,7 @@ class HaotvProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(vodId, canonicalSource.sid, 1, canonical[0], movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -265,7 +266,7 @@ class HaotvProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -697,9 +698,9 @@ class HaotvProvider : MainAPI() {
     /** [remark] is the card's own label ("HD中字", "TC", "更新至10集"); only real quality labels become a badge. */
     private fun searchResult(title: String, href: String, poster: String?, type: TvType, remark: String? = null): SearchResponse =
         if (type == TvType.Movie) {
-            newMovieSearchResponse(title, href, type) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newMovieSearchResponse(title, href, type) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         } else {
-            newTvSeriesSearchResponse(title, href, type) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newTvSeriesSearchResponse(title, href, type) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         }
 
     companion object {

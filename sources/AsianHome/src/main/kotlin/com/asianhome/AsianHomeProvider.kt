@@ -1,5 +1,6 @@
 package com.asianhome
 
+import com.csasian.shared.csPoster
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.lagradost.cloudstream3.AnimeSearchResponse
 import com.lagradost.cloudstream3.ErrorLoadingException
@@ -106,7 +107,7 @@ class AsianHomeProvider(
         }
         val sources = Sources.installed(name).sortedBy { it.name.lowercase() }.map { api ->
             val logo = try { AsianHomeLogos.candidates(api).firstOrNull() } catch (_: Throwable) { null }
-            newMovieSearchResponse(api.name, "$mainUrl/#setup", TvType.Others) { posterUrl = logo }
+            newMovieSearchResponse(api.name, "$mainUrl/#setup", TvType.Others) { posterUrl = csPoster(logo) }
         }
         val rows = mutableListOf(HomePageList("👋 欢迎使用 CS Asian 首页 · Welcome: pick the rows you want to see", listOf(setup), false))
         if (sources.isNotEmpty()) rows += HomePageList("你的片源 · Your sources (select one to start)", sources, false)

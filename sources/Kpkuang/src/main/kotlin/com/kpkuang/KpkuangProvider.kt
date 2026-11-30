@@ -1,5 +1,6 @@
 package com.kpkuang
 
+import com.csasian.shared.csPoster
 import android.util.Base64
 import android.util.Log
 import com.csasian.shared.CsAdStrip
@@ -350,7 +351,7 @@ class KpkuangProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(detailUrl, canonical[0], movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -367,7 +368,7 @@ class KpkuangProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -695,13 +696,13 @@ class KpkuangProvider : MainAPI() {
     ): SearchResponse =
         if (type == TvType.Movie) {
             newMovieSearchResponse(title, href, type) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.year = year
                 this.quality = quality
             }
         } else {
             newTvSeriesSearchResponse(title, href, type) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.year = year
                 this.quality = quality
             }

@@ -1,5 +1,6 @@
 package com.len
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
@@ -231,14 +232,14 @@ class LenProvider : MainAPI() {
                 throw ErrorLoadingException("此影片没有可免费播放的片源")
             }
             newMovieLoadResponse(detail.title, canonicalUrl, type, canonicalUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 plot = basePlot
                 this.year = year
                 this.tags = tags
                 this.score = score
                 this.actors = actors
                 this.recommendations = recommended
-                backgroundPosterUrl = background
+                backgroundPosterUrl = csPoster(background)
                 duration = runtime
                 trailer?.let { addTrailer(it) }
             }
@@ -266,14 +267,14 @@ class LenProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(detail.title, canonicalUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 plot = plotText
                 this.year = year
                 this.tags = tags
                 this.score = score
                 this.actors = actors
                 this.recommendations = recommended
-                backgroundPosterUrl = background
+                backgroundPosterUrl = csPoster(background)
                 duration = runtime
                 trailer?.let { addTrailer(it) }
                 showStatus = if (detail.isFinished == 1) ShowStatus.Completed else ShowStatus.Ongoing
@@ -423,9 +424,9 @@ class LenProvider : MainAPI() {
     private fun searchResult(title: String, url: String, poster: String?, type: TvType): SearchResponse {
         val image = poster?.takeIf { it.startsWith("http") }
         return if (type == TvType.Movie || type == TvType.AnimeMovie) {
-            newMovieSearchResponse(title, url, type) { posterUrl = image }
+            newMovieSearchResponse(title, url, type) { posterUrl = csPoster(image) }
         } else {
-            newTvSeriesSearchResponse(title, url, type) { posterUrl = image }
+            newTvSeriesSearchResponse(title, url, type) { posterUrl = csPoster(image) }
         }
     }
 

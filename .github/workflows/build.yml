@@ -59,6 +59,15 @@ jobs:
           git config --local user.name "GitHub Actions"
           git add .
           git commit --amend -m "Build $GITHUB_SHA" || exit 0   # do not error if nothing to commit
+          # GitHub caches each file for five minutes on its own: for that long after an update the list and
+          # the files could be of different builds, and installing failed with "Mismatched digest". The list
+          # links to the files of its own build, at that build's commit, which never change.
+          git push --force origin HEAD:refs/heads/files
+          FILES=$(git rev-parse HEAD)
+          sed -i "s#/main/\([^/\"]*\.cs3\)#/$FILES/\1#g" plugins.json
+          grep -q "/$FILES/" plugins.json
+          git add plugins.json
+          git commit --amend -m "Build $GITHUB_SHA"
           git push --force
 
       - name: Announce source changes on Telegram

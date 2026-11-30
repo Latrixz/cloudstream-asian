@@ -1,5 +1,6 @@
 package com.animenosub
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBase64
 import com.csasian.anime.MegaPlay
 import com.csasian.shared.CsBackup
@@ -233,7 +234,7 @@ class AnimenosubProvider : MainAPI() {
         val sub = count("sub")
         val dub = count("dub")
         return newAnimeSearchResponse(title, href, type) {
-            posterUrl = imageOf(selectFirst("img"))
+            posterUrl = csPoster(imageOf(selectFirst("img")))
             if (sub != null || dub != null) addDubStatus(dub != null, sub != null, dub, sub)
         }
     }
@@ -337,7 +338,7 @@ class AnimenosubProvider : MainAPI() {
         if (type == TvType.AnimeMovie && episodes.size <= 1) {
             val movieUrl = episodes.firstOrNull()?.first ?: throw ErrorLoadingException("No video yet (not released)")
             return newMovieLoadResponse(title, seriesUrl, TvType.AnimeMovie, movieUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -360,7 +361,7 @@ class AnimenosubProvider : MainAPI() {
             }
         }
         return newAnimeLoadResponse(title, seriesUrl, type) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.plot = plot
             this.year = year
             this.tags = tags

@@ -1,5 +1,6 @@
 package com.xiaobao
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBase64
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -297,7 +298,7 @@ class XiaobaoProvider : MainAPI() {
 
         return if (type == TvType.Movie || type == TvType.Documentary && episodes.size == 1) {
             newMovieLoadResponse(title, url, type, episodes.first().second) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = allTags
@@ -312,7 +313,7 @@ class XiaobaoProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, url, type, list) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = allTags
@@ -520,9 +521,9 @@ class XiaobaoProvider : MainAPI() {
 
     private fun ListItem.toSearchResponse(type: TvType): SearchResponse =
         if (type == TvType.Movie) {
-            newMovieSearchResponse(title, url, type) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newMovieSearchResponse(title, url, type) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         } else {
-            newTvSeriesSearchResponse(title, url, type) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newTvSeriesSearchResponse(title, url, type) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         }
 
     /** Posters are lazy-loaded through `data-original`; external ones end with a `#err` marker. */

@@ -1,5 +1,6 @@
 package com.csasian.anime
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
@@ -246,7 +247,7 @@ abstract class AnimeSiteProvider : MainAPI() {
         val recommendations = recommendations(document, seriesUrl)
 
         return newAnimeLoadResponse(title, seriesUrl, type) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.japName = japName
             this.plot = plot
             this.year = year
@@ -396,7 +397,7 @@ abstract class AnimeSiteProvider : MainAPI() {
         val subCount = countOf(selectFirst(".ep-status.sub, .dub-sub-total .sub"))
         val dubCount = countOf(selectFirst(".ep-status.dub, .dub-sub-total .dub"))
         return newAnimeSearchResponse(title, url, tvTypeOf(typeText)) {
-            posterUrl = imageOf(img)
+            posterUrl = csPoster(imageOf(img))
             if (subCount != null || dubCount != null) {
                 addDubStatus(dubCount != null, subCount != null, dubCount, subCount)
             }

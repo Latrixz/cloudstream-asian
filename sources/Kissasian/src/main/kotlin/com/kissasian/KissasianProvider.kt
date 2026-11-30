@@ -1,5 +1,6 @@
 package com.kissasian
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBase64
 import com.csasian.shared.CsSearch
 import com.csasian.shared.CsCategories
@@ -248,7 +249,7 @@ class KissasianProvider : MainAPI() {
         if (isMovie) {
             val movieUrl = episodes.firstOrNull()?.url ?: throw ErrorLoadingException("No video for this movie")
             return newMovieLoadResponse(title, showUrl, TvType.Movie, movieUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -261,7 +262,7 @@ class KissasianProvider : MainAPI() {
         if (episodes.isEmpty()) throw ErrorLoadingException("No episodes yet")
 
         return newTvSeriesLoadResponse(title, showUrl, TvType.AsianDrama, toEpisodes(episodes)) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.plot = plot
             this.year = year
             this.tags = tags
@@ -280,7 +281,7 @@ class KissasianProvider : MainAPI() {
             .ifBlank { heading }
         val poster = imageOf(document.selectFirst(".headlist .thumb img, .episodelist img"))
         if (heading.contains("Full Movie", true)) {
-            return newMovieLoadResponse(title, url, TvType.Movie, url) { posterUrl = poster }
+            return newMovieLoadResponse(title, url, TvType.Movie, url) { posterUrl = csPoster(poster) }
         }
         val list = document.select(".episodelist li a").mapIndexed { position, a ->
             val href = a.attr("abs:href")
@@ -289,7 +290,7 @@ class KissasianProvider : MainAPI() {
             EpisodeInfo(href, epTitle, episodeNumber(num, epTitle, href), position, null)
         }.filter { it.url.isNotBlank() }.distinctBy { it.url }
             .ifEmpty { listOf(EpisodeInfo(url, heading, episodeNumber("", heading, url), 0, null)) }
-        return newTvSeriesLoadResponse(title, url, TvType.AsianDrama, toEpisodes(list)) { posterUrl = poster }
+        return newTvSeriesLoadResponse(title, url, TvType.AsianDrama, toEpisodes(list)) { posterUrl = csPoster(poster) }
     }
 
     private data class EpisodeInfo(val url: String, val title: String, val number: Int?, val position: Int, val date: String?)
@@ -470,11 +471,7 @@ class KissasianProvider : MainAPI() {
         return listOf(img.attr("data-src"), img.attr("data-lazy-src"), img.attr("src"))
             .firstOrNull { it.isNotBlank() && !it.startsWith("data:") }
             ?.let { fixUrl(it) }
-            ?.let { if (oldAndroid) it.replace(Regex("^https?://i\\d\\.wp\\.com/"), "https://") else it }
     }
-
-    // i0.wp.com's certificate isn't trusted before Android 7.1; the site's own copy of the picture is.
-    private val oldAndroid: Boolean by lazy { runCatching { android.os.Build.VERSION.SDK_INT in 1..24 }.getOrDefault(false) }
 
     private fun Element.toCard(): SearchResponse? {
         val link = selectFirst(".bsx > a, a[href]") ?: return null
@@ -485,9 +482,9 @@ class KissasianProvider : MainAPI() {
         val poster = imageOf(selectFirst("img"))
         val isMovie = selectFirst(".typez")?.text()?.trim()?.equals("Movie", true) == true
         return if (isMovie) {
-            newMovieSearchResponse(title, href, TvType.Movie) { posterUrl = poster }
+            newMovieSearchResponse(title, href, TvType.Movie) { posterUrl = csPoster(poster) }
         } else {
-            newTvSeriesSearchResponse(title, href, TvType.AsianDrama) { posterUrl = poster }
+            newTvSeriesSearchResponse(title, href, TvType.AsianDrama) { posterUrl = csPoster(poster) }
         }
     }
 }

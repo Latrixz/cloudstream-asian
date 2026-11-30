@@ -1,5 +1,6 @@
 package com.suikan
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
 import com.csasian.shared.CsSearch
@@ -227,7 +228,7 @@ class SuikanProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, pageUrl, TvType.Movie, episodeData(pageUrl, canonical[0], 0, movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -243,7 +244,7 @@ class SuikanProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, pageUrl, if (type == TvType.Movie) TvType.TvSeries else type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -471,9 +472,9 @@ class SuikanProvider : MainAPI() {
     /** [remark] is the card's own label ("HD中字", "TC", "更新至10集"); only real quality labels become a badge. */
     private fun searchResult(title: String, href: String, poster: String?, type: TvType, remark: String? = null): SearchResponse =
         if (type == TvType.Movie) {
-            newMovieSearchResponse(title, href, type) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newMovieSearchResponse(title, href, type) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         } else {
-            newTvSeriesSearchResponse(title, href, type) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newTvSeriesSearchResponse(title, href, type) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         }
 
     companion object {

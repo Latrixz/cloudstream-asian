@@ -1,5 +1,6 @@
 package com.huavod
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsMacCms
@@ -246,7 +247,7 @@ class HuavodProvider : MainAPI() {
 
         return if (type == TvType.Movie && canonical.size == 1) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(detailUrl, canonical[0])) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -262,7 +263,7 @@ class HuavodProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -499,9 +500,9 @@ class HuavodProvider : MainAPI() {
         quality: SearchQuality? = null,
     ): SearchResponse =
         if (type == TvType.Movie) {
-            newMovieSearchResponse(title, href, type) { posterUrl = poster; this.quality = quality }
+            newMovieSearchResponse(title, href, type) { posterUrl = csPoster(poster); this.quality = quality }
         } else {
-            newTvSeriesSearchResponse(title, href, type) { posterUrl = poster; this.quality = quality }
+            newTvSeriesSearchResponse(title, href, type) { posterUrl = csPoster(poster); this.quality = quality }
         }
 
     companion object {

@@ -1,5 +1,6 @@
 package com.livetv
 
+import com.csasian.shared.csPoster
 import com.fasterxml.jackson.core.JsonToken
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
@@ -116,7 +117,7 @@ class LiveTvProvider : MainAPI() {
             append("\n").append(c.streams.size).append(if (c.streams.size == 1) " stream" else " streams")
         }
         return newLiveStreamLoadResponse(c.name, channelUrl(c.id), channelUrl(c.id)) {
-            posterUrl = c.logo
+            posterUrl = csPoster(c.logo)
             this.plot = plot
             tags = (categories + languages).distinct()
         }
@@ -151,7 +152,7 @@ class LiveTvProvider : MainAPI() {
     // ---- Cards ----
 
     private fun toCard(c: Channel): SearchResponse =
-        newLiveSearchResponse(c.name, channelUrl(c.id), TvType.Live) { posterUrl = c.logo }
+        newLiveSearchResponse(c.name, channelUrl(c.id), TvType.Live) { posterUrl = csPoster(c.logo) }
 
     private fun channelUrl(id: String) = "$mainUrl/channel/$id"
 

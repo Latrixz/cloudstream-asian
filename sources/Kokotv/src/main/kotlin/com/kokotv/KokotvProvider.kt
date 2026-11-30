@@ -1,5 +1,6 @@
 package com.kokotv
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
@@ -179,8 +180,8 @@ class KokotvProvider : MainAPI() {
         if (title.isEmpty() || CsCategories.isAdultTitle(title)) return null
         val poster = imageOf(image)
         return when {
-            url.contains("/movies/") -> newMovieSearchResponse(title, url, TvType.Movie) { posterUrl = poster; this.year = year }
-            url.contains("/series/") -> newTvSeriesSearchResponse(title, url, TvType.AsianDrama) { posterUrl = poster; this.year = year }
+            url.contains("/movies/") -> newMovieSearchResponse(title, url, TvType.Movie) { posterUrl = csPoster(poster); this.year = year }
+            url.contains("/series/") -> newTvSeriesSearchResponse(title, url, TvType.AsianDrama) { posterUrl = csPoster(poster); this.year = year }
             else -> null
         }
     }
@@ -287,7 +288,7 @@ class KokotvProvider : MainAPI() {
         val isMovie = pageUrl.contains("/movies/")
         val response: LoadResponse = if (isMovie) {
             newMovieLoadResponse(title, pageUrl, TvType.Movie, pageUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -297,7 +298,7 @@ class KokotvProvider : MainAPI() {
             val episodes = episodes(document)
             if (episodes.isEmpty()) throw ErrorLoadingException("还没有剧集 · No episodes yet")
             newTvSeriesLoadResponse(title, pageUrl, TvType.AsianDrama, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags

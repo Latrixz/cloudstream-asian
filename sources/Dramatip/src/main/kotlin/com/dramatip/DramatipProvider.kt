@@ -1,5 +1,6 @@
 package com.dramatip
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -183,7 +184,7 @@ class DramatipProvider : MainAPI() {
     }
 
     private fun Card.toSearchResult(): SearchResponse =
-        newTvSeriesSearchResponse(title, "$mainUrl/series/$slug", typeOf(title, slug)) { posterUrl = cover }
+        newTvSeriesSearchResponse(title, "$mainUrl/series/$slug", typeOf(title, slug)) { posterUrl = csPoster(cover) }
 
     // ---- title page ----
 
@@ -249,7 +250,7 @@ class DramatipProvider : MainAPI() {
             }
         }
         return newTvSeriesLoadResponse(title, pageUrl, typeOf(title, slug), episodes) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.plot = plot
             tags = listOfNotNull(app, "Short drama")
         }

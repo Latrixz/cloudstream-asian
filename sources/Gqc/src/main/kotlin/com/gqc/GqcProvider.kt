@@ -1,5 +1,6 @@
 package com.gqc
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsAdStrip
 import com.csasian.shared.CsBackup
@@ -204,7 +205,7 @@ class GqcProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(detailUrl, canonical.last(), movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -219,7 +220,7 @@ class GqcProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -349,13 +350,13 @@ class GqcProvider : MainAPI() {
         val poster = imageOf(pic)
         return if (finalType == TvType.Movie) {
             newMovieSearchResponse(title, href, finalType) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.year = year
                 quality = CsQuality.from(remark)
             }
         } else {
             newTvSeriesSearchResponse(title, href, finalType) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.year = year
                 quality = CsQuality.from(remark)
             }

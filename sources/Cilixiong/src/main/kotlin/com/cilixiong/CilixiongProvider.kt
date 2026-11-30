@@ -1,5 +1,6 @@
 package com.cilixiong
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsAdStrip
 import com.csasian.shared.CsBackup
@@ -207,7 +208,7 @@ class CilixiongProvider : MainAPI() {
             }
             if (episodes.isEmpty()) throw ErrorLoadingException("此剧集暂无资源")
             newTvSeriesLoadResponse(title, detailUrl, TvType.TvSeries, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -218,7 +219,7 @@ class CilixiongProvider : MainAPI() {
         } else {
             if (stream == null && magnets.isEmpty()) throw ErrorLoadingException("此影片暂无资源")
             newMovieLoadResponse(title, detailUrl, TvType.Movie, detailUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -364,13 +365,13 @@ class CilixiongProvider : MainAPI() {
         val url = fixUrl(href)
         return if (href.startsWith("/drama/")) {
             newTvSeriesSearchResponse(title, url, TvType.TvSeries) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.year = year
                 this.score = score?.let { Score.from10(it) }
             }
         } else {
             newMovieSearchResponse(title, url, TvType.Movie) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.year = year
                 this.score = score?.let { Score.from10(it) }
             }

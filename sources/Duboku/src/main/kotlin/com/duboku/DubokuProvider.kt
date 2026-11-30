@@ -1,5 +1,6 @@
 package com.duboku
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBase64
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -317,7 +318,7 @@ class DubokuProvider : MainAPI() {
         return if (type == TvType.Movie) {
             val entry = sources.first { it.entries.isNotEmpty() }.entries.first()
             newMovieLoadResponse(title, url, type, episodeData(entry)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = allTags
@@ -335,7 +336,7 @@ class DubokuProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, url, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = allTags
@@ -560,9 +561,9 @@ class DubokuProvider : MainAPI() {
 
     private fun ListItem.toSearchResponse(type: TvType): SearchResponse =
         if (type == TvType.Movie) {
-            newMovieSearchResponse(title, url, type) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newMovieSearchResponse(title, url, type) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         } else {
-            newTvSeriesSearchResponse(title, url, type) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newTvSeriesSearchResponse(title, url, type) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         }
 
     private fun imageOf(element: Element?): String? {

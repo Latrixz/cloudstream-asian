@@ -1,5 +1,6 @@
 package com.olevod
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
@@ -216,8 +217,8 @@ class OlevodProvider : MainAPI() {
         return if (vod.typeId1 == 1) {
             val first = freeEpisodes.first()
             newMovieLoadResponse(vod.name, url, TvType.Movie, playbackData(vod.id, first.index)) {
-                posterUrl = poster
-                backgroundPosterUrl = background
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(background)
                 plot = plotText
                 this.year = year
                 this.tags = tags
@@ -234,8 +235,8 @@ class OlevodProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(vod.name, url, type, episodes) {
-                posterUrl = poster
-                backgroundPosterUrl = background
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(background)
                 plot = plotText
                 this.year = year
                 this.tags = tags
@@ -302,12 +303,12 @@ class OlevodProvider : MainAPI() {
         }
         return if (type == TvType.Movie) {
             newMovieSearchResponse(name, loadUrl, type) {
-                posterUrl = poster(picThumb.ifBlank { pic })
+                posterUrl = csPoster(poster(picThumb.ifBlank { pic }))
                 quality = CsQuality.from(version.ifBlank { remarks })
             }
         } else {
             newTvSeriesSearchResponse(name, loadUrl, type) {
-                posterUrl = poster(picThumb.ifBlank { pic })
+                posterUrl = csPoster(poster(picThumb.ifBlank { pic }))
                 quality = CsQuality.from(version.ifBlank { remarks })
             }
         }

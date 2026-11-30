@@ -1,5 +1,6 @@
 package com.gimy
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsAdStrip
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -274,7 +275,7 @@ class GimyProvider : MainAPI() {
             (type == TvType.Documentary && lines.all { it.single })
         if (film) {
             return newMovieLoadResponse(title, detailUrl, type, "$detailUrl#movie") {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -289,7 +290,7 @@ class GimyProvider : MainAPI() {
             }
         }
         return newTvSeriesLoadResponse(title, detailUrl, type, episodes) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.plot = plot
             this.year = year
             this.tags = tags
@@ -458,9 +459,9 @@ class GimyProvider : MainAPI() {
             val poster = imageOf(card.selectFirst("img"))
             val badge = CsQuality.from(card.selectFirst(".poster__status, .top-item__status")?.text())
             if (type == TvType.Movie) {
-                newMovieSearchResponse(title, href, type) { posterUrl = poster; quality = badge }
+                newMovieSearchResponse(title, href, type) { posterUrl = csPoster(poster); quality = badge }
             } else {
-                newTvSeriesSearchResponse(title, href, type) { posterUrl = poster; quality = badge }
+                newTvSeriesSearchResponse(title, href, type) { posterUrl = csPoster(poster); quality = badge }
             }
         }.distinctBy { it.url }
 

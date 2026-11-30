@@ -1,5 +1,6 @@
 package com.netflixgc
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsAdStrip
 import com.csasian.shared.CsBackup
@@ -326,7 +327,7 @@ class NetflixgcProvider : MainAPI() {
 
         return if (isMovie) {
             newMovieLoadResponse(title, detailUrl, type, episodeData(detailUrl, episodes[0], movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 plot = plotText
                 this.year = year
                 this.tags = tags
@@ -342,7 +343,7 @@ class NetflixgcProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, list) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 plot = plotText
                 this.year = year
                 this.tags = tags
@@ -596,9 +597,9 @@ class NetflixgcProvider : MainAPI() {
     private fun searchResult(title: String, url: String, poster: String?, type: TvType, remark: String): SearchResponse {
         val badge = CsQuality.from(remark)
         return if (type == TvType.Movie) {
-            newMovieSearchResponse(title, url, type) { posterUrl = poster; quality = badge }
+            newMovieSearchResponse(title, url, type) { posterUrl = csPoster(poster); quality = badge }
         } else {
-            newTvSeriesSearchResponse(title, url, type) { posterUrl = poster; quality = badge }
+            newTvSeriesSearchResponse(title, url, type) { posterUrl = csPoster(poster); quality = badge }
         }
     }
 

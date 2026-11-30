@@ -1,5 +1,6 @@
 package com.kisskh
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsSearch
 import com.csasian.shared.CsCategories
 import com.csasian.shared.CsBrowse
@@ -210,7 +211,7 @@ class KisskhProvider : MainAPI() {
 
         return if (type == TvType.Movie && episodes.size == 1) {
             newMovieLoadResponse(title, detailUrl, type, episodeUrl(slug, dramaId, episodes[0].first, episodes[0].second)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -230,7 +231,7 @@ class KisskhProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, if (type == TvType.Movie) TvType.TvSeries else type, list) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -387,10 +388,10 @@ class KisskhProvider : MainAPI() {
         val count = path("episodesCount").asInt(0)
         val resolved = type ?: TvType.AsianDrama
         return if (resolved == TvType.Movie) {
-            newMovieSearchResponse(title, url, resolved) { posterUrl = poster }
+            newMovieSearchResponse(title, url, resolved) { posterUrl = csPoster(poster) }
         } else {
             newTvSeriesSearchResponse(title, url, resolved) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 if (count > 0) episodes = count
             }
         }

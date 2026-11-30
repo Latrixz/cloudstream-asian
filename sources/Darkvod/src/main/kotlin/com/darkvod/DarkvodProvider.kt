@@ -1,5 +1,6 @@
 package com.darkvod
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsAdStrip
 import com.csasian.shared.CsBackup
@@ -337,7 +338,7 @@ class DarkvodProvider : MainAPI() {
 
         return if (type == TvType.Movie) {
             newMovieLoadResponse(title, detailUrl, type, "$detailUrl#ep=&i=0") {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -353,7 +354,7 @@ class DarkvodProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(title, detailUrl, type, list) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -598,9 +599,9 @@ class DarkvodProvider : MainAPI() {
         val url = fixUrl(href)
         val kind = type ?: guessType(remark)
         val response = if (kind == TvType.Movie) {
-            newMovieSearchResponse(title, url, kind) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newMovieSearchResponse(title, url, kind) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         } else {
-            newTvSeriesSearchResponse(title, url, kind) { posterUrl = poster; quality = CsQuality.from(remark) }
+            newTvSeriesSearchResponse(title, url, kind) { posterUrl = csPoster(poster); quality = CsQuality.from(remark) }
         }
         return Card(id, title, url, response)
     }

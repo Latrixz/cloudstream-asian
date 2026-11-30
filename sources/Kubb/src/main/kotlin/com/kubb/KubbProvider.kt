@@ -1,5 +1,6 @@
 package com.kubb
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsSearch
@@ -256,7 +257,7 @@ class KubbProvider : MainAPI() {
 
         return if (type == TvType.Movie) {
             newMovieLoadResponse(video.title, url, type, freeEpisodes.first().key) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 plot = plotText
                 this.year = year
                 this.tags = tags
@@ -272,7 +273,7 @@ class KubbProvider : MainAPI() {
                 }
             }
             newTvSeriesLoadResponse(video.title, url, type, episodes) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 plot = plotText
                 this.year = year
                 this.tags = tags
@@ -412,12 +413,12 @@ class KubbProvider : MainAPI() {
         val itemQuality: com.lagradost.cloudstream3.SearchQuality? = null
         return if (type == TvType.Movie) {
             newMovieSearchResponse(title, loadUrl, type) {
-                posterUrl = image.ifBlank { null }
+                posterUrl = csPoster(image.ifBlank { null })
                 quality = itemQuality
             }
         } else {
             newTvSeriesSearchResponse(title, loadUrl, type) {
-                posterUrl = image.ifBlank { null }
+                posterUrl = csPoster(image.ifBlank { null })
                 quality = itemQuality
             }
         }
@@ -428,9 +429,9 @@ class KubbProvider : MainAPI() {
         val loadUrl = "$mainUrl/play/$contxt"
         // Related items carry no category id; series have an episode count in lastName ("40集全").
         return if (isSerial || lastName.contains('集') || lastName.contains("更新")) {
-            newTvSeriesSearchResponse(title, loadUrl, TvType.TvSeries) { posterUrl = fullImage(imgPath) }
+            newTvSeriesSearchResponse(title, loadUrl, TvType.TvSeries) { posterUrl = csPoster(fullImage(imgPath)) }
         } else {
-            newMovieSearchResponse(title, loadUrl, TvType.Movie) { posterUrl = fullImage(imgPath) }
+            newMovieSearchResponse(title, loadUrl, TvType.Movie) { posterUrl = csPoster(fullImage(imgPath)) }
         }
     }
 

@@ -1,5 +1,6 @@
 package com.cinejoy
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsTmdbBrowse
 import com.csasian.shared.CsSearch
 import android.util.Log
@@ -103,9 +104,9 @@ class CinejoyProvider : MainAPI() {
             val poster = item.text("poster")?.replace("/t/p/w200/", "/t/p/w342/")
             val yearValue = item["year"]?.asInt()?.takeIf { it > 0 }
             if (type == "movie") {
-                newMovieSearchResponse(title, "$mainUrl/movie/$id", TvType.Movie) { posterUrl = poster; year = yearValue }
+                newMovieSearchResponse(title, "$mainUrl/movie/$id", TvType.Movie) { posterUrl = csPoster(poster); year = yearValue }
             } else {
-                newTvSeriesSearchResponse(title, "$mainUrl/tv/$id", TvType.TvSeries) { posterUrl = poster; year = yearValue }
+                newTvSeriesSearchResponse(title, "$mainUrl/tv/$id", TvType.TvSeries) { posterUrl = csPoster(poster); year = yearValue }
             }
         }.orEmpty().distinctBy { it.url }
         val total = json["pagination"]?.get("total")?.asInt() ?: 0
@@ -175,8 +176,8 @@ class CinejoyProvider : MainAPI() {
 
         if (type == "movie") {
             return newMovieLoadResponse(title, url, TvType.Movie, "$mainUrl/watch/movie/$id") {
-                posterUrl = poster
-                backgroundPosterUrl = backdrop
+                posterUrl = csPoster(poster)
+                backgroundPosterUrl = csPoster(backdrop)
                 plot = plotText
                 year = yearValue
                 score = scoreValue
@@ -193,8 +194,8 @@ class CinejoyProvider : MainAPI() {
         val episodes = loadEpisodes(id, d)
         if (episodes.isEmpty()) throw ErrorLoadingException("No aired episodes")
         return newTvSeriesLoadResponse(title, url, TvType.TvSeries, episodes) {
-            posterUrl = poster
-            backgroundPosterUrl = backdrop
+            posterUrl = csPoster(poster)
+            backgroundPosterUrl = csPoster(backdrop)
             plot = plotText
             year = yearValue
             score = scoreValue
@@ -224,7 +225,7 @@ class CinejoyProvider : MainAPI() {
                     season = seasonNumber
                     episode = number
                     description = ep.text("overview")
-                    posterUrl = image(ep.text("still_path"), "w500")
+                    posterUrl = csPoster(image(ep.text("still_path"), "w500"))
                     runTime = ep["runtime"]?.asInt()?.takeIf { it > 0 }
                     score = ep["vote_average"]?.asDouble()?.takeIf { it > 0 }?.let { Score.from10(it) }
                     addDate(airDate)
@@ -399,13 +400,13 @@ class CinejoyProvider : MainAPI() {
             val scoreValue = item["vote_average"]?.asDouble()?.takeIf { it > 0 }?.let { Score.from10(it) }
             if (type == "movie") {
                 newMovieSearchResponse(title, url, TvType.Movie) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     year = yearValue
                     score = scoreValue
                 }
             } else {
                 newTvSeriesSearchResponse(title, url, TvType.TvSeries) {
-                    posterUrl = poster
+                    posterUrl = csPoster(poster)
                     year = yearValue
                     score = scoreValue
                 }

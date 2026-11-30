@@ -1,5 +1,6 @@
 package com.dm233
 
+import com.csasian.shared.csPoster
 import android.util.Log
 import com.csasian.shared.CsAdStrip
 import com.csasian.shared.CsBackup
@@ -212,7 +213,7 @@ class Dm233Provider : MainAPI() {
             if (isAdult(title) || isAdult(vod.path("vod_class").asText(""))) return@mapNotNull null
             val type = if (typeId == MOVIE_TYPE) TvType.AnimeMovie else TvType.Anime
             newAnimeSearchResponse(title, fixUrl(link), type) {
-                posterUrl = cleanImage(vod.path("vod_pic").asText(""))
+                posterUrl = csPoster(cleanImage(vod.path("vod_pic").asText("")))
                 year = vod.path("vod_year").asText("").take(4).toIntOrNull()
                 quality = CsQuality.from(vod.path("vod_remarks").asText(""))
             }
@@ -306,7 +307,7 @@ class Dm233Provider : MainAPI() {
 
         return if (singleIsMovie) {
             newMovieLoadResponse(title, detailUrl, TvType.AnimeMovie, episodeData(detailUrl, canonical[0], movie = true)) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -323,7 +324,7 @@ class Dm233Provider : MainAPI() {
             val dubbed = info["语言"]?.let { it.contains("国语") || it.contains("粤语") } == true ||
                 title.endsWith("国语") || title.endsWith("粤语")
             newAnimeLoadResponse(title, detailUrl, if (typeId == MOVIE_TYPE) TvType.AnimeMovie else TvType.Anime) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plotText
                 this.year = year
                 this.tags = tags
@@ -574,7 +575,7 @@ class Dm233Provider : MainAPI() {
             val remark = badges.lastOrNull()
             val year = badges.firstNotNullOfOrNull { Regex("""(?:^|/)((?:19|20)\d{2})$""").find(it)?.groupValues?.get(1) }
             newAnimeSearchResponse(title, fixUrl(href), typeOf(title, badges)) {
-                posterUrl = cleanImage(card.attr("data-original"))
+                posterUrl = csPoster(cleanImage(card.attr("data-original")))
                 this.year = year?.toIntOrNull()
                 quality = CsQuality.from(remark)
             } to badges

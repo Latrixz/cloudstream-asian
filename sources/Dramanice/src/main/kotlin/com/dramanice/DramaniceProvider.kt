@@ -1,5 +1,6 @@
 package com.dramanice
 
+import com.csasian.shared.csPoster
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
@@ -210,11 +211,11 @@ class DramaniceProvider : MainAPI() {
             val isMovie = !href.contains("/series/") && Regex("""-movie/?$""").containsMatchIn(href)
             if (href.contains("/series/")) {
                 val (title, year) = splitYear(raw)
-                newTvSeriesSearchResponse(title, href, TvType.AsianDrama) { posterUrl = poster; this.year = year }
+                newTvSeriesSearchResponse(title, href, TvType.AsianDrama) { posterUrl = csPoster(poster); this.year = year }
             } else if (isMovie) {
-                newMovieSearchResponse(raw, href, TvType.Movie) { posterUrl = poster }
+                newMovieSearchResponse(raw, href, TvType.Movie) { posterUrl = csPoster(poster) }
             } else {
-                newTvSeriesSearchResponse(raw, href, TvType.AsianDrama) { posterUrl = poster }
+                newTvSeriesSearchResponse(raw, href, TvType.AsianDrama) { posterUrl = csPoster(poster) }
             }
         }.distinctBy { it.url }
         val hasNext = document.selectFirst(".content_left a[href*='/page/${page + 1}/']") != null
@@ -328,9 +329,9 @@ class DramaniceProvider : MainAPI() {
         val (title, year) = splitYear(raw)
         val poster = node.path("yoast_head_json").path("og_image").path(0).path("url").asText("").ifBlank { null }
         return when (kindOf(node)) {
-            Kind.MOVIE -> newMovieSearchResponse(title, link, TvType.Movie) { posterUrl = poster; this.year = year }
-            Kind.SHOW -> newTvSeriesSearchResponse(title, link, TvType.TvSeries) { posterUrl = poster; this.year = year }
-            Kind.DRAMA -> newTvSeriesSearchResponse(title, link, TvType.AsianDrama) { posterUrl = poster; this.year = year }
+            Kind.MOVIE -> newMovieSearchResponse(title, link, TvType.Movie) { posterUrl = csPoster(poster); this.year = year }
+            Kind.SHOW -> newTvSeriesSearchResponse(title, link, TvType.TvSeries) { posterUrl = csPoster(poster); this.year = year }
+            Kind.DRAMA -> newTvSeriesSearchResponse(title, link, TvType.AsianDrama) { posterUrl = csPoster(poster); this.year = year }
         }
     }
 
@@ -437,7 +438,7 @@ class DramaniceProvider : MainAPI() {
         if (kind == Kind.MOVIE && episodes.size <= 1) {
             val movieUrl = episodes.firstOrNull()?.first ?: throw ErrorLoadingException("No video for this movie yet")
             return newMovieLoadResponse(title, seriesUrl, TvType.Movie, movieUrl) {
-                posterUrl = poster
+                posterUrl = csPoster(poster)
                 this.plot = plot
                 this.year = year
                 this.tags = tags
@@ -458,7 +459,7 @@ class DramaniceProvider : MainAPI() {
             }
         }
         return newTvSeriesLoadResponse(title, seriesUrl, if (kind == Kind.SHOW) TvType.TvSeries else TvType.AsianDrama, list) {
-            posterUrl = poster
+            posterUrl = csPoster(poster)
             this.plot = listOfNotNull(plot, otherNames?.let { "Also known as: $it" }).joinToString("\n\n").ifBlank { null }
             this.year = year
             this.tags = tags
