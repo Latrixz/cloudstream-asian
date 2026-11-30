@@ -334,7 +334,7 @@ class CsBrowse private constructor(
     /** "类型 Genre" → "Genre"; a label with no Latin letters comes back empty (the caller keeps the original). */
     private fun englishOnly(label: String): String =
         if (label.none { it in 'A'..'Z' || it in 'a'..'z' }) ""
-        else label.replace(Regex("[\\p{IsHan}\\p{IsHiragana}\\p{IsKatakana}\\p{IsHangul}·・]+"), " ").replace(Regex("\\s+"), " ").trim()
+        else label.replace(Regex("[${CsScript.CJK_CLASS}·・]+"), " ").replace(Regex("\\s+"), " ").trim()
 
     /** For `fun csCategoryPage(categoryId, filtersJson, query, page): SearchResponseList`. */
     fun categoryPage(categoryId: String, filtersJson: String, query: String, page: Int): SearchResponseList = runBlocking {

@@ -1,5 +1,6 @@
 package com.onetouchtv
 
+import com.csasian.shared.CsBase64
 import com.csasian.shared.CsSearch
 import com.csasian.shared.CsCategories
 import com.csasian.shared.CsBrowse
@@ -13,7 +14,6 @@ import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.Qualities
 import com.lagradost.cloudstream3.utils.newExtractorLink
 import java.net.URLEncoder
-import java.util.Base64
 import javax.crypto.Cipher
 import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
@@ -362,7 +362,7 @@ class OneTouchTVProvider : MainAPI() {
             SecretKeySpec(AES_KEY.toByteArray(Charsets.UTF_8), "AES"),
             IvParameterSpec(AES_KEY.substring(0, 16).toByteArray(Charsets.UTF_8)),
         )
-        return String(cipher.doFinal(Base64.getDecoder().decode(b64)), Charsets.UTF_8)
+        return String(cipher.doFinal(CsBase64.decode(b64)), Charsets.UTF_8)
     }
 
     private fun toResults(list: JsonNode): List<SearchResponse> =

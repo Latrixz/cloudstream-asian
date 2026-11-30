@@ -1,6 +1,6 @@
 package com.movy
 
-import java.util.Base64
+import com.csasian.shared.CsBase64
 
 /**
  * Port of the movy.sx stream-API payload cipher (`enc=2`). The response body is base64url;
@@ -74,7 +74,7 @@ object MovyCipher {
     fun decrypt(payload: String, seed: String, mediaId: Long): String {
         val clean = payload.trim().trim('"').replace('-', '+').replace('_', '/').trimEnd('=')
         val padded = clean.padEnd((clean.length + 3) / 4 * 4, '=')
-        val data = Base64.getDecoder().decode(padded)
+        val data = CsBase64.decode(padded)
         val ks = keystream(seed, mediaId, data.size)
         for (i in data.indices) data[i] = (data[i].toInt() xor ks[i].toInt()).toByte()
         for (i in MAGIC.indices) {

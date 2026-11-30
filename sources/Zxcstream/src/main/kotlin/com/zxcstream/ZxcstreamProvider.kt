@@ -371,7 +371,7 @@ class ZxcstreamProvider : MainAPI() {
             }
             Log.i(TAG, "link ${link.name} ${link.quality}p after ${System.currentTimeMillis() - started}ms")
         }
-        val subUrls = ConcurrentHashMap.newKeySet<String>()
+        val subUrls = java.util.Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
         val sub: suspend (String, String, Map<String, String>) -> Unit = { label, url, headers ->
             if (subUrls.add(url)) subtitleCallback(newSubtitleFile(label, url) { if (headers.isNotEmpty()) this.headers = headers })
         }

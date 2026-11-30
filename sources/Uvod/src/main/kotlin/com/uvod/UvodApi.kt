@@ -1,12 +1,12 @@
 package com.uvod
 
+import com.csasian.shared.CsBase64
 import java.net.URLEncoder
 import java.security.KeyFactory
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.security.spec.PKCS8EncodedKeySpec
 import java.security.spec.X509EncodedKeySpec
-import java.util.Base64
 import javax.crypto.Cipher
 import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
@@ -53,10 +53,10 @@ object UvodApi {
 
     private val random = SecureRandom()
     private val serverKey by lazy {
-        KeyFactory.getInstance("RSA").generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(SERVER_PUBLIC_KEY)))
+        KeyFactory.getInstance("RSA").generatePublic(X509EncodedKeySpec(CsBase64.decode(SERVER_PUBLIC_KEY)))
     }
     private val clientKey by lazy {
-        KeyFactory.getInstance("RSA").generatePrivate(PKCS8EncodedKeySpec(Base64.getDecoder().decode(CLIENT_PRIVATE_KEY)))
+        KeyFactory.getInstance("RSA").generatePrivate(PKCS8EncodedKeySpec(CsBase64.decode(CLIENT_PRIVATE_KEY)))
     }
 
     fun randomKey(length: Int = 32): String =
@@ -66,10 +66,10 @@ object UvodApi {
     fun encrypt(json: String, aesKey: String = randomKey()): String {
         val aes = Cipher.getInstance("AES/CBC/PKCS5Padding")
         aes.init(Cipher.ENCRYPT_MODE, SecretKeySpec(aesKey.toByteArray(Charsets.UTF_8), "AES"), IvParameterSpec(IV.toByteArray()))
-        val body = Base64.getEncoder().encodeToString(aes.doFinal(json.toByteArray(Charsets.UTF_8)))
+        val body = CsBase64.encode(aes.doFinal(json.toByteArray(Charsets.UTF_8)))
         val rsa = Cipher.getInstance("RSA/ECB/PKCS1Padding")
         rsa.init(Cipher.ENCRYPT_MODE, serverKey)
-        val key = Base64.getEncoder().encodeToString(rsa.doFinal(aesKey.toByteArray(Charsets.UTF_8)))
+        val key = CsBase64.encode(rsa.doFinal(aesKey.toByteArray(Charsets.UTF_8)))
         return "$body.$key"
     }
 
@@ -79,10 +79,10 @@ object UvodApi {
         require(parts.size == 2) { "unexpected response format" }
         val rsa = Cipher.getInstance("RSA/ECB/PKCS1Padding")
         rsa.init(Cipher.DECRYPT_MODE, clientKey)
-        val aesKey = rsa.doFinal(Base64.getDecoder().decode(parts[1]))
+        val aesKey = rsa.doFinal(CsBase64.decode(parts[1]))
         val aes = Cipher.getInstance("AES/CBC/PKCS5Padding")
         aes.init(Cipher.DECRYPT_MODE, SecretKeySpec(aesKey, "AES"), IvParameterSpec(IV.toByteArray()))
-        return String(aes.doFinal(Base64.getDecoder().decode(parts[0])), Charsets.UTF_8)
+        return String(aes.doFinal(CsBase64.decode(parts[0])), Charsets.UTF_8)
     }
 
     /** The site's filter + ksort + qs.stringify (RFC 3986) + toLowerCase(). */

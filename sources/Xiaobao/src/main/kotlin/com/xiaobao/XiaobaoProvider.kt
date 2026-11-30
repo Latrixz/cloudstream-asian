@@ -1,5 +1,6 @@
 package com.xiaobao
 
+import com.csasian.shared.CsBase64
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsMacCms
@@ -18,7 +19,6 @@ import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 import java.net.URLDecoder
 import java.net.URLEncoder
-import java.util.Base64
 
 /**
  * 小宝影院 (www.xiaobaotv.com), a MacCMS v10 site with the "mytheme" (myui) template.
@@ -396,7 +396,7 @@ class XiaobaoProvider : MainAPI() {
         if (raw.isBlank()) return null
         val decoded = when (data["encrypt"]?.asText()) {
             "1" -> unescape(raw)
-            "2" -> runCatching { unescape(String(Base64.getDecoder().decode(padBase64(raw)), Charsets.ISO_8859_1)) }.getOrNull()
+            "2" -> runCatching { unescape(String(CsBase64.decode(padBase64(raw)), Charsets.ISO_8859_1)) }.getOrNull()
             else -> raw
         }?.trim()
         return decoded?.takeIf { it.startsWith("http") || it.startsWith("//") }?.let { if (it.startsWith("//")) "https:$it" else it }

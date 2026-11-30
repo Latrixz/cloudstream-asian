@@ -610,7 +610,7 @@ class NcatProvider : MainAPI() {
     }
 
     private fun isDecoy(text: String): Boolean =
-        text.codePoints().anyMatch { it > 0xFFFF } || text.contains("kekys", true) || text.contains("kkys", true)
+        text.any { it.isHighSurrogate() } || text.contains("kekys", true) || text.contains("kkys", true)
 
     private fun isAdult(title: String, tags: List<String>): Boolean =
         tags.any { it in ADULT_TAGS } || title.contains("三级片")

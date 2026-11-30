@@ -20,6 +20,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -50,12 +52,18 @@ object CsBackup {
      *  reads dozens of list pages, too much to ask of the site for every title played elsewhere. */
     private val NOT_AS_BACKUP = setOf("华视界 Haotv", "看看鸭 Kankanya", "剧迷 Gimy")
     private const val MARKER = "csasian-backup"
+
+    /** SkyStream Dev first asks for a source's own links alone (it answers [enabled] with no), and again when
+     *  they don't play. This is its name for that second call: they don't, whatever a check of them says. */
+    const val MORE = "csasian-more"
     const val ENABLED_KEY = "csasian_backup_links"
 
     /** Total time spent on backups when the source's own links worked / failed. */
     private const val WAIT_WITH_OWN_MS = 9_000L
     private const val WAIT_WITHOUT_OWN_MS = 25_000L
     private const val PER_SOURCE_MS = 20_000L
+    /** Sources searched at once: all of them together took a TV box 150 MB and its whole processor. */
+    private const val AT_ONCE = 4
     /** How long the check of the source's own links may take, and how many are checked. */
     private const val CHECK_MS = 5_000L
     private const val CHECK_LINKS = 3
@@ -127,8 +135,8 @@ object CsBackup {
         /** The source's own lookup; it sends its links to the callback it is given. */
         own: suspend (callback: (ExtractorLink) -> Unit) -> Boolean,
     ): Boolean {
-        val isBackupCall = currentCoroutineContext()[CoroutineName]?.name == MARKER
-        if (isBackupCall || !enabled()) return own(callback)
+        val caller = currentCoroutineContext()[CoroutineName]?.name
+        if (caller == MARKER || !enabled()) return own(callback)
         val known = lookup(data)
 
         return coroutineScope {
@@ -173,7 +181,7 @@ object CsBackup {
             release()
             // A link that doesn't load on this device (a certificate it doesn't trust, a dead
             // host, a 404) is no link: then the backups get the full time, not the short one.
-            val ownWorks = ownOk && anyLoads(ownLinks.toList())
+            val ownWorks = ownOk && caller != MORE && anyLoads(ownLinks.toList())
             if (backup == null) {
                 // The episode wasn't seen being loaded in this session (an app that reopens a saved
                 // details page, or plays from history). Only when the source has nothing that works,
@@ -302,10 +310,11 @@ object CsBackup {
             emptyList()
         }
         if (others.isEmpty()) return false
+        val gate = Semaphore(AT_ONCE)
         val results = withContext(CoroutineName(MARKER)) {
             others.amap { api ->
                 try {
-                    withTimeoutOrNull(PER_SOURCE_MS) { linksFrom(api, ep, subtitleCallback, callback) } ?: false
+                    gate.withPermit { withTimeoutOrNull(PER_SOURCE_MS) { linksFrom(api, ep, subtitleCallback, callback) } ?: false }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Throwable) {
@@ -400,7 +409,7 @@ object CsBackup {
      * distinct enough for. English ones aren't: "Good Boy" is a Korean show of 2025 and a Thai one of 2026.
      */
     private fun sameYear(title: String, a: Int?, b: Int?): Boolean {
-        val slack = if (title.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }) 1 else 0
+        val slack = if (title.any { CsScript.of(it) == CsScript.HAN }) 1 else 0
         return a == null || b == null || kotlin.math.abs(a - b) <= slack
     }
 

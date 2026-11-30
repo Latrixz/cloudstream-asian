@@ -4,6 +4,7 @@ import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
 import com.csasian.shared.CsMore
+import com.csasian.shared.CsScript
 import com.csasian.shared.CsSearch
 import com.csasian.shared.CsTmdbBrowse
 import com.fasterxml.jackson.databind.JsonNode
@@ -63,7 +64,7 @@ class KokotvProvider : MainAPI() {
             "vid.me", "thevideos.tv", "videokoo.com", "vidio.com",
         )
 
-        val HAN = Regex("""\p{IsHan}""")
+        val HAN = Regex("[${CsScript.HAN_CLASS}]")
         val DATE = Regex("""^\d{4}-\d{2}-\d{2}$""")
         val YEAR = Regex("""\b(?:19|20)\d{2}\b""")
     }
@@ -358,7 +359,7 @@ class KokotvProvider : MainAPI() {
     private fun parts(title: String): List<String> = title
         .replace(Regex("""[\[(（【][^\])）】]*[\])）】]"""), " ")
         .split(Regex("""\s+[–—-]\s+|\s*[–—]\s*"""))
-        .map { it.trim().removeSuffix("Cantonese").replace(Regex("""(?<=\p{IsHan})\s*(?:19|20)\d{2}$"""), "").trim() }
+        .map { it.trim().removeSuffix("Cantonese").replace(Regex("""(?<=[${CsScript.HAN_CLASS}])\s*(?:19|20)\d{2}$"""), "").trim() }
         .filter { it.isNotEmpty() }
 
     // ---------------------------------------------------------------- links

@@ -1,5 +1,6 @@
 package com.animepahe
 
+import com.csasian.shared.CsBase64
 import com.csasian.anime.MegaPlay
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
@@ -20,7 +21,6 @@ import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 import org.jsoup.parser.Parser
 import java.net.URLEncoder
-import java.util.Base64
 
 /**
  * Animepahe (animepahe.ch): a WordPress anime site (not the animepahe.ru / kwik one).
@@ -416,7 +416,7 @@ class AnimepaheProvider : MainAPI() {
         }
         document.select("select.mirror option[value]").forEach { option ->
             val value = option.attr("value").trim().ifBlank { return@forEach }
-            val html = runCatching { String(Base64.getDecoder().decode(value)) }.getOrNull() ?: return@forEach
+            val html = runCatching { String(CsBase64.decode(value)) }.getOrNull() ?: return@forEach
             val src = Regex("""(?i)src\s*=\s*["']([^"']+)["']""").find(html)?.groupValues?.get(1)
                 ?: html.trim().takeIf { it.startsWith("http") || it.startsWith("//") }
                 ?: return@forEach

@@ -337,7 +337,7 @@ class MyasiantvProvider : MainAPI() {
                         if (wanted != null && key !in wanted) continue
                         if (kind != null && !key.startsWith(kind)) continue
                         if (words.isNotEmpty() && !hasWords(item.name, words, "")) continue
-                        state.items.putIfAbsent(key, item)
+                        state.items.getOrPut(key) { item }
                     }
                     if (!result.second) {
                         state.done = true

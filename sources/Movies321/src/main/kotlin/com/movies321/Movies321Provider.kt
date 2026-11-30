@@ -1,5 +1,6 @@
 package com.movies321
 
+import com.csasian.shared.CsBase64
 import com.csasian.shared.CsTmdbBrowse
 import com.csasian.shared.CsSearch
 import android.util.Log
@@ -357,7 +358,7 @@ class Movies321Provider : MainAPI() {
     private fun decodePlayerUrl(value: String): String? {
         if (!value.startsWith("enc:")) return value
         val bytes = runCatching {
-            java.util.Base64.getDecoder().decode(
+            CsBase64.decode(
                 value.removePrefix("enc:").replace('-', '+').replace('_', '/').let { it + "=".repeat((4 - it.length % 4) % 4) },
             )
         }.getOrNull() ?: return null

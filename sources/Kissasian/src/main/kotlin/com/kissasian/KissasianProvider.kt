@@ -1,5 +1,6 @@
 package com.kissasian
 
+import com.csasian.shared.CsBase64
 import com.csasian.shared.CsSearch
 import com.csasian.shared.CsCategories
 import com.csasian.shared.CsBrowse
@@ -17,9 +18,9 @@ import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 import java.net.URLEncoder
-import java.util.Base64
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** The app's Vidmoly extractor only knows vidmoly.net/.me/.to/.biz; the site embeds vidmoly.org. */
 class VidmolyOrg : Vidmoly() {
@@ -309,6 +310,8 @@ class KissasianProvider : MainAPI() {
             ?: Regex("""Episode\s+(\d+)""", RegexOption.IGNORE_CASE).find(title)?.groupValues?.get(1)?.toIntOrNull()
             ?: Regex("""-episode-(\d+)""").find(url)?.groupValues?.get(1)?.toIntOrNull()
 
+    private val HOST_MS = 8_000L
+
     private suspend fun loadOwnLinks(
         data: String,
         isCasting: Boolean,
@@ -346,7 +349,8 @@ class KissasianProvider : MainAPI() {
 
         val found = AtomicBoolean(false)
         hosts.distinct().amap { host ->
-            if (resolveHost(host, subtitleCallback, callback)) found.set(true)
+            // A dead host is left behind; the links of the others are already handed over.
+            if (withTimeoutOrNull(HOST_MS) { resolveHost(host, subtitleCallback, callback) } == true) found.set(true)
         }
         return found.get()
     }
@@ -354,7 +358,7 @@ class KissasianProvider : MainAPI() {
     private fun decodeIframe(value: String): String? {
         if (value.length < 16) return null
         val html = runCatching {
-            String(Base64.getDecoder().decode(value.trim().padEnd((value.trim().length + 3) / 4 * 4, '=')))
+            String(CsBase64.decode(value.trim().padEnd((value.trim().length + 3) / 4 * 4, '=')))
         }.getOrNull() ?: return null
         val iframe = Jsoup.parse(html).selectFirst("iframe") ?: return null
         return iframe.attr("src").ifBlank { iframe.attr("data-src") }.takeIf { it.isNotBlank() }
@@ -466,7 +470,11 @@ class KissasianProvider : MainAPI() {
         return listOf(img.attr("data-src"), img.attr("data-lazy-src"), img.attr("src"))
             .firstOrNull { it.isNotBlank() && !it.startsWith("data:") }
             ?.let { fixUrl(it) }
+            ?.let { if (oldAndroid) it.replace(Regex("^https?://i\\d\\.wp\\.com/"), "https://") else it }
     }
+
+    // i0.wp.com's certificate isn't trusted before Android 7.1; the site's own copy of the picture is.
+    private val oldAndroid: Boolean by lazy { runCatching { android.os.Build.VERSION.SDK_INT in 1..24 }.getOrDefault(false) }
 
     private fun Element.toCard(): SearchResponse? {
         val link = selectFirst(".bsx > a, a[href]") ?: return null

@@ -1,6 +1,6 @@
 package com.kisskh
 
-import java.util.Base64
+import com.csasian.shared.CsBase64
 import javax.crypto.Cipher
 import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
@@ -106,7 +106,7 @@ object KisskhCrypto {
         line.length >= 16 && line.length % 4 == 0 && base64Line.matches(line) && !line.contains("-->")
 
     private fun decryptLine(line: String, keys: Pair<String, String>): String? = try {
-        val data = Base64.getDecoder().decode(line)
+        val data = CsBase64.decode(line)
         if (data.isEmpty() || data.size % 16 != 0) null else {
             val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
             cipher.init(

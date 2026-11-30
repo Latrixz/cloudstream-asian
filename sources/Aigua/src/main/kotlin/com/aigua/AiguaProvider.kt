@@ -336,11 +336,11 @@ class AiguaProvider : MainAPI() {
             when {
                 resource.isTextual -> resource.asText().trim().takeIf { it.startsWith("http") }?.let { url ->
                     val label = info.path("source_name").asText("").ifBlank { "普快线路" }
-                    if (url !in streams.values) streams.putIfAbsent(label, url)
+                    if (url !in streams.values) streams.getOrPut(label) { url }
                 }
                 resource.isObject -> SOURCE_LABELS.forEach { (sourceId, label) ->
                     resource.path(sourceId).asText("").trim().takeIf { it.startsWith("http") }?.let { url ->
-                        if (url !in streams.values) streams.putIfAbsent(label, url)
+                        if (url !in streams.values) streams.getOrPut(label) { url }
                     }
                 }
             }

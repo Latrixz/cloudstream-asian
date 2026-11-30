@@ -109,7 +109,10 @@ object CsSupport {
             else if (shownThisRun || (next != null && next > 0 && now < next && next - now <= LATER)) return
             // One copy per app run: every plugin has its own copy of this class, and on SkyStream's engine two can
             // check the key at the same moment and both show it. System properties are one per process, shared by all.
-            if (!FORCE && System.getProperties().putIfAbsent(RUN_CLAIM, "1") != null) return
+            if (!FORCE) synchronized(System.getProperties()) {
+                if (System.getProperty(RUN_CLAIM) != null) return
+                System.setProperty(RUN_CLAIM, "1")
+            }
             // Claim it before showing, so the other plugins' copies stay quiet.
             CloudStreamApp.setKeyClass(KEY_NEXT, if (FORCE) runMark else now + LATER)
             shownThisRun = true

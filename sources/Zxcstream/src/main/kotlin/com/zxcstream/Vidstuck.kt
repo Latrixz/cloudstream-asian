@@ -1,5 +1,6 @@
 package com.zxcstream
 
+import com.csasian.shared.CsBase64
 import android.util.Log
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
@@ -321,13 +322,13 @@ internal class VidstuckConfig(
                 val k = m.groupValues[1]
                 val v = m.groupValues[2]
                 when {
-                    v.startsWith("String(") && v.endsWith(".ts)") -> varOf.putIfAbsent("ts", k)
-                    v.endsWith(".token") -> varOf.putIfAbsent("token", k)
-                    v in fieldOf -> varOf.putIfAbsent(fieldOf.getValue(v), k)
+                    v.startsWith("String(") && v.endsWith(".ts)") -> varOf.getOrPut("ts") { k }
+                    v.endsWith(".token") -> varOf.getOrPut("token") { k }
+                    v in fieldOf -> varOf.getOrPut(fieldOf.getValue(v)) { k }
                 }
             }
-            SET_VAR_REGEX.findAll(window).forEach { m -> fieldOf[m.groupValues[2]]?.let { varOf.putIfAbsent(it, m.groupValues[1]) } }
-            SET_LITERAL_REGEX.findAll(window).forEach { m -> fieldOf[m.groupValues[2]]?.let { varOf.putIfAbsent(it, "\"" + m.groupValues[1]) } }
+            SET_VAR_REGEX.findAll(window).forEach { m -> fieldOf[m.groupValues[2]]?.let { varOf.getOrPut(it) { m.groupValues[1] } } }
+            SET_LITERAL_REGEX.findAll(window).forEach { m -> fieldOf[m.groupValues[2]]?.let { varOf.getOrPut(it) { "\"" + m.groupValues[1] } } }
 
             val params = LinkedHashMap<String, String>()
             varOf.forEach { (field, v) ->
@@ -360,11 +361,11 @@ internal object VidstuckCrypto {
         val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
         cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, "AES"), IvParameterSpec(iv))
         val ct = cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
-        return java.util.Base64.getEncoder().encodeToString("Salted__".toByteArray(Charsets.ISO_8859_1) + salt + ct)
+        return CsBase64.encode("Salted__".toByteArray(Charsets.ISO_8859_1) + salt + ct)
     }
 
     fun decrypt(b64: String, passphrase: String): String? = runCatching {
-        val data = java.util.Base64.getDecoder().decode(b64.trim())
+        val data = CsBase64.decode(b64.trim())
         if (data.size < 32 || String(data, 0, 8, Charsets.ISO_8859_1) != "Salted__") return null
         val salt = data.copyOfRange(8, 16)
         val (key, iv) = evpBytesToKey(passphrase.toByteArray(Charsets.UTF_8), salt)
@@ -378,7 +379,7 @@ internal object VidstuckCrypto {
         if (raw.startsWith("U2FsdGVk")) return decrypt(raw, passphrase)?.takeIf { it.isNotBlank() }
         val prefixed = Regex("""^[A-Za-z0-9]{1,12}_(.+)$""").find(raw)?.groupValues?.get(1)
         if (prefixed != null) {
-            val inner = runCatching { String(java.util.Base64.getDecoder().decode(prefixed), Charsets.UTF_8) }.getOrNull()
+            val inner = runCatching { String(CsBase64.decode(prefixed), Charsets.UTF_8) }.getOrNull()
             if (inner != null) decrypt(inner, passphrase)?.takeIf { it.isNotBlank() }?.let { return it }
         }
         // Already plain (some servers return clear links).

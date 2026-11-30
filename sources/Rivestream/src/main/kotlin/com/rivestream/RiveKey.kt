@@ -1,11 +1,11 @@
 package com.rivestream
 
+import com.csasian.shared.CsBase64
 import android.util.Log
 import com.lagradost.cloudstream3.amap
 import com.lagradost.cloudstream3.app
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import java.util.Base64
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 
@@ -48,7 +48,7 @@ internal object RiveKey {
         val day = Math.floorDiv(nowMs, DAY_MS)
         val k = hmac(cfg.pepper.toByteArray(Charsets.UTF_8), "${cfg.prefix}$day:$salt")
         val mac = hmac(k, "$day:${s.length}:$s").copyOf(cfg.length)
-        return Base64.getUrlEncoder().withoutPadding().encodeToString(mac)
+        return CsBase64.encodeUrl(mac)
     }
 
     /**

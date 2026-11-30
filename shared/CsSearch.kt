@@ -68,7 +68,7 @@ object CsSearch {
             null
         } ?: return emptyList() // Timeouts and errors aren't cached, so the next search tries again.
         val now = System.currentTimeMillis()
-        if (cache.size >= CACHE_SIZE) cache.entries.removeIf { now - it.value.first >= CACHE_MS }
+        if (cache.size >= CACHE_SIZE) for (e in cache.entries) if (now - e.value.first >= CACHE_MS) cache.remove(e.key)
         if (cache.size >= CACHE_SIZE) cache.clear()
         cache[key] = now to names
         return names
@@ -234,7 +234,7 @@ object CsSearch {
 
     private fun worthTranslating(query: String, targetLang: String): Boolean {
         val letters = query.count { it.isLetterOrDigit() }
-        val latinOnly = query.filter { it.isLetter() }.all { script(it) == Character.UnicodeScript.LATIN }
+        val latinOnly = query.filter { it.isLetter() }.all { script(it) == CsScript.LATIN }
         if (letters < if (latinOnly) 3 else 2) return false
         return !inScript(query, targetLang)
     }
@@ -243,18 +243,18 @@ object CsSearch {
     private fun inScript(text: String, lang: String): Boolean {
         val scripts = text.filter { it.isLetter() }.map { script(it) }.toSet()
         if (scripts.isEmpty()) return false
-        val kana = Character.UnicodeScript.HIRAGANA in scripts || Character.UnicodeScript.KATAKANA in scripts
-        val hangul = Character.UnicodeScript.HANGUL in scripts
+        val kana = CsScript.HIRAGANA in scripts || CsScript.KATAKANA in scripts
+        val hangul = CsScript.HANGUL in scripts
         return when (lang.substringBefore('-').lowercase()) {
-            "zh" -> Character.UnicodeScript.HAN in scripts && !kana && !hangul
-            "ja" -> kana || (Character.UnicodeScript.HAN in scripts && !hangul)
+            "zh" -> CsScript.HAN in scripts && !kana && !hangul
+            "ja" -> kana || (CsScript.HAN in scripts && !hangul)
             "ko" -> hangul
-            "th" -> Character.UnicodeScript.THAI in scripts
-            else -> scripts.all { it == Character.UnicodeScript.LATIN }
+            "th" -> CsScript.THAI in scripts
+            else -> scripts.all { it == CsScript.LATIN }
         }
     }
 
-    private fun script(c: Char): Character.UnicodeScript = Character.UnicodeScript.of(c.code)
+    private fun script(c: Char): CsScript = CsScript.of(c)
 
     private fun tmdbLanguage(lang: String): String = when (lang.substringBefore('-').lowercase()) {
         "zh" -> "zh-CN"

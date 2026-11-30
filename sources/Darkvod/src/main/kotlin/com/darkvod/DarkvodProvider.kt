@@ -404,7 +404,7 @@ class DarkvodProvider : MainAPI() {
                     if (from == SKIPPED_FEED || !sent.add(url)) return@async
                     val feed = FEEDS[from] ?: route.feed
                     val base = feed?.show ?: route.label
-                    val count = labels.merge(base, 1, Int::plus) ?: 1
+                    val count = synchronized(labels) { ((labels[base] ?: 0) + 1).also { labels[base] = it } }
                     val label = if (count > 1) "$base $count" else base
                     callback(
                         newExtractorLink(

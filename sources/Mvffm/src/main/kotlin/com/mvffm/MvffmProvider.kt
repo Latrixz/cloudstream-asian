@@ -1,5 +1,6 @@
 package com.mvffm
 
+import com.csasian.shared.CsBase64
 import com.csasian.shared.CsBackup
 import com.csasian.shared.CsBrowse
 import com.csasian.shared.CsCategories
@@ -17,7 +18,6 @@ import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 import java.net.URLDecoder
 import java.net.URLEncoder
-import java.util.Base64
 
 class MvffmProvider : MainAPI() {
     override var mainUrl = "https://www.mvffm.net"
@@ -434,7 +434,7 @@ class MvffmProvider : MainAPI() {
     private fun decodeUrl(encoded: String?): String? {
         if (encoded.isNullOrBlank()) return null
         val decoded = runCatching {
-            String(Base64.getDecoder().decode(encoded.trim().padEnd((encoded.trim().length + 3) / 4 * 4, '=')))
+            String(CsBase64.decode(encoded.trim().padEnd((encoded.trim().length + 3) / 4 * 4, '=')))
         }.getOrNull() ?: return null
         val plain = if (decoded.contains('%')) URLDecoder.decode(decoded, "UTF-8") else decoded
         return plain.trim().takeIf { it.startsWith("http") }
