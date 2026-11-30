@@ -89,7 +89,7 @@ class OlevodProvider : MainAPI() {
 
     private val categories get() = listOf("1" to "电影", "2" to "连续剧", "3" to "综艺", "4" to "动漫", "14" to "短剧")
 
-    // Mirrors the website's category pages (tabs-{id}.html): 热播, 最新添加, then 最近更新.
+    // Mirrors the website's category pages (tabs-{id}.html): 热播, 最新添加, then 最近更新 (not for 短剧).
     // On CloudStream the "分类 Categories" row comes first.
     override val mainPage = browse.mainPage(listOf(
         "1" to "电影",
@@ -98,10 +98,11 @@ class OlevodProvider : MainAPI() {
         "4" to "动漫",
         "14" to "短剧",
     ).flatMap { (category, label) ->
-        listOf(
+        listOfNotNull(
             "hot" to "热播",
             "desc" to "最新添加",
-            "update" to "最近更新",
+            // Short dramas are added whole and don't update later: the two lists are the same there.
+            ("update" to "最近更新").takeIf { category != "14" },
         ).map { (order, orderLabel) ->
             MainPageData("$label · $orderLabel", "$category:$order")
         }
