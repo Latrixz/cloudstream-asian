@@ -1,10 +1,9 @@
-🩺 Source check 2026-11-29
-✅ 48 play · 🟡 3 unverified · ⚠️ 1 no video · ❌ 0 down
+🩺 Source check 2026-11-30
+✅ 49 play · 🟡 3 unverified · ⚠️ 2 no video · ❌ 1 down
 
-Working again:
-✅ DramaTip Shorts
-✅ 酷播 Kubb
-✅ 南瓜影视 Nangua
+Newly broken:
+❌ 华视界 Haotv: IllegalStateException: home page and search returned nothing
+⚠️ MyAsianTV: Final Table Episode 12: 1 link(s), none played. KissCloud: video returned a web page
 
 Still broken: Donghuastream CS
 
