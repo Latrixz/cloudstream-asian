@@ -266,10 +266,13 @@ class KubbProvider : MainAPI() {
                 this.recommendations = recommended
             }
         } else {
-            val episodes = freeEpisodes.mapIndexed { position, episode ->
+            // The site sorts names as text ("99" after "100"): by their own numbers, specials last.
+            val ordered = freeEpisodes.sortedBy { ownNumber(it.name) ?: Int.MAX_VALUE }
+            val numbers = episodeNumbers(ordered.map { it.name })
+            val episodes = ordered.mapIndexed { position, episode ->
                 newEpisode(episode.key) {
                     name = episodeName(episode.name, position)
-                    this.episode = position + 1
+                    this.episode = numbers[position]
                 }
             }
             newTvSeriesLoadResponse(video.title, url, type, episodes) {
@@ -371,7 +374,7 @@ class KubbProvider : MainAPI() {
                 newExtractorLink(
                     name,
                     if (streams.size > 1) "$name ${index + 1}" else name,
-                    stream,
+                    signedStream(stream),
                     ExtractorLinkType.M3U8,
                 ) {
                     // The CDN rejects requests that carry a Referer, but requires a browser User-Agent.
@@ -382,6 +385,18 @@ class KubbProvider : MainAPI() {
             )
         }
         return streams.isNotEmpty()
+    }
+
+    /** "0268-0269" is 268; "SP01" has none. */
+    private fun ownNumber(name: String): Int? = Regex("""^\d{1,8}""").find(name.trim())?.value?.toIntOrNull()
+
+    /** The episodes' own numbers; their places where those are dates, repeat or are missing. Specials go on after the last. */
+    private fun episodeNumbers(names: List<String>): List<Int> {
+        val own = names.map { ownNumber(it) }
+        val known = own.filterNotNull()
+        if (known.isEmpty() || known.any { it !in 1..9999 } || known.distinct().size != known.size) return names.indices.map { it + 1 }
+        var last = known.max()
+        return own.map { it ?: ++last }
     }
 
     private fun episodeName(raw: String, position: Int): String {
@@ -451,6 +466,17 @@ class KubbProvider : MainAPI() {
             .digest("$publicKey&${rawQuery.lowercase()}&$privateKey".toByteArray())
             .joinToString("") { "%02x".format(it) }
         return "$base?$encodedQuery&vv=$digest&pub=$publicKey"
+    }
+
+    /** The video servers turn away (HTTP 403) a playlist whose address isn't signed, as the site's player signs it. */
+    internal fun signedStream(url: String, now: Long = System.currentTimeMillis()): String {
+        if ('?' !in url || "&vv=" in url) return url
+        val publicKey = now.toString()
+        val privateKey = PRIVATE_KEYS[(now % PRIVATE_KEYS.size).toInt()]
+        val digest = MessageDigest.getInstance("MD5")
+            .digest("$publicKey&${url.substringAfter('?').lowercase()}&$privateKey".toByteArray())
+            .joinToString("") { "%02x".format(it) }
+        return "$url&vv=$digest&pub=$publicKey"
     }
 
     companion object {
