@@ -1,12 +1,11 @@
-🩺 Source check 2026-12-01
+🩺 Source check 2026-12-02
 ✅ 50 play · 🟡 3 unverified · ⚠️ 2 no video · ❌ 0 down
 
 Newly broken:
-⚠️ 唐人街 Trjvod: 七根心简: ErrorLoadingException: 找不到影片标题
+⚠️ 看片狂人 Kpkuang: 追捕: ErrorLoadingException: 找不到影片标题
 
 Working again:
-✅ Donghuastream CS
-✅ 华视界 Haotv
+✅ 唐人街 Trjvod
 
 Still broken: MyAsianTV
 
