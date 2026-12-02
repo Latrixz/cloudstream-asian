@@ -78,10 +78,12 @@ class KubbProvider : MainAPI() {
             "7" to "纪录片",
             "8" to "短剧",
         ).flatMap { (category, label) ->
-            listOf(
+            listOfNotNull(
                 "2" to "热播",
                 "0" to "最新添加",
-                "1" to "最近更新",
+                // Films, documentaries and short dramas are added whole and rarely updated: there it was
+                // the same list again (83-100% the same titles).
+                ("1" to "最近更新").takeIf { category !in setOf("3", "7", "8") },
             ).map { (order, orderLabel) ->
                 MainPageData("$label · $orderLabel", "$category:$order")
             }
