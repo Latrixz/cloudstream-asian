@@ -10,3 +10,5 @@
 .cxx
 local.properties
 .vscode
+# Deployed with wrangler, never committed (see CLAUDE.local.md)
+/support-worker/
