@@ -12,7 +12,9 @@ import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.Qualities
 import com.lagradost.cloudstream3.utils.newExtractorLink
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -62,13 +64,26 @@ class AnizoneProvider : MainAPI() {
         if (data.startsWith("home:")) {
             if (page > 1) return newHomePageResponse(request.name, emptyList(), false)
             val html = app.get("$mainUrl/", headers = pageHeaders).text
-            val items = if (data == "home:episodes") {
-                // Latest episodes → their shows, newest first, each once.
-                jsonVar(html, "latestEpisodes")?.mapNotNull { it["anime"] }.orEmpty().let { cards(it) }
-            } else {
-                cards(jsonVar(html, "items")?.toList().orEmpty())
+            if (data == "home:episodes") {
+                // Latest episodes → their shows, newest first, each once. Their show comes without its cover here:
+                // it is taken from the page's "Latest Anime" list, else from the show's own page (kept), else the
+                // episode's still.
+                val known = jsonVar(html, "items")?.mapNotNull { a -> a.text("slug")?.let { it to a.text("cover") } }.orEmpty().toMap()
+                val eps = jsonVar(html, "latestEpisodes")?.toList().orEmpty().distinctBy { it["anime"]?.text("slug") }
+                val gate = kotlinx.coroutines.sync.Semaphore(4)
+                val items = kotlinx.coroutines.coroutineScope {
+                    eps.map { ep ->
+                        async {
+                            val anime = ep["anime"] ?: return@async null
+                            val slug = anime.text("slug") ?: return@async null
+                            val cover = known[slug] ?: covers[slug] ?: gate.withPermit { coverOf(slug) }
+                            cards(listOf(anime)).firstOrNull()?.also { it.posterUrl = csPoster(cover ?: ep.text("snapshot")) }
+                        }
+                    }.map { it.await() }.filterNotNull()
+                }
+                return newHomePageResponse(request.name, items, false)
             }
-            return newHomePageResponse(request.name, items, false)
+            return newHomePageResponse(request.name, cards(jsonVar(html, "items")?.toList().orEmpty()), false)
         }
         val (items, more) = index.page(data.removePrefix("sort:"), page)
         return newHomePageResponse(request.name, cards(items), more)
@@ -115,7 +130,9 @@ class AnizoneProvider : MainAPI() {
         val title = titles?.let { pickTitle(it, null) }
             ?: doc.selectFirst("title")?.text()?.substringBefore(" — ")?.trim()
             ?: throw ErrorLoadingException("Title not found")
-        val cover = doc.select("img[src*=/images/anime/]").firstOrNull()?.attr("src")
+        // The page has a wide banner (in the backdrop, 1900×497) and the cover (400×598).
+        val banner = doc.selectFirst("div.absolute img[src*=/images/anime/]")?.attr("src")
+        val cover = doc.select("img[src*=/images/anime/]").map { it.attr("src") }.firstOrNull { it != banner } ?: banner
         val tags = doc.select("a[href*=/tag/]").map { it.text().trim() }.filter { it.isNotBlank() && !CsCategories.isAdult(it) }.distinct()
         val texts = doc.select("main span, main div").map { it.ownText().trim() }.filter { it.isNotEmpty() }
         val year = texts.firstNotNullOfOrNull { Regex("""^(19|20)\d{2}$""").find(it)?.value?.toIntOrNull() }
@@ -151,11 +168,12 @@ class AnizoneProvider : MainAPI() {
         val movie = episodes.size == 1 && texts.any { it.equals("Movie", true) }
         if (movie) {
             return newMovieLoadResponse(title, url, TvType.AnimeMovie, episodes[0].data) {
-                posterUrl = csPoster(cover); this.plot = plot; this.year = year; this.tags = tags
+                posterUrl = csPoster(cover); backgroundPosterUrl = csPoster(banner); this.plot = plot; this.year = year; this.tags = tags
             }
         }
         return newTvSeriesLoadResponse(title, url, TvType.Anime, episodes) {
             posterUrl = csPoster(cover)
+            backgroundPosterUrl = csPoster(banner)
             this.plot = plot
             this.year = year
             this.tags = tags
@@ -196,6 +214,16 @@ class AnizoneProvider : MainAPI() {
         )
         return true
     }
+
+    /** Covers found on shows' own pages, by show. */
+    private val covers = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    /** A show's cover from its page: the picture that isn't the backdrop banner. */
+    private suspend fun coverOf(slug: String): String? = runCatching {
+        val doc = app.get("$mainUrl/anime/$slug", headers = pageHeaders, timeout = 15L).document
+        val banner = doc.selectFirst("div.absolute img[src*=/images/anime/]")?.attr("src")
+        doc.select("img[src*=/images/anime/]").map { it.attr("src") }.firstOrNull { it != banner }
+    }.getOrNull()?.also { covers[slug] = it }
 
     // ---------------------------------------------------------------- the Anime Index through Livewire
 
