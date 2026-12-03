@@ -91,6 +91,11 @@ If these sources are useful to you, you can support their upkeep:
 | Cinejoy (Cinejoy CS) | cinejoy.pk | English (movies and TV, up to 4K HDR) |
 | Dm233 (233动漫 Dm233) | 233dm.com | Chinese-subbed anime (日漫, 国漫, movies, tokusatsu) |
 | Zxcstream (ZXCStream CS) | zxcstream.com | English (movies and TV, up to 4K, dubbed audio) |
+| StreamPlay (StreamPlay CS, StreamPlay Anime CS) | TMDB catalogue | Movies, TV, K-drama, C-drama and anime, playing from all our TMDB sources at once |
+| Moviesmod (MoviesMod CS) | moviesmod.free | English and world movies and web series, many in dual or multi audio (480p to 1080p) |
+| Uhdmovies (UHDMovies CS) | uhdmovies.ceo | English and dual-audio movies and series in 1080p x264, 10-bit HEVC and 4K HDR |
+| Kickassanime (KickAssAnime CS) | kaa.lt | Anime with English sub and dub (one stream, switch the audio track) and Chinese donghua |
+| Anizone (AniZone CS) | anizone.to | Anime with many audio tracks in one stream (Japanese, English, Spanish, French…) and subtitles in dozens of languages |
 | Reelfren (ReelFren Shorts) | reelfren.net | English short dramas (ReelShort, DramaBox, ShortMax and 40+ apps) |
 | Chartdrama (ChartDrama Shorts) | chartdrama.com | English short dramas (GoodShort, StarShort, DramaTV and 30+ apps) |
 | Dramatip (DramaTip Shorts) | dramatip.net | English short dramas (YourChannel, ShortWave, MyDramaWave and 70+ apps) |
