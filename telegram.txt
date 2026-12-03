@@ -1,11 +1,11 @@
-🩺 Source check 2026-12-02
-✅ 50 play · 🟡 3 unverified · ⚠️ 2 no video · ❌ 0 down
+🩺 Source check 2026-12-03
+✅ 50 play · 🟡 3 unverified · ⚠️ 1 no video · ❌ 1 down
 
 Newly broken:
-⚠️ 看片狂人 Kpkuang: 追捕: ErrorLoadingException: 找不到影片标题
+❌ Animenosub CS: IllegalStateException: home page and search returned nothing
 
 Working again:
-✅ 唐人街 Trjvod
+✅ 看片狂人 Kpkuang
 
 Still broken: MyAsianTV
 
