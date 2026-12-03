@@ -1,9 +1,9 @@
 // Use an integer for version numbers
-version = 2
+version = 3
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/StreamPlay.png"
-    description = "StreamPlay CS: one TMDB catalogue (movies, TV, K-dramas, C-dramas and anime) that plays from all our TMDB sources at once: Cinejoy, ZXCStream, Rivestream, 321Movies, Movy, Rivo, frameXTV and Crackle. Adds two sources: StreamPlay CS and StreamPlay Anime CS"
+    description = "StreamPlay CS: one TMDB catalogue (movies, TV, K-dramas, C-dramas and anime) that plays from all our TMDB sources at once: Cinejoy, ZXCStream, Rivestream, 321Movies, Movy, Rivo, frameXTV and Crackle. Adds two sources: StreamPlay CS and StreamPlay Anime CS. Its ⚙ settings turn sources on or off, test them, and set how long it waits and how many subtitles it keeps"
     authors = listOf("cloudstream-asian")
 
     /**

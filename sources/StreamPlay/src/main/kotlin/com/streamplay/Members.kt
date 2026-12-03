@@ -27,13 +27,10 @@ data class Play(val type: String, val id: String, val season: Int?, val episode:
 object Members {
     private const val TAG = "StreamPlay"
 
-    /** Sources asked at once (a TV box shouldn't run all of them together), and each one's limit. */
-    private const val AT_ONCE = 5
-    private const val PER_SOURCE_MS = 25_000L
-    private const val SUBS_PER_LANGUAGE = 3
-    /** Apps that wait for every link before playing (SkyStream, StreamLah): after the first link,
-     *  the others get this long to join, then the slow ones are left out. */
-    private const val AFTER_FIRST_MS = 8_000L
+    // How many sources are asked at once (a TV box shouldn't run all of them together), each one's
+    // limit, subtitles kept per language, and how long the others get once the first link is in
+    // (apps such as SkyStream and StreamLah wait for every link before playing): all set in
+    // StreamPlay's settings (StreamPlaySettings).
 
     /** CsBackup's marker for "don't add backups to these links": each member would otherwise
      *  search all our other installed sources for the same title. */
@@ -71,48 +68,89 @@ object Members {
         )
     }
 
-    /** Asks every member for [play]'s links; true when any member found one. */
+    /** Every member's name, best first. */
+    val names: List<String> get() = all.map { it.api.name }
+
+    /** Inception: every member has it, so it tells whether a source works at all. */
+    private val TEST_PLAY = Play("movie", "27205", null, null)
+
+    class Tested(val links: Int, val firstMs: Long?, val tookMs: Long, val error: String?)
+
+    /** Asks the member called [name] for a well-known film's links. */
+    suspend fun test(name: String): Tested {
+        val m = all.firstOrNull { it.api.name == name } ?: return Tested(0, null, 0, "unknown source")
+        val started = System.currentTimeMillis()
+        var count = 0
+        var first: Long? = null
+        var error: String? = null
+        try {
+            withTimeoutOrNull(StreamPlaySettings.perSourceSeconds * 1000L) {
+                withContext(CoroutineName(NO_BACKUPS)) {
+                    m.api.loadLinks(m.data(m.api.mainUrl.trimEnd('/'), TEST_PLAY), false, {}) {
+                        if (count++ == 0) first = System.currentTimeMillis() - started
+                    }
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            error = e.message ?: e.javaClass.simpleName
+        }
+        return Tested(count, first, System.currentTimeMillis() - started, error)
+    }
+
+    /** Asks every member that is turned on for [play]'s links; true when any member found one. */
     suspend fun loadLinks(
         play: Play,
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
         // Eight sources together offer hundreds of subtitle files: keep a few per language.
+        val subsPerLanguage = StreamPlaySettings.subsPerLanguage
+        val perSourceMs = StreamPlaySettings.perSourceSeconds * 1000L
+        val afterFirstMs = StreamPlaySettings.afterFirstSeconds * 1000L
+        // Turned off in settings: left out (all of them, if every one was turned off).
+        val asked = all.filter { StreamPlaySettings.isOn(it.api.name) }.ifEmpty { all }
+        val playStarted = System.currentTimeMillis()
         val seenSubs = HashSet<String>()
         val perLang = HashMap<String, Int>()
         val subs: (SubtitleFile) -> Unit = { s ->
             val lang = s.lang.trim().lowercase().substringBefore(' ').substringBefore('(').substringBefore('-')
             val keep = synchronized(seenSubs) {
                 val n = perLang[lang] ?: 0
-                if (n < SUBS_PER_LANGUAGE && seenSubs.add(s.url)) { perLang[lang] = n + 1; true } else false
+                if (n < subsPerLanguage && seenSubs.add(s.url)) { perLang[lang] = n + 1; true } else false
             }
             if (keep) subtitleCallback(s)
         }
         val found = AtomicInteger(0)
         val firstAt = java.util.concurrent.atomic.AtomicLong(0L)
-        val gate = Semaphore(AT_ONCE)
+        val gate = Semaphore(StreamPlaySettings.atOnce)
         coroutineScope {
-            val jobs = all.map { m ->
+            val jobs = asked.map { m ->
                 async {
                     gate.withPermit {
                         val data = m.data(m.api.mainUrl.trimEnd('/'), play)
                         val started = System.currentTimeMillis()
                         var count = 0
+                        var mine: Long? = null
                         try {
-                            withTimeoutOrNull(PER_SOURCE_MS) {
+                            withTimeoutOrNull(perSourceMs) {
                                 withContext(CoroutineName(NO_BACKUPS)) {
                                     m.api.loadLinks(data, false, subs) { link ->
-                                        count++
+                                        if (count++ == 0) mine = System.currentTimeMillis() - started
                                         if (found.incrementAndGet() == 1) firstAt.set(System.currentTimeMillis())
                                         callback(link)
                                     }
                                 }
                             }
                         } catch (e: CancellationException) {
+                            // Left out once the others had answered: it counts, unless it had found nothing yet.
+                            if (count > 0) StreamPlaySettings.record(m.api.name, count, mine)
                             throw e
                         } catch (e: Throwable) {
                             Log.w(TAG, "${m.api.name}: ${e.javaClass.simpleName}: ${e.message}")
                         }
+                        StreamPlaySettings.record(m.api.name, count, mine)
                         Log.i(TAG, "${m.api.name}: $count links in ${System.currentTimeMillis() - started} ms")
                     }
                 }
@@ -120,11 +158,12 @@ object Members {
             // Done when every source has answered, or a while after the first link arrived.
             while (jobs.any { it.isActive }) {
                 val first = firstAt.get()
-                if (first > 0 && System.currentTimeMillis() - first > AFTER_FIRST_MS) break
+                if (first > 0 && System.currentTimeMillis() - first > afterFirstMs) break
                 kotlinx.coroutines.delay(200)
             }
             jobs.forEach { it.cancel() }
         }
+        StreamPlaySettings.recordPlay(firstAt.get().takeIf { it > 0 }?.let { it - playStarted })
         return found.get() > 0
     }
 }

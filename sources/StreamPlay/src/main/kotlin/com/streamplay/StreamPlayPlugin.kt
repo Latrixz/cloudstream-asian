@@ -9,9 +9,12 @@ class StreamPlayPlugin : Plugin() {
     override fun load(context: Context) {
         registerMainAPI(StreamPlayProvider())
         registerMainAPI(StreamPlayAnimeProvider())
+        StreamPlaySettings.init(context)
         com.csasian.shared.CsSupport.maybeShow()
-        // The ⚙ button next to this home source opens the source switcher.
-        // SkyStream (desktop) can't switch its home source from a plugin, so no ⚙ there.
-        if (!com.csasian.shared.CsLogos.onSkyStream) openSettings = { ctx -> com.csasian.shared.CsSwitcher.show(ctx) }
+        // ⚙ opens StreamPlay's settings; from there "Switch source" opens the source switcher
+        // (not on SkyStream, which can't switch its home source from a plugin).
+        val switcher: ((Context) -> Unit)? =
+            if (com.csasian.shared.CsLogos.onSkyStream) null else { ctx -> com.csasian.shared.CsSwitcher.show(ctx) }
+        openSettings = { ctx -> StreamPlayScreen.show(ctx, switcher) }
     }
 }
