@@ -1,0 +1,21 @@
+// Use an integer for version numbers
+version = 3
+
+cloudstream {
+    iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png"
+    description = "DramaDünyam (dramadunyam.com): short dramas from DramaWave, FreeReels, ReelShort, NetShort, GoodShort, FlickReels and 40 more apps, in English, with over 5,000 English-dubbed series. Categories by app with a genre filter, the site's most liked viewer lists, and English subtitles where the app has them"
+    authors = listOf("cloudstream-asian")
+
+    /**
+    * Status int as one of the following:
+    * 0: Down
+    * 1: Ok
+    * 2: Slow
+    * 3: Beta-only
+    **/
+    status = 1
+
+    tvTypes = listOf("TvSeries", "AsianDrama")
+
+    language = "en"
+}
