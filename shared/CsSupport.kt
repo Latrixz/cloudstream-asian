@@ -157,7 +157,8 @@ object CsSupport {
             ui.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION ||
                 !activity.packageManager.hasSystemFeature("android.hardware.touchscreen")
         } catch (_: Throwable) { true }
-        val textWidth = if (wide) dp(380) else ViewGroup.LayoutParams.MATCH_PARENT
+        // Upright: as wide as the screen leaves, less its own margins and the window's.
+        val textWidth = if (wide) dp(380) else minOf(activity.resources.displayMetrics.widthPixels - dp(32), dp(440)) - dp(40)
         val card = LinearLayout(activity).apply {
             orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
             background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
@@ -234,24 +235,27 @@ object CsSupport {
                 addState(intArrayOf(), if (primary) rounded(accent, 22f) else rounded(Color.TRANSPARENT, 22f, dp(1) + 1, Color.parseColor("#66B9B3E6")))
             }
             setPadding(dp(20), 0, dp(20), 0)
+            isSingleLine = true
             isFocusable = true; isClickable = true
             setOnClickListener { onClick() }
         }
-        val buttons = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
+        // Both don't fit beside each other on a phone held upright: there they are one above the other.
+        val buttons = LinearLayout(activity).apply { orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL }
+        val buttonWidth = if (wide) ViewGroup.LayoutParams.WRAP_CONTENT else textWidth
         // Phones (and TVs with a browser) can open the page directly; others scan the QR code.
         val open = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://$LINK"))
         val canOpen = try { open.resolveActivity(activity.packageManager) != null } catch (_: Throwable) { false }
         if (canOpen) {
             buttons.addView(button("☕ 打开支持页面 Open support page", true) {
                 try { activity.startActivity(open) } catch (_: Throwable) { }
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(42)).apply { rightMargin = dp(10) })
+            }, LinearLayout.LayoutParams(buttonWidth, dp(if (wide) 42 else 46)).apply { if (wide) rightMargin = dp(10) else bottomMargin = dp(10) })
         }
         val later = button("稍后 Later", false) {
             if (!FORCE) CloudStreamApp.setKeyClass(KEY_NEXT, System.currentTimeMillis() + LATER)
             dialog.dismiss()
         }
-        buttons.addView(later, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(42)))
-        left.addView(buttons, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(18) })
+        buttons.addView(later, LinearLayout.LayoutParams(buttonWidth, dp(if (wide) 42 else 46)))
+        left.addView(buttons, LinearLayout.LayoutParams(buttonWidth, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(18) })
         card.addView(left)
 
         // QR code
@@ -277,7 +281,8 @@ object CsSupport {
 
         // Phones: keep it inside the screen; the long texts wrap.
         if (!wide) card.setPadding(dp(20), dp(20), dp(20), dp(20))
-        dialog.setContentView(card)
+        // A short screen (a phone lying down) scrolls it.
+        dialog.setContentView(android.widget.ScrollView(activity).apply { isFocusable = false; isVerticalScrollBarEnabled = false; addView(card) })
         dialog.show()
         later.requestFocus()
     }

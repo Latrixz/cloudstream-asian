@@ -1,5 +1,5 @@
 // Use an integer for version numbers
-version = 1
+version = 2
 
 // File links (link gate → driveseed → direct files) are shared with the other sites of this family
 // (sources/_mod-common).
