@@ -58,6 +58,8 @@ object CsSwitcher {
      * after every plugin (re)load, and only fills empty slots, so running it often is harmless.
      */
     fun injectEverywhere() {
+        // StreamLah has its own source menu and keeps no plugin map to reach, so there is nothing to add.
+        if (onStreamLah) return
         android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ inject() }, 8_000)
         if (System.getProperty(HOOK_KEY) == null) {
             System.setProperty(HOOK_KEY, "1")
@@ -71,6 +73,14 @@ object CsSwitcher {
     }
 
     private const val HOOK_KEY = "csasian.switcher.hooked"
+
+    private val onStreamLah: Boolean by lazy {
+        try {
+            com.lagradost.cloudstream3.CloudStreamApp.context?.packageName.orEmpty().contains("streamlah", true)
+        } catch (_: Throwable) {
+            false
+        }
+    }
 
     private const val SKY_HINT =
         "SkyStream 不允许插件切换首页片源：请在 SkyStream 首页顶部的片源菜单里选择。想在一个首页看多个片源，就选「CS Asian 首页」，再用 ✏️ 编辑首页栏目。\n" +

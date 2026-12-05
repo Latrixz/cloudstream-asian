@@ -1,5 +1,5 @@
 // Use an integer for version numbers
-version = 21
+version = 22
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Kubb.png"
