@@ -8,6 +8,7 @@ import com.lagradost.cloudstream3.plugins.Plugin
 class DramadunyamPlugin : Plugin() {
     override fun load(context: Context) {
         registerMainAPI(DramadunyamProvider())
+        registerMainAPI(DramadunyamIndoProvider())
         com.csasian.shared.CsSupport.maybeShow()
         // The ⚙ button next to this home source opens the source switcher.
         // SkyStream (desktop) can't switch its home source from a plugin, so no ⚙ there.

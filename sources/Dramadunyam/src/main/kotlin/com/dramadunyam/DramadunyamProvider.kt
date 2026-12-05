@@ -30,14 +30,106 @@ import java.net.URLEncoder
  *    again shortly; 402 = for the site's VIP members; 404/410 = the site doesn't have that episode.
  *  - /api/listeler: lists made by the site's viewers, most liked first; /api/liste/{id} has one's series (diziler).
  *  - /api/premium-kilit: the apps whose series are VIP after the first few episodes (18+ ones).
- * Everything is asked for in English (lang=en).
+ * Every call says which language its titles are in (lang=en, lang=id, …): the site keeps a catalogue per
+ * language, each with its own lists, genres and viewer lists. [Edition] holds one language's words.
  *
- * Title URLs are {mainUrl}/en/series/{id}; episode data is {mainUrl}/play/{id}/{n}.
+ * Title URLs are {mainUrl}/{lang}/series/{id}; episode data is {mainUrl}/play/{id}/{n}.
  */
-class DramadunyamProvider : MainAPI() {
+class DramadunyamProvider : DramadunyamBase(Edition.ENGLISH)
+
+/** The Indonesian catalogue: Indonesian subtitles or dubbing ("Sulih Suara"). */
+class DramadunyamIndoProvider : DramadunyamBase(Edition.INDONESIAN)
+
+/** One of the site's languages: its catalogue and the site's own words for it. */
+class Edition(
+    val code: String,
+    val name: String,
+    /** Home rows (label to the site's list key), in the site's words; lists empty in a language are left out. */
+    val rows: List<Pair<String, String>>,
+    val all: String,
+    val dubbed: String,
+    val lists: String,
+    val genre: String,
+    val genres: List<Pair<String, String>>,
+    /** The apps with the most series in this language, most first. */
+    val platforms: List<String>,
+    val episode: (Int) -> String,
+    val from: (String) -> String,
+    val vipNote: (shown: Int, total: Int) -> String,
+    val vipOnly: String,
+    val missing: String,
+    /** What the site adds to a dubbed title, "(Dubbed)" or "(Sulih Suara)". */
+    val dubMark: String,
+) {
+    companion object {
+        val ENGLISH = Edition(
+            "en", "DramaDünyam Shorts",
+            listOf(
+                "Newly Added" to "yeni", "Dubbed Series" to "dublaj", "Most Watched Today" to "bugun",
+                "Most Watched This Month" to "bu-ay", "Popular Series" to "populer",
+            ),
+            all = "All Series", dubbed = "Dubbed Series", lists = "Lists", genre = "Genre",
+            genres = listOf(
+                "modern" to "Modern", "revenge" to "Revenge", "romance" to "Romance", "hidden-identity" to "Hidden Identity",
+                "fantasy" to "Fantasy", "billionaire" to "Billionaire", "ceo" to "CEO", "betrayal" to "Betrayal",
+                "rebirth" to "Rebirth", "love-after-marriage" to "Love After Marriage", "second-chance" to "Second Chance",
+                "time-travel" to "Time Travel", "werewolf" to "Werewolf", "mafia" to "Mafia", "historical" to "Historical",
+                "family" to "Family", "sweet-romance" to "Sweet Romance", "forbidden-love" to "Forbidden Love",
+                "underdog-rise" to "Underdog Rise", "strong-heroine" to "Strong Heroine", "mystery" to "Mystery", "anime" to "Anime",
+            ),
+            // The apps on the site's Platforms page with 300+ English series (VIP-locked ones left out).
+            platforms = listOf(
+                "NetShort", "DramaWave", "PineDrama", "DramaBox", "ReelShort", "GoodShort", "iDrama", "ShortMax", "FreeReels",
+                "VibeShort", "MeloShort", "ShortWave", "Storyreel", "HappyShort", "FlickReels", "StarDust", "LuminaReels",
+                "MoboReels", "SnackShort", "AnyReel", "FlareFlow", "BlinkDrama", "ToonShort", "Reelife", "ShotShort", "SarosTV",
+                "WinkNovel", "SixthShort", "BonusTV", "SerialPlus", "FlexTV", "ShortBox", "RapidTV", "KalosTV", "DramaShorts",
+                "CubeTV", "MiniShort", "Vigloo", "DramaBite", "RadReels", "LoveShots", "Playlet", "flickshort", "StarShort", "Shortical",
+            ),
+            episode = { "Episode $it" },
+            from = { "From $it." },
+            vipNote = { shown, total -> "Only the first $shown of $total episodes are free on DramaDünyam; the rest are for its VIP members." },
+            vipOnly = "This episode is for DramaDünyam's VIP members",
+            missing = "DramaDünyam doesn't have this episode",
+            dubMark = "Dubbed",
+        )
+
+        // The site's own Indonesian words: its list names (/api/types?lang=id), genres (/api/tags?lang=id) and
+        // "daftar komunitas" (its viewer lists' page). Popular and This Month are empty in Indonesian.
+        val INDONESIAN = Edition(
+            "id", "DramaDünyam Indo",
+            listOf("Baru Ditambahkan" to "yeni", "Serial Dubbing" to "dublaj", "Paling Banyak Ditonton Hari Ini" to "bugun"),
+            all = "Semua Serial", dubbed = "Serial Dubbing", lists = "Daftar Komunitas", genre = "Genre",
+            genres = listOf(
+                "balas-dendam" to "Balas Dendam", "romantis" to "Romantis", "keluarga" to "Keluarga", "fantasi" to "Fantasi",
+                "drama" to "Drama", "aksi" to "Aksi", "ceo" to "CEO", "miliarder" to "Miliarder",
+                "identitas-tersembunyi" to "Identitas Tersembunyi", "pengkhianatan" to "Pengkhianatan",
+                "pahlawan-wanita-kuat" to "Pahlawan Wanita Kuat", "cinta-setelah-menikah" to "Cinta Setelah Menikah",
+                "cinta-segitiga" to "Cinta Segitiga", "reinkarnasi" to "Reinkarnasi", "terlahir-kembali" to "Terlahir Kembali",
+                "mafia" to "Mafia", "misteri" to "Misteri", "miskin-jadi-kaya" to "Miskin Jadi Kaya",
+                "kesempatan-kedua" to "Kesempatan Kedua", "kekuatan-super" to "Kekuatan Super", "kehidupan-kota" to "Kehidupan Kota",
+            ),
+            // The apps with 150+ Indonesian series (VIP-locked ones left out).
+            platforms = listOf(
+                "DramaWave", "NetShort", "PineDrama", "FreeReels", "ReelShort", "LuminaReels", "FlickReels", "Reelife", "DramaBox",
+                "GoodShort", "iDrama", "SnackShort", "MoboReels", "StarDust", "ShortMax", "FlexTV", "ToonShort", "ShotShort",
+                "SerialPlus", "SarosTV", "Vigloo", "MeloShort", "ReelBuzz", "FlareFlow", "RadReels", "HappyShort", "CubeTV",
+                "My Drama", "Luzicine", "DramaBite", "Storyreel", "VibeShort", "BonusTV", "RapidTV", "MicroDrama", "DramaRush",
+                "Playlet", "Relala",
+            ),
+            episode = { "Episode $it" },
+            from = { "Dari $it." },
+            vipNote = { shown, total -> "Hanya $shown dari $total episode yang gratis di DramaDünyam; sisanya untuk anggota VIP." },
+            vipOnly = "Episode ini khusus anggota VIP DramaDünyam",
+            missing = "DramaDünyam tidak punya episode ini",
+            dubMark = "Sulih Suara",
+        )
+    }
+}
+
+abstract class DramadunyamBase(private val ed: Edition) : MainAPI() {
     override var mainUrl = "https://dramadunyam.com"
-    override var name = "DramaDünyam Shorts"
-    override var lang = "en"
+    override var name = ed.name
+    override var lang = ed.code
     override val hasMainPage = true
     override val hasQuickSearch = true
     override val supportedTypes = setOf(TvType.TvSeries, TvType.AsianDrama)
@@ -45,6 +137,9 @@ class DramadunyamProvider : MainAPI() {
     private val userAgent =
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     private val mapper = ObjectMapper()
+
+    // The site's most used genres (its tags), by its own names.
+    private val genreFilter = CsCategories.Filter(GENRE, ed.genre, ed.genres.map { (slug, label) -> CsCategories.Option(slug, label) })
 
     /**
      * Category browsing (shared/CsBrowse.kt), as the site's own Platforms and Genres pages: every series,
@@ -55,12 +150,12 @@ class DramadunyamProvider : MainAPI() {
     private val browse = CsBrowse(
         this, name,
         listOf(
-            CsBrowse.Section(ALL, "All Series", english = "All Series", glyph = "🎬", filters = listOf(GENRE_FILTER)),
-            CsBrowse.Section(DUBBED_SECTION, "Dubbed Series", english = "Dubbed Series", glyph = "🎙️", filters = listOf(GENRE_FILTER)),
-        ) + PLATFORMS.map { CsBrowse.Section(it, it, english = it, glyph = "📱", filters = listOf(GENRE_FILTER)) },
+            CsBrowse.Section(ALL, ed.all, english = "All Series", glyph = "🎬", filters = listOf(genreFilter)),
+            CsBrowse.Section(DUBBED_SECTION, ed.dubbed, english = "Dubbed Series", glyph = "🎙️", filters = listOf(genreFilter)),
+        ) + ed.platforms.map { CsBrowse.Section(it, it, english = it, glyph = "📱", filters = listOf(genreFilter)) },
     ) { id, filters, query, page ->
         val q = buildString {
-            append("/api/series?page=").append(page).append("&limit=").append(CATEGORY_PAGE).append("&lang=en")
+            append("/api/series?page=").append(page).append("&limit=").append(CATEGORY_PAGE).append("&lang=").append(ed.code)
             when (id) {
                 ALL -> append("&sort=yeni")
                 DUBBED_SECTION -> append("&type=dublaj")
@@ -73,18 +168,9 @@ class DramadunyamProvider : MainAPI() {
         cards(o.get("data")) to (page < (o.get("pages")?.asInt(1) ?: 1))
     }
 
-    // The site's own names for its lists. On CloudStream the Categories row comes first.
-    override val mainPage = browse.mainPage(
-        listOf(
-            MainPageData("Newly Added", "yeni"),
-            MainPageData("Dubbed Series", "dublaj"),
-            MainPageData("Most Watched Today", "bugun"),
-            MainPageData("Most Watched This Month", "bu-ay"),
-            MainPageData("Popular Series", "populer"),
-            // Lists made by the site's viewers, most liked first: each one a row of its own.
-            MainPageData("Lists", LISTS),
-        ),
-    )
+    // The site's own names for its lists. On CloudStream the Categories row comes first. Last, the lists made
+    // by the site's viewers, most liked first: each one a row of its own.
+    override val mainPage = browse.mainPage(ed.rows.map { (label, key) -> MainPageData(label, key) } + MainPageData(ed.lists, LISTS))
 
     // Categories SkyStream Dev shows itself (shared/CsCategories.kt); the engine finds these by name.
     fun csCategories(): String = browse.categoriesJson()
@@ -130,10 +216,13 @@ class DramadunyamProvider : MainAPI() {
         locked?.let { return it }
         val o = runCatching { json("/api/premium-kilit") }.getOrNull()
         free = o?.get("ucretsiz")?.asInt(3) ?: 3
-        return (o?.get("platformlar")?.mapNotNull { it.asText().lowercase().ifBlank { null } }?.toSet() ?: emptySet()).also { locked = it }
+        return (o?.get("platformlar")?.mapNotNull { key(it.asText()).ifBlank { null } }?.toSet() ?: emptySet()).also { locked = it }
     }
 
-    private suspend fun isLocked(item: JsonNode) = item.text("platform")?.lowercase()?.let { it in lockedApps() } == true
+    private suspend fun isLocked(item: JsonNode) = item.text("platform")?.let { key(it) in lockedApps() } == true
+
+    /** "My Muse" and "mymuse" are the same app to the site. */
+    private fun key(app: String) = app.lowercase().filter { it.isLetterOrDigit() }
 
     // ---------------------------------------------------------------- lists
 
@@ -143,7 +232,7 @@ class DramadunyamProvider : MainAPI() {
 
     private suspend fun mainPageOwn(page: Int, request: MainPageRequest): HomePageResponse {
         if (request.data == LISTS) return communityLists(page)
-        val o = json("/api/series?type=${request.data}&page=$page&limit=48&lang=en")
+        val o = json("/api/series?type=${request.data}&page=$page&limit=48&lang=${ed.code}")
         val items = cards(o.get("data"))
         val pages = o.get("pages")?.asInt(1) ?: 1
         return newHomePageResponse(HomePageList(request.name, items), page < pages)
@@ -152,13 +241,13 @@ class DramadunyamProvider : MainAPI() {
     /** The most liked viewer lists (/api/listeler, already in that order), each with its series. */
     private suspend fun communityLists(page: Int): HomePageResponse {
         if (page > 1) return newHomePageResponse(emptyList<HomePageList>(), false)
-        val lists = json("/api/listeler?lang=en").get("listeler")
+        val lists = json("/api/listeler?lang=${ed.code}").get("listeler")
             ?.filter { (it.get("dizi_sayisi")?.asInt(0) ?: 0) >= 5 }?.take(LIST_ROWS) ?: emptyList()
         val rows = coroutineScope {
             lists.map { l ->
                 async {
                     val name = l.text("ad") ?: return@async null
-                    val items = runCatching { cards(json("/api/liste/${l.text("id")}?lang=en").get("diziler")) }.getOrNull()
+                    val items = runCatching { cards(json("/api/liste/${l.text("id")}?lang=${ed.code}").get("diziler")) }.getOrNull()
                     if (items.isNullOrEmpty()) null else HomePageList(name, items)
                 }
             }.awaitAll().filterNotNull()
@@ -170,7 +259,7 @@ class DramadunyamProvider : MainAPI() {
 
     override suspend fun search(query: String): List<SearchResponse> {
         val q = query.trim().ifEmpty { return emptyList() }
-        return cards(json("/api/search?q=${URLEncoder.encode(q, "UTF-8")}&page=1&lang=en").get("data"))
+        return cards(json("/api/search?q=${URLEncoder.encode(q, "UTF-8")}&page=1&lang=${ed.code}").get("data"))
     }
 
     // Series that are mostly VIP on the site (only their first few episodes play) are left out of lists.
@@ -180,7 +269,7 @@ class DramadunyamProvider : MainAPI() {
     private fun card(i: JsonNode): SearchResponse? {
         val id = i.text("id") ?: return null
         val title = cleanTitle(i.text("title") ?: return null)
-        return newTvSeriesSearchResponse(title, "$mainUrl/en/series/$id", typeOf(title)) {
+        return newTvSeriesSearchResponse(title, "$mainUrl/${ed.code}/series/$id", typeOf(title)) {
             posterUrl = csPoster(cover(i, "480"))
             posterHeaders = posterHeaders()
         }
@@ -191,7 +280,7 @@ class DramadunyamProvider : MainAPI() {
     override suspend fun load(url: String): LoadResponse {
         browse.load(url)?.let { return it }
         val id = url.trimEnd('/').substringAfterLast('/').substringBefore('?')
-        val d = json("/api/series/${URLEncoder.encode(id, "UTF-8")}?lang=en")
+        val d = json("/api/series/${URLEncoder.encode(id, "UTF-8")}?lang=${ed.code}")
         if (d.text("id") == null) throw ErrorLoadingException("Series not found")
         val title = cleanTitle(d.text("title") ?: "")
         val total = listOf("available_episodes", "episodes_in_db", "total_episodes").mapNotNull { d.get(it)?.asInt(0)?.takeIf { n -> n > 0 } }.firstOrNull() ?: 0
@@ -200,7 +289,7 @@ class DramadunyamProvider : MainAPI() {
         val sid = d.text("id")!!
         val episodes = (1..shown).map { n ->
             newEpisode("$mainUrl/play/$sid/$n") {
-                name = "Episode $n"
+                name = ed.episode(n)
                 episode = n
             }
         }
@@ -211,8 +300,8 @@ class DramadunyamProvider : MainAPI() {
             posterHeaders = posterHeaders()
             plot = listOfNotNull(
                 d.text("description"),
-                app?.let { "From $it." },
-                if (vip && total > shown) "Only the first $shown of $total episodes are free on DramaDünyam; the rest are for its VIP members." else null,
+                app?.let { ed.from(it) },
+                if (vip && total > shown) ed.vipNote(shown, total) else null,
             ).joinToString("\n\n").ifBlank { null }
             this.tags = tags
             recommendations = d.get("similar")?.filter { !isLocked(it) }?.mapNotNull { card(it) }
@@ -247,8 +336,8 @@ class DramadunyamProvider : MainAPI() {
         }
         val (code, o) = answer
         when (code) {
-            402 -> throw ErrorLoadingException("This episode is for DramaDünyam's VIP members")
-            404, 410 -> throw ErrorLoadingException("DramaDünyam doesn't have this episode")
+            402 -> throw ErrorLoadingException(ed.vipOnly)
+            404, 410 -> throw ErrorLoadingException(ed.missing)
         }
         val link = o?.text("url") ?: return@loadLinks false
         o.get("altyazilar")?.forEach { s ->
@@ -284,8 +373,9 @@ class DramadunyamProvider : MainAPI() {
 
     private fun posterHeaders() = mapOf("User-Agent" to userAgent, "Referer" to "$mainUrl/")
 
-    /** "Married to the Billionaire in Disguise(Dubbed)" → "… Disguise (Dubbed)". */
-    private fun cleanTitle(t: String) = t.replace(Regex("""\s*\((Dubbed|Dublajlı)\)\s*$""", RegexOption.IGNORE_CASE), " (Dubbed)").trim()
+    /** "Married to the Billionaire in Disguise(Dubbed)" → "… Disguise (Dubbed)"; "…(Sulih Suara)" likewise. */
+    private fun cleanTitle(t: String) =
+        t.replace(Regex("""\s*\((Dubbed|Dublajlı|Sulih Suara)\)\s*$""", RegexOption.IGNORE_CASE), " (${ed.dubMark})").trim()
 
     private fun typeOf(title: String) = if (DUBBED.containsMatchIn(title)) TvType.AsianDrama else TvType.TvSeries
 
@@ -314,28 +404,7 @@ class DramadunyamProvider : MainAPI() {
         private const val CATEGORY_PAGE = 48
         private val DFX = Regex("""/covers/(?:k/)?dfx-([0-9a-f]+)-(\d+)\.webp""")
 
-        // The apps on the site's Platforms page with 300+ English series, most first (VIP-locked ones left out).
-        private val PLATFORMS = listOf(
-            "NetShort", "DramaWave", "PineDrama", "DramaBox", "ReelShort", "GoodShort", "iDrama", "ShortMax", "FreeReels",
-            "VibeShort", "MeloShort", "ShortWave", "Storyreel", "HappyShort", "FlickReels", "StarDust", "LuminaReels",
-            "MoboReels", "SnackShort", "AnyReel", "FlareFlow", "BlinkDrama", "ToonShort", "Reelife", "ShotShort", "SarosTV",
-            "WinkNovel", "SixthShort", "BonusTV", "SerialPlus", "FlexTV", "ShortBox", "RapidTV", "KalosTV", "DramaShorts",
-            "CubeTV", "MiniShort", "Vigloo", "DramaBite", "RadReels", "LoveShots", "Playlet", "flickshort", "StarShort", "Shortical",
-        )
-
-        // The site's most used genres (its tags), by its own names.
-        private val GENRE_FILTER = CsCategories.Filter(
-            GENRE, "Genre",
-            listOf(
-                "modern" to "Modern", "revenge" to "Revenge", "romance" to "Romance", "hidden-identity" to "Hidden Identity",
-                "fantasy" to "Fantasy", "billionaire" to "Billionaire", "ceo" to "CEO", "betrayal" to "Betrayal",
-                "rebirth" to "Rebirth", "love-after-marriage" to "Love After Marriage", "second-chance" to "Second Chance",
-                "time-travel" to "Time Travel", "werewolf" to "Werewolf", "mafia" to "Mafia", "historical" to "Historical",
-                "family" to "Family", "sweet-romance" to "Sweet Romance", "forbidden-love" to "Forbidden Love",
-                "underdog-rise" to "Underdog Rise", "strong-heroine" to "Strong Heroine", "mystery" to "Mystery", "anime" to "Anime",
-            ).map { (slug, label) -> CsCategories.Option(slug, label) },
-        )
         private const val LIST_ROWS = 8
-        private val DUBBED = Regex("""\(Dubbed\)|\[ENG DUB]""", RegexOption.IGNORE_CASE)
+        private val DUBBED = Regex("""\(Dubbed\)|\[ENG DUB]|\(Sulih Suara\)""", RegexOption.IGNORE_CASE)
     }
 }

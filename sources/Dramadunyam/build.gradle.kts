@@ -1,9 +1,9 @@
 // Use an integer for version numbers
-version = 3
+version = 4
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png"
-    description = "DramaDünyam (dramadunyam.com): short dramas from DramaWave, FreeReels, ReelShort, NetShort, GoodShort, FlickReels and 40 more apps, in English, with over 5,000 English-dubbed series. Categories by app with a genre filter, the site's most liked viewer lists, and English subtitles where the app has them"
+    description = "DramaDünyam (dramadunyam.com): short dramas from DramaWave, FreeReels, ReelShort, NetShort, GoodShort, FlickReels and 40 more apps, in English, with over 5,000 English-dubbed series. Categories by app with a genre filter, the site's most liked viewer lists, and English subtitles where the app has them. Adds two sources: DramaDünyam Shorts (English) and DramaDünyam Indo (Indonesian subtitles and dubbing)"
     authors = listOf("cloudstream-asian")
 
     /**
