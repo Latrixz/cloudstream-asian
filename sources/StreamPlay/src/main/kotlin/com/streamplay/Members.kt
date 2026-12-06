@@ -77,7 +77,10 @@ object Members {
     class Tested(val links: Int, val firstMs: Long?, val tookMs: Long, val error: String?)
 
     /** Asks the member called [name] for a well-known film's links. */
-    suspend fun test(name: String): Tested {
+    suspend fun test(name: String): Tested = testPlay(name, TEST_PLAY)
+
+    /** Asks the member called [name] for [play]'s links, on its own. */
+    suspend fun testPlay(name: String, play: Play): Tested {
         val m = all.firstOrNull { it.api.name == name } ?: return Tested(0, null, 0, "unknown source")
         val started = System.currentTimeMillis()
         var count = 0
@@ -86,7 +89,7 @@ object Members {
         try {
             withTimeoutOrNull(StreamPlaySettings.perSourceSeconds * 1000L) {
                 withContext(CoroutineName(NO_BACKUPS)) {
-                    m.api.loadLinks(m.data(m.api.mainUrl.trimEnd('/'), TEST_PLAY), false, {}) {
+                    m.api.loadLinks(m.data(m.api.mainUrl.trimEnd('/'), play), false, {}) {
                         if (count++ == 0) first = System.currentTimeMillis() - started
                     }
                 }

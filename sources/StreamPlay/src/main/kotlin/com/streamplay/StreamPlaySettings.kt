@@ -21,9 +21,11 @@ object StreamPlaySettings {
     }
 
     // Defaults and the ranges offered.
-    const val AT_ONCE = 5
+    // All sources at once by default: a slow one (321Movies, Movy, frameXTV take up to 25 s) held a slot
+    // the fast ones (1-3 s) waited for. Apps that wait for every link stop 5 s after the first.
+    const val AT_ONCE = 8
     const val PER_SOURCE_S = 25
-    const val AFTER_FIRST_S = 8
+    const val AFTER_FIRST_S = 5
     const val SUBS_PER_LANGUAGE = 3
     val AT_ONCE_RANGE = 1..8
     val PER_SOURCE_RANGE = 5..60
