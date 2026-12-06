@@ -1,17 +1,16 @@
-🩺 Source check 2026-12-05
-✅ 55 play · 🟡 0 unverified · ⚠️ 2 no video · ❌ 5 down
+🩺 Source check 2026-12-06
+✅ 57 play · 🟡 3 unverified · ⚠️ 2 no video · ❌ 1 down
 
 Newly broken:
-❌ 爱瓜TV Aigua: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
-⚠️ Donghuastream CS: Jade Dynasty Season 4 Final Season: no links found (https://donghuastream.org/jade-dynasty-season-4-episode-1-multiple-s
-❌ 共青春影院 Gqc: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-❌ 321Movies CS: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
-❌ One Pace CS: IllegalStateException: home page and search returned nothing
-❌ 七味网 Qwfilm: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+⚠️ 唐人街 Trjvod: 独步逍遥: no links found (https://www.trjvod.com/index.php/vod/detail/id/239.html#ep=1&nid=1)
 
 Working again:
-✅ Animenosub CS
+✅ 爱瓜TV Aigua
+✅ Donghuastream CS
+✅ 共青春影院 Gqc
+✅ 321Movies CS
+✅ 七味网 Qwfilm
 
-Still broken: MyAsianTV
+Still broken: MyAsianTV, One Pace CS
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
