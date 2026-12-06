@@ -1,5 +1,9 @@
 // Use an integer for version numbers
-version = 6
+version = 7
+
+// The source itself is shared by every DramaDünyam language (sources/_dramadunyam-common).
+extensions.getByName<com.android.build.gradle.BaseExtension>("android")
+    .sourceSets.getByName("main").java.srcDir("../_dramadunyam-common")
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png"

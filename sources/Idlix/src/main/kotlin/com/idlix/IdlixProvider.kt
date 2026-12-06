@@ -180,7 +180,9 @@ class IdlixProvider : MainAPI() {
             interceptUrl = Regex("""^never-matches$"""),
             additionalUrls = listOf(PLAYLIST, SUBTITLE, Regex("""/v/[^/]+/[^/]+/""")),
             script = PRESS_PLAY,
-            timeout = 90_000L,
+            // An advert (up to a minute) and, on some devices, a check the person answers: the app keeps
+            // the unseen part shorter (StreamLah: 90 s) and gives the rest once the page is shown.
+            timeout = 180_000L,
         )
         resolver.resolveUsingWebView(page, "$mainUrl/", mapOf("User-Agent" to USER_AGENT), "GET") { request ->
             val url = request.url.toString()
@@ -229,9 +231,14 @@ class IdlixProvider : MainAPI() {
         private val VIDEO_PATH = Regex("""^/v/[^/]+/[^/]+/""")
         private val PLAYLIST = Regex("""/v/[^/]+/[^/]+/config-\d+\.json$""")
         private val SUBTITLE = Regex("""\.vtt$""")
-        /** IDLIX's own Play button, pressed once (the script runs again and again while the page loads). */
+        /**
+         * IDLIX's own Play button, pressed once (the script runs again and again while the page loads), and the
+         * page's own videos (its advert first) started muted: where an app's hidden page doesn't play video by
+         * itself (a Mac's and an iPhone's WebKit), the player otherwise waits on the advert for ever.
+         */
         private const val PRESS_PLAY =
-            "(function(){if(window.__csPlay)return 'pressed';var b=document.querySelector('button[aria-label=\"Play\"]');if(!b)return 'waiting';window.__csPlay=1;b.click();return 'pressed'})()"
+            "(function(){Array.prototype.forEach.call(document.querySelectorAll('video'),function(v){if(v.paused){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}});" +
+                "if(window.__csPlay)return 'pressed';var b=document.querySelector('button[aria-label=\"Play\"]');if(!b)return 'waiting';window.__csPlay=1;b.click();return 'pressed'})()"
         const val USER_AGENT = "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
     }
 }

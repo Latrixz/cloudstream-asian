@@ -98,6 +98,8 @@ If these sources are useful to you, you can support their upkeep:
 | Anizone (AniZone CS) | anizone.to | Anime with many audio tracks in one stream (Japanese, English, Spanish, French…) and subtitles in dozens of languages |
 | Onepace (One Pace CS) | onepace.net | One Piece re-edited arc by arc to follow the manga, without filler; English sub or dub, 480p to 1080p |
 | Dramadunyam (DramaDünyam Shorts, DramaDünyam Indo) | dramadunyam.com | Short dramas from DramaWave, NetShort, ReelShort, GoodShort and 40 more apps: in English (over 5,000 dubbed), and an Indonesian edition with Indonesian subtitles and dubbing; categories by app with a genre filter, and the site's viewer lists |
+| DramadunyamEs, Pt, Th, Ja, Fr, Ar, De, Vi, Ko, Ms, Ru, Fil, Hi | dramadunyam.com | DramaDünyam in 13 more languages (Spanish, Portuguese, Thai, Japanese, French, Arabic, German, Vietnamese, Korean, Malay, Russian, Filipino, Hindi), one source each, in the site's own words for each language |
+| DramaExpress (DramaExpress Shorts) | dramaexpress.net | Over 140,000 English short dramas from ShortTV, NetShort, MyDramaWave, BlinkDrama, DramaBox, GoodShort, ReelShort and 100+ more apps; categories by genre and by app, up to 1080p, English subtitles where the app has them |
 | Idlix (IDLIX) | idlixku.com | Films, series, anime and Korean dramas with Indonesian subtitles (720p); to play, IDLIX's own page opens for its countdown and robot check (CloudStream: a window; StreamLah and SkyStream: their own browser) |
 | Reelfren (ReelFren Shorts) | reelfren.net | English short dramas (ReelShort, DramaBox, ShortMax and 40+ apps) |
 | Chartdrama (ChartDrama Shorts) | chartdrama.com | English short dramas (GoodShort, StarShort, DramaTV and 30+ apps) |
