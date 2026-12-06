@@ -178,13 +178,15 @@ class IdlixProvider : MainAPI() {
         val subtitles = LinkedHashMap<String, String>()
         val resolver = WebViewResolver(
             interceptUrl = Regex("""^never-matches$"""),
-            additionalUrls = listOf(PLAYLIST, SUBTITLE, Regex("""/v/[^/]+/[^/]+/""")),
+            additionalUrls = listOf(PLAYLIST, SUBTITLE, Regex("""/v/[^/]+/""")),
             script = PRESS_PLAY,
             // An advert (up to a minute) and, on some devices, a check the person answers: the app keeps
             // the unseen part shorter (StreamLah: 90 s) and gives the rest once the page is shown.
             timeout = 180_000L,
         )
-        resolver.resolveUsingWebView(page, "$mainUrl/", mapOf("User-Agent" to USER_AGENT), "GET") { request ->
+        // No name of another browser for the page: Cloudflare's check fails a browser that says it is another
+        // (WebKit on a Mac or iPhone calling itself Android Chrome), however the person answers it.
+        resolver.resolveUsingWebView(page, "$mainUrl/", emptyMap(), "GET") { request ->
             val url = request.url.toString()
             val path = request.url.encodedPath
             when {
@@ -201,19 +203,22 @@ class IdlixProvider : MainAPI() {
     /**
      * IDLIX's player service lists its child playlists and video pieces without the access token the page's
      * player adds to every request (?t=…&pm=browser); without it each answers 401. The token of a played
-     * video is kept by its path, /v/{zone}/{video}/, and added to every request under it that lacks one.
+     * video is kept by its playlist's folder (/v/{video}/, earlier /v/{zone}/{video}/) and added to every request
+     * under it that lacks one.
      */
     private val tokens = ConcurrentHashMap<String, String>()
 
     private fun remember(video: String) {
-        val path = VIDEO_PATH.find(java.net.URI(video).rawPath)?.value ?: return
+        val path = java.net.URI(video).rawPath.substringBeforeLast('/') + "/"
+        if (!path.startsWith("/v/")) return
         video.substringAfter('?', "").takeIf { "t=" in it }?.let { tokens[path] = it }
     }
 
     override fun getVideoInterceptor(extractorLink: ExtractorLink): Interceptor = Interceptor { chain ->
         val request = chain.request()
         val url = request.url
-        val token = VIDEO_PATH.find(url.encodedPath)?.value?.let { tokens[it] }
+        val path = url.encodedPath
+        val token = tokens.entries.filter { path.startsWith(it.key) }.maxByOrNull { it.key.length }?.value
         if (token == null || url.queryParameter("t") != null) chain.proceed(request)
         else {
             val query = listOfNotNull(url.encodedQuery?.ifEmpty { null }, token).joinToString("&")
@@ -228,8 +233,7 @@ class IdlixProvider : MainAPI() {
     private fun image(path: String?, size: String) = path?.let { if (it.startsWith("http")) it else "https://image.tmdb.org/t/p/$size$it" }
 
     companion object {
-        private val VIDEO_PATH = Regex("""^/v/[^/]+/[^/]+/""")
-        private val PLAYLIST = Regex("""/v/[^/]+/[^/]+/config-\d+\.json$""")
+        private val PLAYLIST = Regex("""/v/(?:[^/]+/)+config-\d+\.json$""")
         private val SUBTITLE = Regex("""\.vtt$""")
         /**
          * IDLIX's own Play button, pressed once (the script runs again and again while the page loads), and the

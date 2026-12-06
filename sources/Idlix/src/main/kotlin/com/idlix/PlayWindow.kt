@@ -154,8 +154,8 @@ object PlayWindow {
         }
     }
 
-    /** The player service's master playlist: /v/{…}/config-{n}.json (served as application/vnd.apple.mpegurl). */
-    private val PLAYER_PLAYLIST = Regex("""/v/[^/]+/[^/]+/config-\d+\.json$""")
+    /** The player service's master playlist: /v/{video}/config-{n}.json (served as application/vnd.apple.mpegurl). */
+    private val PLAYER_PLAYLIST = Regex("""/v/(?:[^/]+/)+config-\d+\.json$""")
 
     private val KEEP = setOf("referer", "origin", "cookie", "authorization")
 
