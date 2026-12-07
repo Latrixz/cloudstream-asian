@@ -8,11 +8,11 @@
   "title": "兰香如故",
   "link": "爱瓜TV Aigua (M3U8)",
   "http": 200,
-  "seconds": 65,
+  "seconds": 73,
   "log": [
    "7 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "AniKoto": {
   "module": "AniKoto",
@@ -20,14 +20,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Punirunes Puni 4",
+  "title": "Samurai Jack Season 3",
   "link": "AniKoto CS (M3U8)",
   "http": 200,
-  "seconds": 54,
+  "seconds": 68,
   "log": [
    "31 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "AnimeSuge": {
   "module": "AnimeSuge",
@@ -35,14 +35,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Punirunes Puni 4",
+  "title": "Samurai Jack Season 5",
   "link": "AnimeSuge CS (M3U8)",
   "http": 200,
-  "seconds": 54,
+  "seconds": 69,
   "log": [
    "29 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Animenosub": {
   "module": "Animenosub",
@@ -50,14 +50,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+  "title": "Dragon Ball Super: Beerus",
   "link": "Animenosub CS (M3U8)",
   "http": 200,
-  "seconds": 59,
+  "seconds": 71,
   "log": [
-   "19 titles listed"
+   "17 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Animepahe": {
   "module": "Animepahe",
@@ -65,14 +65,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+  "title": "Hotel Inhumans Season 2",
   "link": "Animepahe CS (VIDEO)",
   "http": 200,
-  "seconds": 52,
+  "seconds": 64,
   "log": [
-   "31 titles listed"
+   "27 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Anizone": {
   "module": "Anizone",
@@ -80,14 +80,17 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Magic Repo Man: Dumped by My Party, I'll Cash In with a Cute Support Fairy to Become the Strongest!",
+  "title": "From Far Away",
   "link": "AniZone CS (M3U8)",
   "http": 200,
-  "seconds": 54,
+  "seconds": 69,
   "log": [
-   "12 titles listed"
+   "12 titles listed",
+   "Click Me All Over: ErrorLoadingException: No episodes yet",
+   "I'm Dating a Dark Summoner: ErrorLoadingException: No episodes yet",
+   "My Girlfriend's Friend: ErrorLoadingException: No episodes yet"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Chartdrama": {
   "module": "Chartdrama",
@@ -98,11 +101,11 @@
   "title": "My Secret Billionaire Mom",
   "link": "ChartDrama Shorts (VIDEO)",
   "http": 200,
-  "seconds": 41,
+  "seconds": 47,
   "log": [
    "23 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Cilixiong": {
   "module": "Cilixiong",
@@ -113,11 +116,11 @@
   "title": "故土",
   "link": "磁力熊 Cilixiong (M3U8)",
   "http": 200,
-  "seconds": 50,
+  "seconds": 55,
   "log": [
    "17 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Cinejoy": {
   "module": "Cinejoy",
@@ -125,14 +128,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Avengers: Doomsday",
+  "title": "Clayface",
   "link": "Cinejoy CS (M3U8)",
   "http": 200,
-  "seconds": 58,
+  "seconds": 69,
   "log": [
    "21 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Crackle": {
   "module": "Crackle",
@@ -143,11 +146,11 @@
   "title": "Clayface",
   "link": "Crackle (M3U8)",
   "http": 200,
-  "seconds": 62,
+  "seconds": 76,
   "log": [
-   "16 titles listed"
+   "15 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Csxyy": {
   "module": "Csxyy",
@@ -155,14 +158,15 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "仙逆",
+  "title": "多喜一家人",
   "link": "CN影院 Csxyy (M3U8)",
-  "http": 200,
-  "seconds": 57,
+  "http": null,
+  "seconds": 1031,
   "log": [
+   "site: InterruptedIOException: timeout",
    "12 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Darkvod": {
   "module": "Darkvod",
@@ -172,12 +176,13 @@
   "detail": "",
   "title": "欢迎来龙餐馆",
   "link": "黑夜影院 Darkvod (M3U8)",
-  "http": 200,
-  "seconds": 58,
+  "http": null,
+  "seconds": 1036,
   "log": [
+   "site: InterruptedIOException: timeout",
    "7 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Ddys": {
   "module": "Ddys",
@@ -188,11 +193,11 @@
   "title": "镖人：风起大漠",
   "link": "低端影视 ddys (M3U8)",
   "http": 200,
-  "seconds": 58,
+  "seconds": 36,
   "log": [
    "25 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Dm233": {
   "module": "Dm233",
@@ -200,14 +205,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "新·乱马1/2第三季",
+  "title": "龙珠超 比鲁斯",
   "link": "233动漫 Dm233 (M3U8)",
   "http": 200,
-  "seconds": 54,
+  "seconds": 1045,
   "log": [
-   "20 titles listed"
+   "28 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Donghuastream": {
   "module": "Donghuastream",
@@ -217,12 +222,31 @@
   "detail": "",
   "title": "Martial Universe Season 7",
   "link": "Donghuastream CS (M3U8)",
-  "http": 200,
-  "seconds": 61,
+  "http": null,
+  "seconds": 1089,
   "log": [
-   "21 titles listed"
+   "site: InterruptedIOException: timeout",
+   "21 titles listed",
+   "Renegade Immortal: no links found (https://donghuastream.org/renegade-immortal-episode-1-multiple-subtitles/)",
+   "Dao of the Bizarre Immortal: ErrorLoadingException: No episodes available yet",
+   "Tales of herding gods: no links found (https://donghuastream.org/tales-of-herding-gods-episode-1-multiple-subtitles/)"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
+ },
+ "DramaExpress": {
+  "module": "DramaExpress",
+  "site": "https://dramaexpress.net",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "The Secret Girl in the Boy Band",
+  "link": "DramaExpress Shorts (VIDEO)",
+  "http": 200,
+  "seconds": 47,
+  "log": [
+   "25 titles listed"
+  ],
+  "date": "2026-12-07"
  },
  "Dramadunyam": {
   "module": "Dramadunyam",
@@ -230,14 +254,212 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "The Awakening Dragon of Legend",
+  "title": "Little Lamb Crushed Into His Heart",
   "link": "DramaDünyam Shorts (M3U8)",
-  "http": 200,
-  "seconds": 31,
+  "http": null,
+  "seconds": 1053,
   "log": [
-   "46 titles listed"
+   "site: InterruptedIOException: timeout",
+   "49 titles listed",
+   "The Awakening Dragon of Legend: 1 link(s), none played. DramaDünyam Shorts: playlist HTTP 502"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
+ },
+ "DramadunyamAr": {
+  "module": "DramadunyamAr",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "المدبلج-العودة الباهرة للقاء حب الطفولة",
+  "link": "DramaDünyam العربية (M3U8)",
+  "http": 200,
+  "seconds": 1010,
+  "log": [
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamDe": {
+  "module": "DramadunyamDe",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Blitzheirat direkt zum Glücklichsein",
+  "link": "DramaDünyam Deutsch (M3U8)",
+  "http": 200,
+  "seconds": 1005,
+  "log": [
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamEs": {
+  "module": "DramadunyamEs",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Hablar con animales, casarse con el rey​",
+  "link": "DramaDünyam Español (VIDEO)",
+  "http": 200,
+  "seconds": 1015,
+  "log": [
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamFil": {
+  "module": "DramadunyamFil",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Asawang Nagkunwaring Patay Para Maghiganti",
+  "link": "DramaDünyam Filipino (VIDEO)",
+  "http": 200,
+  "seconds": 1010,
+  "log": [
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamFr": {
+  "module": "DramadunyamFr",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Je Suis Obsédée Par Mon Patron Partie II",
+  "link": "DramaDünyam Français (M3U8)",
+  "http": 200,
+  "seconds": 88,
+  "log": [
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamHi": {
+  "module": "DramadunyamHi",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "आख़िरी सिक्के की कॉल",
+  "link": "DramaDünyam हिन्दी (VIDEO)",
+  "http": 200,
+  "seconds": 82,
+  "log": [
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamJa": {
+  "module": "DramadunyamJa",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "大洪水が来る——お腹の赤ちゃんがそう告げた",
+  "link": "DramaDünyam 日本語 (M3U8)",
+  "http": 200,
+  "seconds": 87,
+  "log": [
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamKo": {
+  "module": "DramadunyamKo",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "죽이려던 소년에게 감겼다",
+  "link": "DramaDünyam 한국어 (VIDEO)",
+  "http": 200,
+  "seconds": 82,
+  "log": [
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamMs": {
+  "module": "DramadunyamMs",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Majlis Kahwin Berdarah, Ayah Tampil",
+  "link": "DramaDünyam Melayu (VIDEO)",
+  "http": null,
+  "seconds": 81,
+  "log": [
+   "site: InterruptedIOException: timeout",
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamPt": {
+  "module": "DramadunyamPt",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "No Casamento, a Mentira Prevaleceu",
+  "link": "DramaDünyam Português (M3U8)",
+  "http": 200,
+  "seconds": 48,
+  "log": [
+   "44 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamRu": {
+  "module": "DramadunyamRu",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Интриги наложницы",
+  "link": "DramaDünyam Русский (M3U8)",
+  "http": 200,
+  "seconds": 48,
+  "log": [
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamTh": {
+  "module": "DramadunyamTh",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "ท้องในวันที่รักแรกของเขาหวนคืน",
+  "link": "DramaDünyam ไทย (VIDEO)",
+  "http": 200,
+  "seconds": 47,
+  "log": [
+   "48 titles listed"
+  ],
+  "date": "2026-12-07"
+ },
+ "DramadunyamVi": {
+  "module": "DramadunyamVi",
+  "site": "https://dramadunyam.com",
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Siêu Binh Về Cảng & Kiếp Hồng Nhan",
+  "link": "DramaDünyam Tiếng Việt (VIDEO)",
+  "http": 200,
+  "seconds": 47,
+  "log": [
+   "49 titles listed"
+  ],
+  "date": "2026-12-07"
  },
  "Dramafren": {
   "module": "Dramafren",
@@ -248,11 +470,11 @@
   "title": "Girl Talk Accidentally Sent to the Prince",
   "link": "DramaFren (VIDEO)",
   "http": 200,
-  "seconds": 55,
+  "seconds": 54,
   "log": [
    "41 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Dramanice": {
   "module": "Dramanice",
@@ -260,14 +482,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Story Starts from Bed (2026) Episode 4",
+  "title": "Squall (2026) Episode 8",
   "link": "MixDrop (VIDEO)",
   "http": 200,
-  "seconds": 63,
+  "seconds": 67,
   "log": [
    "13 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Dramatip": {
   "module": "Dramatip",
@@ -275,15 +497,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "The Mermaid's Tear",
+  "title": "Forced to be Helen of Troy",
   "link": "DramaTip Shorts (M3U8)",
   "http": 403,
-  "seconds": 57,
+  "seconds": 55,
   "log": [
-   "17 titles listed",
-   "Wedding Night She Left for His Lactation Fetish: no links found (https://dramatip.net/series/wedding-night-she-left-for-his-lactation-fetish/episode-1#b=wedding-night-she-left-for-his-l)"
+   "17 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Duboku": {
   "module": "Duboku",
@@ -294,11 +515,11 @@
   "title": "宝珠",
   "link": "独播库 Duboku (M3U8)",
   "http": 200,
-  "seconds": 50,
+  "seconds": 48,
   "log": [
    "49 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Flixvision": {
   "module": "Flixvision",
@@ -309,11 +530,11 @@
   "title": "Clayface",
   "link": "FlixVision (M3U8)",
   "http": 200,
-  "seconds": 45,
+  "seconds": 55,
   "log": [
    "25 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "FourKHDHub": {
   "module": "FourKHDHub",
@@ -324,11 +545,11 @@
   "title": "Dark",
   "link": "4KHDHub CS (VIDEO)",
   "http": 200,
-  "seconds": 46,
+  "seconds": 90,
   "log": [
    "19 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Framextv": {
   "module": "Framextv",
@@ -336,14 +557,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Clayface",
+  "title": "The Man with the Bag",
   "link": "frameXTV (M3U8)",
   "http": 200,
-  "seconds": 109,
+  "seconds": 133,
   "log": [
    "19 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Gimy": {
   "module": "Gimy",
@@ -351,14 +572,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "兩京十五日",
+  "title": "我們的藍調時光2026",
   "link": "剧迷 Gimy (M3U8)",
   "http": 200,
-  "seconds": 50,
+  "seconds": 91,
   "log": [
    "37 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Gqc": {
   "module": "Gqc",
@@ -369,7 +590,7 @@
   "title": null,
   "link": null,
   "http": 403,
-  "seconds": 105,
+  "seconds": 116,
   "log": [
    "home '影院热映': TimeoutCancellationException: Timed out waiting for 90000 ms",
    "home '最新电影': TimeoutCancellationException: Timed out waiting for 90000 ms",
@@ -381,7 +602,7 @@
    "http: IOException GET https://gqc7.top/vodshow/dianying--time------1---.html",
    "http: IOException GET https://gqc7.top/vodshow/dianying--hits_week------1---.html"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Haotv": {
   "module": "Haotv",
@@ -389,14 +610,15 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "璀璨之城(粤)",
+  "title": "罪蓝之路",
   "link": "华视界 Haotv (M3U8)",
-  "http": 200,
-  "seconds": 46,
+  "http": null,
+  "seconds": 82,
   "log": [
+   "site: SocketException: Broken pipe",
    "12 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Huarw": {
   "module": "Huarw",
@@ -404,14 +626,15 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "仙逆",
+  "title": "多喜一家人",
   "link": "华人影院 Huarw (M3U8)",
-  "http": 200,
-  "seconds": 47,
+  "http": null,
+  "seconds": 79,
   "log": [
+   "site: InterruptedIOException: timeout",
    "12 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Huavod": {
   "module": "Huavod",
@@ -421,37 +644,38 @@
   "detail": "",
   "title": "给阿嬷的情书",
   "link": "华视影院 Huavod (M3U8)",
-  "http": 200,
-  "seconds": 63,
+  "http": null,
+  "seconds": 98,
   "log": [
+   "site: InterruptedIOException: timeout",
    "41 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Idlix": {
   "module": "Idlix",
   "site": "https://z3.idlixku.com",
   "status": "unverified",
   "stage": "play",
-  "detail": "needs the app's WebView to verify (site HTTP 200). Long Day's Journey into Night: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
+  "detail": "needs the app's WebView to verify (site HTTP 200). Diary of a Wimpy Kid Christmas: The Getaway: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 38,
+  "seconds": 63,
   "log": [
    "30 titles listed",
+   "Stay: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
    "The Gallerist: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
    "V: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
    "Diary of a Wimpy Kid Christmas: The Getaway: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
-   "Long Day's Journey into Night: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
+   "http: 200 GET https://z3.idlixku.com/api/movies/the-gallerist-2026 ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.",
+   "http: 200 GET https://z3.idlixku.com/api/movies/the-gallerist-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Saf",
    "http: 200 GET https://z3.idlixku.com/api/movies/v-2026 ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36]",
    "http: 200 GET https://z3.idlixku.com/api/movies/v-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36]",
    "http: 200 GET https://z3.idlixku.com/api/movies/diary-of-a-wimpy-kid-christmas-the-getaway-2026 ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome",
-   "http: 200 GET https://z3.idlixku.com/api/movies/diary-of-a-wimpy-kid-christmas-the-getaway-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko",
-   "http: 200 GET https://z3.idlixku.com/api/movies/long-days-journey-into-night-2026 ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mob",
-   "http: 200 GET https://z3.idlixku.com/api/movies/long-days-journey-into-night-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0"
+   "http: 200 GET https://z3.idlixku.com/api/movies/diary-of-a-wimpy-kid-christmas-the-getaway-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Kankanya": {
   "module": "Kankanya",
@@ -459,14 +683,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "流人 第四季",
+  "title": "牧神记 年番1",
   "link": "看看鸭 Kankanya (VIDEO)",
   "http": 200,
-  "seconds": 22,
+  "seconds": 69,
   "log": [
    "16 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Kickassanime": {
   "module": "Kickassanime",
@@ -474,14 +698,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Vertex Force",
+  "title": "Hotel Inhumans Season 2",
   "link": "KickAssAnime CS (M3U8)",
   "http": 200,
-  "seconds": 38,
+  "seconds": 64,
   "log": [
-   "35 titles listed"
+   "34 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Kissasian": {
   "module": "Kissasian",
@@ -489,14 +713,16 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Our First Love Episode 2",
-  "link": "MixDrop (VIDEO)",
+  "title": "Love on the Menu Episode 37",
+  "link": "StreamTape (VIDEO)",
   "http": 200,
-  "seconds": 50,
+  "seconds": 89,
   "log": [
-   "26 titles listed"
+   "26 titles listed",
+   "Sword &amp;amp; Silence (2026): ErrorLoadingException: No episodes yet",
+   "Running Man Episode 831: no links found (https://kissasian.ng/running-man-episode-780/)"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Kisskh": {
   "module": "Kisskh",
@@ -507,12 +733,12 @@
   "title": "The Melody of Love (2026)",
   "link": "Kisskh Asia (M3U8)",
   "http": 200,
-  "seconds": 37,
+  "seconds": 42,
   "log": [
    "41 titles listed",
    "Yunchu's Vengeance (2026): no links found (https://kisskh.co/Drama/Yunchu-s-Vengeance-2026/Episode-1?id=14187&ep=230429)"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Kkys": {
   "module": "Kkys",
@@ -523,11 +749,11 @@
   "title": "可能的爱",
   "link": "可可影视 Kkys (M3U8)",
   "http": 850,
-  "seconds": 45,
+  "seconds": 84,
   "log": [
    "9 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Kokotv": {
   "module": "Kokotv",
@@ -537,12 +763,13 @@
   "detail": "",
   "title": "Like Mother Like Daughter – 愛．回家之三代同糖",
   "link": "KokoTV (M3U8)",
-  "http": 200,
-  "seconds": 45,
+  "http": null,
+  "seconds": 82,
   "log": [
+   "site: InterruptedIOException: timeout",
    "10 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Kpkuang": {
   "module": "Kpkuang",
@@ -550,16 +777,15 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "不为人知的故事",
+  "title": "你好，星期六(加更版)",
   "link": "看片狂人 Kpkuang (M3U8)",
-  "http": 200,
-  "seconds": 62,
+  "http": null,
+  "seconds": 94,
   "log": [
-   "96 titles listed",
-   "名侦探柯南: IllegalStateException: Called .text on a text file with Content-Length > 5000000 bytes, this throws an exception to prevent OOM. If you know what you are doing, use .body/textLarge/documentLarg",
-   "几近黑夜: ErrorLoadingException: 此影片暂无可用的免费线路"
+   "site: InterruptedIOException: timeout",
+   "95 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Kubb": {
   "module": "Kubb",
@@ -569,12 +795,13 @@
   "detail": "",
   "title": "哪吒之魔童降世",
   "link": "酷播 Kubb (M3U8)",
-  "http": 200,
-  "seconds": 41,
+  "http": null,
+  "seconds": 83,
   "log": [
+   "site: InterruptedIOException: timeout",
    "25 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Len": {
   "module": "Len",
@@ -585,11 +812,11 @@
   "title": "蜘蛛侠：崭新之日",
   "link": "冷映 Len (M3U8)",
   "http": 200,
-  "seconds": 52,
+  "seconds": 98,
   "log": [
    "61 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "LiveTv": {
   "module": "LiveTv",
@@ -600,11 +827,11 @@
   "title": "Ando TV",
   "link": "直播 Live TV (M3U8)",
   "http": 200,
-  "seconds": 44,
+  "seconds": 98,
   "log": [
    "41 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Movies321": {
   "module": "Movies321",
@@ -615,11 +842,11 @@
   "title": "Avengers: Doomsday",
   "link": "321Movies CS (M3U8)",
   "http": 200,
-  "seconds": 90,
+  "seconds": 103,
   "log": [
    "21 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Moviesmod": {
   "module": "Moviesmod",
@@ -630,11 +857,11 @@
   "title": "Devils’ Crest (Season 1)",
   "link": "MoviesMod CS (VIDEO)",
   "http": 200,
-  "seconds": 71,
+  "seconds": 122,
   "log": [
-   "21 titles listed"
+   "23 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Movy": {
   "module": "Movy",
@@ -642,15 +869,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "The Man with the Bag",
+  "title": "Avengers: Doomsday",
   "link": "Movy (M3U8)",
   "http": 200,
-  "seconds": 70,
+  "seconds": 90,
   "log": [
-   "21 titles listed",
-   "Avengers: Doomsday: no links found (https://www.movy.sx/movie/1003596)"
+   "21 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Mujizy": {
   "module": "Mujizy",
@@ -661,11 +887,11 @@
   "title": "菲托·帕兹：歌中的世界",
   "link": "母鸡资源 Mujizy (M3U8)",
   "http": 200,
-  "seconds": 33,
+  "seconds": 57,
   "log": [
    "21 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Mvffm": {
   "module": "Mvffm",
@@ -676,36 +902,36 @@
   "title": "泥面人",
   "link": "Movieffm (M3U8)",
   "http": 200,
-  "seconds": 45,
+  "seconds": 76,
   "log": [
    "42 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Myasiantv": {
   "module": "Myasiantv",
   "site": "https://ww19.myasiantv.es",
   "status": "up",
   "stage": "play",
-  "detail": "The Perfect Lie Episode 12: 1 link(s), none played. KissCloud: video returned a web page",
+  "detail": "Offline Love Episode 10: 1 link(s), none played. KissCloud: video returned a web page",
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 35,
+  "seconds": 51,
   "log": [
    "25 titles listed",
-   "The Hidden Shadows Episode 14: 1 link(s), none played. KissCloud: video returned a web page",
-   "Sacred Jewel Episode 1: 1 link(s), none played. KissCloud: video returned a web page",
-   "Oh! My Guard Episode 13: 1 link(s), none played. KissCloud: video returned a web page",
-   "The Perfect Lie Episode 12: 1 link(s), none played. KissCloud: video returned a web page",
-   "http: 200 POST https://kisscloud.online/player/index.php?data=105f42dc7e4a525528246f056ff4dc1d&do=getVideo ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like G",
-   "http: 200 GET https://kisscloud.online/cdn/hls/1a361daff147831def0db014cfbd5d98/master.m3u8?md5=c3es3Dbmyx-1E0n8tnV5sQ&expires=1796523544 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ap",
-   "http: 200 GET https://kisscloud.online/cdn/hls/1a361daff147831def0db014cfbd5d98/master.m3u8?md5=c3es3Dbmyx-1E0n8tnV5sQ&expires=1796523544 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ap",
-   "http: 200 GET https://kisscloud.online/cdn/hls/1a361daff147831def0db014cfbd5d98/master.m3u8?md5=c3es3Dbmyx-1E0n8tnV5sQ&expires=1796523544 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ap",
-   "http: 200 GET https://kisscloud.online/hls/Y3d2ak5qOEJxWkM1NGpqRFdrN21LVWtQRjZuYXVoUmZPQW5JaTY2VkpCRkdQOGlkQ0Fpa1M5U0Z0cDFBK2dHVGlNd24yNDZZaVN0WDhObEpyL2JJam9LajdST0pYV3VzRXBEL3dCVmJqUnB",
-   "http: 206 GET https://s4.neocdn1.com/r/n04P-7cG11m9pA4nV3Pw5zbQ-RWL06tFaVdd7350kyVLXyTQ0FrKpx3xWrsskz3IE1WjUaedBv7MYRfz_LPPVUbno_DPA8ZeS2-kYYDec-c.html ua=[Mozilla/5.0 (Windows NT 10.0; "
+   "Love on the Menu Episode 37: 1 link(s), none played. KissCloud: video returned a web page",
+   "Shadows of the Ten Ninja Episode 7: 1 link(s), none played. KissCloud: video returned a web page",
+   "My Genie Secretary Episode 13: 1 link(s), none played. KissCloud: video returned a web page",
+   "Offline Love Episode 10: 1 link(s), none played. KissCloud: video returned a web page",
+   "http: 200 POST https://kisscloud.online/player/index.php?data=c7bf6d5cc46eabd157d7bb7e037b3e00&do=getVideo ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like G",
+   "http: 200 GET https://kisscloud.online/cdn/hls/ef1ae2f24eb582dde259b1e1e05b460d/master.m3u8?md5=YY12c21JJXBIb_LEULujuA&expires=1796612850 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ap",
+   "http: 200 GET https://kisscloud.online/cdn/hls/ef1ae2f24eb582dde259b1e1e05b460d/master.m3u8?md5=YY12c21JJXBIb_LEULujuA&expires=1796612850 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ap",
+   "http: 200 GET https://kisscloud.online/cdn/hls/ef1ae2f24eb582dde259b1e1e05b460d/master.m3u8?md5=YY12c21JJXBIb_LEULujuA&expires=1796612850 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ap",
+   "http: 200 GET https://kisscloud.online/hls/L3FjWWdxQjFQNnVTOFN2T082bWYrVVVIdURybzdRNUF1bHptY1dFTVViTnZTSUltL1FKSk9aQXZoUUpHckFNdzFIUitUTUtOcW5RSGY3NWJCWGVlZnV3SFlnMWFwSWtCcmdRS3pYT0xYdXF",
+   "http: 206 GET https://s2.neocdn1.com/r/1HpE1PJtgAVVDWGioumKxTo9T0lZ8s1eXkdItF1mmufBDC-_8pWnDdXzJZBzlBeBozUjwBJZG2HmXFzTLWTJwa8Azv4fIe_g0p1NngSCVrw.html ua=[Mozilla/5.0 (Windows NT 10.0; "
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Nangua": {
   "module": "Nangua",
@@ -716,11 +942,11 @@
   "title": "古乐风华录",
   "link": "南瓜影视 Nangua (M3U8)",
   "http": 200,
-  "seconds": 41,
+  "seconds": 63,
   "log": [
    "69 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Nbyy": {
   "module": "Nbyy",
@@ -731,11 +957,11 @@
   "title": "偷天游戏",
   "link": "泥巴影院 Nbyy (M3U8)",
   "http": 200,
-  "seconds": 40,
+  "seconds": 75,
   "log": [
    "49 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Ncat": {
   "module": "Ncat",
@@ -745,12 +971,13 @@
   "detail": "",
   "title": "可能的爱",
   "link": "网飞猫 Ncat (M3U8)",
-  "http": 850,
-  "seconds": 40,
+  "http": null,
+  "seconds": 102,
   "log": [
+   "site: ConnectionShutdownException: null",
    "9 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Netflixgc": {
   "module": "Netflixgc",
@@ -761,11 +988,11 @@
   "title": "弗兰肯斯坦",
   "link": "奈飞工厂 Netflixgc (M3U8)",
   "http": 200,
-  "seconds": 38,
+  "seconds": 66,
   "log": [
    "8 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Olevod": {
   "module": "Olevod",
@@ -776,11 +1003,11 @@
   "title": "孤注一掷",
   "link": "欧乐影院 Olevod (M3U8)",
   "http": 200,
-  "seconds": 40,
+  "seconds": 68,
   "log": [
    "21 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "OneTouchTV": {
   "module": "OneTouchTV",
@@ -791,11 +1018,11 @@
   "title": "The Summer You Kissed Me",
   "link": "OneTouchTV Asia (M3U8)",
   "http": 200,
-  "seconds": 36,
+  "seconds": 55,
   "log": [
    "8 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Onepace": {
   "module": "Onepace",
@@ -806,15 +1033,14 @@
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 49,
+  "seconds": 40,
   "log": [
-   "home 'Arcs': InterruptedIOException: timeout",
    "failed at home: IllegalStateException: home page and search returned nothing",
    "http: 200 GET https://onepace.net/ ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36]",
-   "http: IOException GET https://onepace.net/en/watch",
-   "http: 503 GET https://onepace.net/en/watch ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
+   "http: 200 GET https://onepace.net/en/watch ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 200 GET https://onepace.net/en/watch ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Qwfilm": {
   "module": "Qwfilm",
@@ -825,7 +1051,7 @@
   "title": null,
   "link": null,
   "http": 403,
-  "seconds": 106,
+  "seconds": 117,
   "log": [
    "home '七味推荐': TimeoutCancellationException: Timed out waiting for 90000 ms",
    "home '最新电影': TimeoutCancellationException: Timed out waiting for 90000 ms",
@@ -838,7 +1064,7 @@
    "http: IOException GET https://www.qwfilm.com/ms/1--hits------1---.html",
    "http: IOException GET https://www.qwfilm.com/vs/%E7%88%B1----------1---.html"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Reelfren": {
   "module": "Reelfren",
@@ -846,14 +1072,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Not Human Not Beast",
+  "title": "Pawned by My Dad, Raised by Strangers",
   "link": "ReelFren Shorts (VIDEO)",
   "http": 403,
-  "seconds": 28,
+  "seconds": 60,
   "log": [
    "41 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Rivestream": {
   "module": "Rivestream",
@@ -864,11 +1090,11 @@
   "title": "Clayface",
   "link": "Rivestream riona (M3U8)",
   "http": 200,
-  "seconds": 44,
+  "seconds": 71,
   "log": [
    "21 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Rivo": {
   "module": "Rivo",
@@ -879,11 +1105,11 @@
   "title": "Clayface",
   "link": "Rivo (M3U8)",
   "http": 200,
-  "seconds": 45,
+  "seconds": 66,
   "log": [
    "21 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "StreamPlay": {
   "module": "StreamPlay",
@@ -892,13 +1118,14 @@
   "stage": "done",
   "detail": "",
   "title": "Avengers: Doomsday",
-  "link": "Cinejoy CS (M3U8)",
+  "link": "Rivo (M3U8)",
   "http": 200,
-  "seconds": 53,
+  "seconds": 101,
   "log": [
-   "21 titles listed"
+   "21 titles listed",
+   "Clayface: no links found (https://www.themoviedb.org/movie/1400940)"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Suikan": {
   "module": "Suikan",
@@ -909,11 +1136,11 @@
   "title": "两京十五日",
   "link": "随便看 Suikan (M3U8)",
   "http": 200,
-  "seconds": 36,
+  "seconds": 55,
   "log": [
    "7 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Trjvod": {
   "module": "Trjvod",
@@ -924,7 +1151,7 @@
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 14,
+  "seconds": 33,
   "log": [
    "12 titles listed",
    "斗破苍穹 年番: no links found (https://www.trjvod.com/index.php/vod/detail/id/320.html#ep=%E6%80%BB%E7%BB%93%E7%AF%87%E4%B8%8B&nid=1)",
@@ -932,13 +1159,13 @@
    "玫瑰战争粤语: no links found (https://www.trjvod.com/index.php/vod/detail/id/220390.html#ep=1&nid=1)",
    "独步逍遥: no links found (https://www.trjvod.com/index.php/vod/detail/id/239.html#ep=1&nid=1)",
    "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/239/sid/5/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.",
-   "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/239/sid/6/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.",
    "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/239/sid/4/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.",
    "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/239/sid/2/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.",
+   "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/239/sid/6/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.",
    "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/239/sid/3/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.",
    "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/239/sid/1/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0."
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Uhdmovies": {
   "module": "Uhdmovies",
@@ -946,14 +1173,16 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Clayface (2026)",
+  "title": "The Gallerist (2026)",
   "link": "UHDMovies CS (VIDEO)",
   "http": 200,
-  "seconds": 32,
+  "seconds": 108,
   "log": [
-   "13 titles listed"
+   "13 titles listed",
+   "Clayface (2026): no links found (https://uhdmovies.ceo/download-clayface-2026-dual-audio-hindi-english-2160p-4k-hdr-4k-sdr-1080p-x264-web-dl-esubs/)",
+   "Who Killed the Banker’s Widow? (2026): no links found (https://uhdmovies.ceo/download-who-killed-the-bankers-widow-2026-dual-audio-hindi-english-1080p-x264-web-dl-esubs/)"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Uvod": {
   "module": "Uvod",
@@ -964,11 +1193,11 @@
   "title": "2022央视春节联欢晚会",
   "link": "优视频 UVOD (M3U8)",
   "http": 200,
-  "seconds": 28,
+  "seconds": 75,
   "log": [
    "7 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Xiaobao": {
   "module": "Xiaobao",
@@ -978,12 +1207,13 @@
   "detail": "",
   "title": "哪吒之魔童闹海",
   "link": "小宝影院 Xiaobao (M3U8)",
-  "http": 200,
-  "seconds": 16,
+  "http": null,
+  "seconds": 59,
   "log": [
+   "site: InterruptedIOException: timeout",
    "49 titles listed"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  },
  "Zxcstream": {
   "module": "Zxcstream",
@@ -991,13 +1221,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Clayface",
+  "title": "The Man with the Bag",
   "link": "ZXCStream CS (M3U8)",
   "http": 200,
-  "seconds": 21,
+  "seconds": 60,
   "log": [
-   "21 titles listed"
+   "21 titles listed",
+   "Avengers: Doomsday: no links found (https://zxcstream.com/watch/movie/1003596)"
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
  }
 }

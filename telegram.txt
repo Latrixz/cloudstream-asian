@@ -1,16 +1,6 @@
-🩺 Source check 2026-12-06
-✅ 57 play · 🟡 3 unverified · ⚠️ 2 no video · ❌ 1 down
+🩺 Source check 2026-12-07
+✅ 71 play · 🟡 3 unverified · ⚠️ 2 no video · ❌ 1 down
 
-Newly broken:
-⚠️ 唐人街 Trjvod: 独步逍遥: no links found (https://www.trjvod.com/index.php/vod/detail/id/239.html#ep=1&nid=1)
-
-Working again:
-✅ 爱瓜TV Aigua
-✅ Donghuastream CS
-✅ 共青春影院 Gqc
-✅ 321Movies CS
-✅ 七味网 Qwfilm
-
-Still broken: MyAsianTV, One Pace CS
+Still broken: MyAsianTV, One Pace CS, 唐人街 Trjvod
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
