@@ -1,5 +1,10 @@
-🩺 Source check 2026-12-07
-✅ 71 play · 🟡 3 unverified · ⚠️ 2 no video · ❌ 1 down
+🩺 Source check 2026-12-08
+✅ 67 play · 🟡 4 unverified · ⚠️ 4 no video · ❌ 2 down
+
+Newly broken:
+⚠️ FlixVision: The Man with the Bag: ErrorLoadingException: FlixVision asked for a browser check; try again later
+❌ 看片狂人 Kpkuang: IllegalStateException: home page and search returned nothing
+⚠️ Rivo: Dune: Part Three: no links found (https://rivo.st/watch/movie/1170608)
 
 Still broken: MyAsianTV, One Pace CS, 唐人街 Trjvod
 
