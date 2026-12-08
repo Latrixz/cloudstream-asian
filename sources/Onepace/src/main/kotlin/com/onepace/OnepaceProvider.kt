@@ -15,7 +15,8 @@ import kotlinx.coroutines.sync.withLock
  *    backdrop picture just before it;
  *  - each episode: <h3><a href="#{arc}-{nn}">nn: TITLE</a></h3>, its chapters, length and description, then per
  *    version ("English Subtitles", "English Dub", "… with Closed Captions") its files by quality as
- *    pixeldrain.net/u/{id} links. A file plays straight from pixeldrain.net/api/file/{id} (MP4, seekable).
+ *    /go/{arc}-{nn}?lang=…&type=…&res=… links (since 2026-12), each a redirect to pixeldrain.net/u/{id}. A file
+ *    plays straight from pixeldrain.net/api/file/{id} (MP4, seekable).
  * The page is read once and kept for a while; it is read with plain text matching, not a document tree,
  * as it is large for a TV box.
  *
@@ -35,7 +36,8 @@ class OnepaceProvider : MainAPI() {
     // The site's own heading for its list.
     override val mainPage = mainPageOf("arcs" to "Arcs")
 
-    private class File(val version: String, val quality: String, val id: String)
+    /** [link]: the site's /go/… address, a redirect to the file's pixeldrain page. */
+    private class File(val version: String, val quality: String, val link: String)
     private class Ep(val slug: String, val number: Int?, val title: String, val about: String?, val minutes: Int?, val chapters: String?, val files: List<File>)
     private class Arc(val slug: String, val title: String, val about: String?, val chapters: String?, val picture: String?, val episodes: List<Ep>)
 
@@ -96,15 +98,29 @@ class OnepaceProvider : MainAPI() {
         val ep = arcs().asSequence().flatMap { it.episodes }.firstOrNull { it.slug == slug } ?: return@loadLinks false
         // English subtitles first, then the dubs; higher quality first within each.
         val ordered = ep.files.sortedWith(compareBy({ versionRank(it.version) }, { -(it.quality.removeSuffix("p").toIntOrNull() ?: 0) }))
-        for (f in ordered) {
+        // Each /go/ link answers with a redirect to the file's pixeldrain page; asked all at once.
+        val ids = ordered.amap { f -> f to pixeldrainId(f.link) }
+        var any = false
+        for ((f, id) in ids) {
+            if (id == null) continue
+            any = true
             callback(
-                newExtractorLink(name, "$name ${f.version} ${f.quality}", "https://pixeldrain.net/api/file/${f.id}", ExtractorLinkType.VIDEO) {
+                newExtractorLink(name, "$name ${f.version} ${f.quality}", "https://pixeldrain.net/api/file/$id", ExtractorLinkType.VIDEO) {
                     quality = f.quality.removeSuffix("p").toIntOrNull() ?: 0
                     headers = mapOf("User-Agent" to userAgent)
                 },
             )
         }
-        ordered.isNotEmpty()
+        any
+    }
+
+    /** The pixeldrain file a /go/ link leads to (pixeldrain.net/u/{id}), from its redirect. */
+    private suspend fun pixeldrainId(link: String): String? = try {
+        val res = app.get(mainUrl + link, headers = mapOf("User-Agent" to userAgent), allowRedirects = false, timeout = 20L)
+        val to = res.headers["location"] ?: res.headers["Location"] ?: res.url
+        PIXELDRAIN.find(to)?.groupValues?.get(1)
+    } catch (_: Throwable) {
+        null
     }
 
     private fun versionRank(v: String) = when {
@@ -161,9 +177,9 @@ class OnepaceProvider : MainAPI() {
             val v = version ?: continue
             val quality = text(m.groupValues[3])
             // Only the files by quality ("Pixeldrain" alone is another link of the page).
-            if (Regex("""\d{3,4}p""").matches(quality)) out += File(v, quality, m.groupValues[2])
+            if (Regex("""\d{3,4}p""").matches(quality)) out += File(v, quality, m.groupValues[2].replace("&amp;", "&"))
         }
-        return out.distinctBy { it.id }
+        return out.distinctBy { it.link }
     }
 
     private fun fact(block: String, label: String): String? =
@@ -184,10 +200,11 @@ class OnepaceProvider : MainAPI() {
         private val EP_HEAD = Regex("""<h3[^>]*>\s*<a href="#([a-z0-9-]+-\d+)"[^>]*>(.*?)</a>""", RegexOption.DOT_MATCHES_ALL)
         private val IMG = Regex("""<img[^>]+src="([^"]+)"""")
         private val PARA = Regex("""<p class="mt-2[^"]*"[^>]*>(.*?)</p>""", RegexOption.DOT_MATCHES_ALL)
-        // A version's name, or a pixeldrain file link with its quality.
+        // A version's name, or a file link (/go/{episode}?lang=…&type=…&res=…) with its quality.
         private val FILE_TOKEN = Regex(
-            """<span class="font-semibold">([^<]+)</span><span class="text-gray-300">|href="https://pixeldrain\.net/u/([A-Za-z0-9]+)"[^>]*>.*?decoration-secondary">([^<]+)</span>""",
+            """<span class="font-semibold">([^<]+)</span><span class="text-gray-300">|href="(/go/[a-z0-9-]+\?[^"]+)"[^>]*>.*?decoration-secondary">([^<]+)</span>""",
             RegexOption.DOT_MATCHES_ALL,
         )
+        private val PIXELDRAIN = Regex("""pixeldrain\.(?:net|com)/(?:u|api/file)/([A-Za-z0-9]+)""")
     }
 }

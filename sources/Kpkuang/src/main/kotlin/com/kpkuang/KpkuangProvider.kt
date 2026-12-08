@@ -32,15 +32,17 @@ import java.net.URLDecoder
 import java.net.URLEncoder
 
 /**
- * 看片狂人 (www.kpkuang.us) runs MacCMS with the "vfed" template behind Cloudflare.
- *  - lists:   /vodtype/{id}/ and /label/news.html are open; each is a single page of cards (no paging:
- *             the /vodshow/ filter pages sit behind a Cloudflare challenge).
+ * 看片狂人 (www.kpkuang.us) runs MacCMS with its own "kpkuangloop" template (since 2026-12) behind Cloudflare.
+ *  - lists:   cards are `article.al-card` in `section`s headed by an h2. A leaf type's page
+ *             (/vodtype/{id}/?page=N) has a "最新…" section of 48 cards that pages; parent types (电影, 剧集,
+ *             短剧) show 8 cards per sub-category; /label/news.html is one page of recent updates.
  *  - search:  the site's own instant-search API, kpdata.flixfiend.top/esearch/index?kw= (JSONP whose
- *             "js" field is base64 JSON); the /vodsearch/ page is behind the Cloudflare challenge too.
- *  - detail:  /voddetail/{id}/ ; servers are `li.fed-play-item` (label in the "来自 X 的播放列表" header),
- *             episode links /vodplay/{id}-{sid}-{nid}.html ; `a.line-select` maps a label to its line id.
- *  - player:  /vodplay/... has data-play="xxx" + base64(stream url) and data-trys (trial minutes for
- *             paid content; we only take free lines with data-trys=0).
+ *             "js" field is base64 JSON); the /vodsearch/ page is behind the Cloudflare challenge.
+ *  - detail:  /voddetail/{id}.html ; each line is a `div.al-episode-line` (data-provider = line id,
+ *             data-label = its name) with `a.al-episode` links to /vodplay/{id}-{sid}-{nid}.html.
+ *  - player:  /vodplay/{id}-{sid}-{nid}.html?embed=1 carries a JSON config whose "url" is the stream
+ *             (engine "hls"); engine "iframe" lines wrap another player and are used only when it is
+ *             handed a playlist address. Trial minutes (paid content) are never used.
  * Lines marked "VIP解析" re-play paid platforms (Tencent/iQiyi/Youku/Bilibili) and the "超清XX线" lines are
  * third-party embed hosts: neither is used. Type 26 ("考驾照") is the site's adult category and is excluded.
  * Most supply networks splice ad clips into their playlists; shared/CsAdStrip.kt removes what it can and
@@ -123,28 +125,31 @@ class KpkuangProvider : MainAPI() {
         merged.distinctBy { it.url } to parts.any { it.second }
     }
 
-    /** One page of a leaf type's list (/vodtype/{id}/index-{n}.html) and whether the pager goes on. */
+    /** One page of a leaf type's list (/vodtype/{id}/?page={n}) and whether the pager goes on. */
     private suspend fun typePage(typeId: Int, page: Int): Pair<List<SearchResponse>, Boolean> {
-        val path = if (page <= 1) "/vodtype/$typeId/" else "/vodtype/$typeId/index-$page.html"
+        val path = if (page <= 1) "/vodtype/$typeId/" else "/vodtype/$typeId/?page=$page"
         val document = getPage("$mainUrl$path")
-        val items = document.select("li.fed-list-item").mapNotNull { it.toCard(typeForId(typeId)) }.distinctBy { it.url }
-        val next = document.selectFirst("a[href=/vodtype/$typeId/index-${page + 1}.html]") != null
+        // The page's newest-first list is the "最新…" section; the others are the same on every page.
+        val list = sections(document).firstOrNull { heading(it).startsWith("最新") } ?: return emptyList<SearchResponse>() to false
+        val items = cards(list, typeForId(typeId))
+        val next = document.selectFirst("a[href=\"/vodtype/$typeId/?page=${page + 1}\"]") != null
         return items to (items.isNotEmpty() && next)
     }
 
     override val mainPage = browse.mainPage(listOf(
-        "/label/news.html|最近更新" to "最近更新",
-        // The movie and series pages show 12 new titles overall, then the 12 newest of each genre.
+        "/label/news.html|*" to "最近更新",
+        // The movie, series and short-drama pages show recent picks, then the newest of each genre.
         "/vodtype/1/|*" to "电影",
         "/vodtype/2/|*" to "剧集",
-        "/vodtype/13/|国产剧" to "国产剧",
-        "/vodtype/23/|韩剧" to "韩剧",
-        "/vodtype/15/|日剧" to "日剧",
-        "/vodtype/16/|欧美剧" to "欧美剧",
-        "/vodtype/14/|港剧" to "港剧",
-        "/vodtype/3/|综艺" to "综艺",
-        "/vodtype/4/|动漫" to "动漫",
-        "/vodtype/37/|最新视频" to "短剧",
+        // "最新": a leaf type's own newest-first list, which pages.
+        "/vodtype/13/|最新" to "国产剧",
+        "/vodtype/23/|最新" to "韩剧",
+        "/vodtype/15/|最新" to "日剧",
+        "/vodtype/16/|最新" to "欧美剧",
+        "/vodtype/14/|最新" to "港剧",
+        "/vodtype/3/|最新" to "综艺",
+        "/vodtype/4/|最新" to "动漫",
+        "/vodtype/37/|*" to "短剧",
     ).map { (data, label) -> MainPageData(label, data) })
 
     // SkyStream never asks for page 2; there a row with more pages ends with a "More ›" card.
@@ -158,19 +163,31 @@ class KpkuangProvider : MainAPI() {
         browse.categoryPage(categoryId, filtersJson, query, page)
 
     private suspend fun mainPageOwn(page: Int, request: MainPageRequest): HomePageResponse {
-        // Every list is a single page on this site.
-        if (page > 1) return newHomePageResponse(request.name, emptyList(), false)
         val path = request.data.substringBefore('|')
         val heading = request.data.substringAfter('|', "")
+        val typeId = Regex("""^/vodtype/(\d+)/$""").find(path)?.groupValues?.get(1)?.toIntOrNull()
+        if (heading == "最新" && typeId != null) {
+            val (items, next) = typePage(typeId, page)
+            Log.i(TAG, "row '${request.name}' ($path page $page): ${items.size} cards")
+            return newHomePageResponse(request.name, items, next)
+        }
+        // The other rows are a single page.
+        if (page > 1) return newHomePageResponse(request.name, emptyList(), false)
         val document = getPage("$mainUrl$path")
-        val section = if (heading == "*") document else document.select(".fed-part-layout").firstOrNull { layout ->
-            layout.selectFirst(".fed-list-head h2")?.text()?.trim() == heading
-        } ?: document
-        val fallbackType = typeForPath(path)
-        val items = section.select("li.fed-list-item").mapNotNull { it.toCard(fallbackType) }.distinctBy { it.url }
+        val section = if (heading == "*") document else sections(document).firstOrNull { heading(it) == heading } ?: document
+        val items = cards(section, typeForPath(path))
         Log.i(TAG, "row '${request.name}' ($path): ${items.size} cards")
         return newHomePageResponse(request.name, items, false)
     }
+
+    /** A page's sections of cards, each headed by an h2. */
+    private fun sections(document: Document): List<Element> = document.select("section").filter { it.selectFirst(".heading h2") != null }
+
+    /** A section's heading without its small print ("最新国产剧", not "最新国产剧 共 35,429 部"). */
+    private fun heading(section: Element): String = section.selectFirst(".heading h2")?.ownText()?.trim().orEmpty()
+
+    private fun cards(scope: Element, fallbackType: TvType?): List<SearchResponse> =
+        scope.select("article.al-card").mapNotNull { it.toCard(fallbackType) }.distinctBy { it.url }
 
     override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
 
@@ -242,7 +259,7 @@ class KpkuangProvider : MainAPI() {
             ?: data.path("vod_pic").asText("").takeIf { it.isNotBlank() }?.let { imageUrl(it) }
             ?: data.path("vod_douban_cover").asText("").takeIf { it.isNotBlank() }?.let { imageUrl(it) }
         val year = data.path("vod_year").asText("").take(4).toIntOrNull()
-        return searchResult(title, "$mainUrl/voddetail/$id/", poster, typeForId(typeId), year, null)
+        return searchResult(title, "$mainUrl/voddetail/$id.html", poster, typeForId(typeId), year, null)
     }
 
     // Remembers episodes and adds backup links from our other sources (see shared/CsBackup.kt).
@@ -279,60 +296,42 @@ class KpkuangProvider : MainAPI() {
     private suspend fun loadPage(url: String): LoadResponse {
         val detailUrl = url.substringBefore('#')
         val document = getPage(detailUrl)
-        // The cover's title is the Chinese name; the h1 appends the original title ("玩具总动员5 Toy Story 5").
-        val title = document.selectFirst("#cover_showbox")?.attr("title")?.trim()
-            ?.ifBlank { null }
-            ?: document.selectFirst("h1.uk-card-title a")?.text()?.trim().orEmpty()
-                .ifBlank { throw ErrorLoadingException("找不到影片标题") }
+        val title = document.selectFirst("h1#al-video-title")?.text()?.trim()?.ifBlank { null }
+            ?: throw ErrorLoadingException("找不到影片标题")
 
-        val info = { label: String ->
-            document.select(".vodbox li").firstOrNull {
-                it.selectFirst("span.fed-text-muted")?.text()?.trim()?.startsWith(label) == true
-            }
-        }
-        val categoryLink = info("分类")?.selectFirst("a[href*=/vodtype/]")
-        val typeId = categoryLink?.attr("href")?.let { Regex("""/vodtype/(\d+)""").find(it) }
-            ?.groupValues?.get(1)?.toIntOrNull()
-        if (typeId == ADULT_TYPE) throw ErrorLoadingException("此影片不可用")
-        val category = categoryLink?.text()?.trim().orEmpty()
+        // Facts: year, area, category, length; then genres and the latest episode ("第720集").
+        val factRows = document.select(".al-detail-facts > div").map { row -> row.select("span").map { it.text().trim() } }
+        val facts = factRows.firstOrNull().orEmpty()
+        val category = facts.firstOrNull { it in KNOWN_CATEGORIES || it == ADULT_LABEL }.orEmpty()
+        if (category == ADULT_LABEL) throw ErrorLoadingException("此影片不可用")
+        val year = facts.firstOrNull { Regex("""^\d{4}$""").matches(it) }?.toIntOrNull()
+        val area = facts.firstOrNull { it.isNotBlank() && it != category && !Regex("""^\d{4}$""").matches(it) && !it.endsWith("分钟") }
+        val minutes = facts.firstNotNullOfOrNull { Regex("""(\d+)\s*分钟""").find(it)?.groupValues?.get(1)?.toIntOrNull() }
+        val more = factRows.getOrNull(1).orEmpty()
+        val genres = more.firstOrNull()?.split(',', '，', '/').orEmpty()
+        val status = more.getOrNull(1)?.ifBlank { null }
+        val tags = (listOf(category) + genres + listOfNotNull(area)).map { it.trim() }.filter { it.isNotBlank() }.distinct()
 
-        val textOf = { label: String ->
-            info(label)?.let { li ->
-                li.text().substringAfter(li.selectFirst("span.fed-text-muted")?.text().orEmpty()).trim()
-            }?.ifBlank { null }
-        }
-        val year = textOf("年份")?.take(4)?.toIntOrNull()
-            ?: Regex("""\((\d{4})\)""").find(document.selectFirst("h1.uk-card-title")?.text().orEmpty())
-                ?.groupValues?.get(1)?.toIntOrNull()
-        val area = textOf("地区")
-        val tags = (listOf(category) + textOf("TAG").orEmpty().split(',', '，', '/', ' ') + listOfNotNull(area))
-            .map { it.trim() }.filter { it.isNotBlank() }.distinct()
-        val names = { label: String, limit: Int ->
-            info(label)?.select("a")?.map { it.text().trim() }
-                ?.filter { it.isNotBlank() && it != "内详" }?.distinct()?.take(limit).orEmpty()
+        val names = { heading: String, limit: Int ->
+            document.select(".al-about-cast section").firstOrNull { it.selectFirst("h3")?.text()?.trim() == heading }
+                ?.select(".al-cast-name")?.map { it.ownText().trim() }
+                ?.filter { it.isNotBlank() }?.distinct()?.take(limit).orEmpty()
         }
         val actors = (names("主演", 20).map { ActorData(Actor(it)) } +
             names("导演", 3).map { ActorData(Actor(it), roleString = "导演") }).ifEmpty { null }
-        val minutes = textOf("片长")?.let { Regex("""(\d+)\s*分""").find(it)?.groupValues?.get(1)?.toIntOrNull() }
 
-        // "看片狂人(...)为您奉上...以下是剧情简介：<plot>"
-        val rawPlot = info("简介")?.text()?.substringAfter("简介：")?.trim().orEmpty()
-        val plot = (if (rawPlot.contains("剧情简介：")) rawPlot.substringAfter("剧情简介：") else rawPlot)
-            .trim().trim('　').trim().ifBlank { null }
-            ?: document.selectFirst("meta[name=description]")?.attr("content")
-        val status = Regex("""最近更新:\s*(?:\d{4}-\d{2}-\d{2}\s*)?(.+)""")
-            .find(document.selectFirst(".uk-card-header .uk-width-expand")?.ownText().orEmpty())
-            ?.groupValues?.get(1)?.trim()?.ifBlank { null }
+        val plot = document.selectFirst("p.al-about-plot")?.text()?.trim()?.ifBlank { null }
+            ?: document.selectFirst("p.al-hero-plot")?.ownText()?.trim()?.ifBlank { null }
         val plotText = listOfNotNull(status?.let { "（$it）" }, plot).joinToString("\n").ifBlank { null }
 
-        // "8.0 (138391票)" / "暂无评分"; TMDB: "7.20 (热度:132.45)".
-        val doubanScore = document.selectFirst("#db_score")?.text()?.trim()?.substringBefore(' ')
-            ?.toDoubleOrNull()?.takeIf { it > 0 }
-        val tmdbScore = document.select(".vodbox li a[href*=themoviedb.org]").firstOrNull()?.text()
-            ?.trim()?.substringBefore(' ')?.toDoubleOrNull()?.takeIf { it > 0 }
-        val score = doubanScore ?: tmdbScore
-        val poster = document.selectFirst("#cover_showbox")?.attr("data-original")?.takeIf { it.isNotBlank() }
-            ?.let { imageUrl(it) }
+        // "9.3 / 10" for 豆瓣, IMDb and TMDB.
+        val ratings = document.select(".al-platform-ratings > div").associate {
+            it.selectFirst("dt")?.text()?.trim().orEmpty() to
+                it.selectFirst("dd")?.text()?.substringBefore('/')?.trim()?.toDoubleOrNull()
+        }
+        val score = (ratings["豆瓣"] ?: ratings["TMDB"] ?: ratings["IMDb"])?.takeIf { it > 0 }
+        val posterImage: Element? = document.selectFirst(".al-detail-poster img")
+        val poster = posterImage?.let { imageOf(it) }
             ?: document.selectFirst("meta[property=og:image]")?.attr("content")?.let { imageUrl(it) }
 
         val sources = parseSources(document)
@@ -340,11 +339,11 @@ class KpkuangProvider : MainAPI() {
             sources.joinToString(prefix = "(", postfix = ")") { "${it.label}:${it.episodes.size}" })
         if (sources.isEmpty()) throw ErrorLoadingException("此影片暂无可用的免费线路")
         val canonical = canonicalEpisodes(sources)
-        val baseType = typeForId(typeId ?: 0)
-        val isMovie = canonical.size == 1 && (baseType == TvType.Movie || typeId == null)
+        val baseType = typeForCategory(category)
+        val isMovie = canonical.size == 1 && (baseType == TvType.Movie || baseType == null)
         val type = when {
             isMovie -> TvType.Movie
-            baseType == TvType.Movie -> TvType.TvSeries
+            baseType == null || baseType == TvType.Movie -> TvType.TvSeries
             else -> baseType
         }
         val recommended = recommendations(document, detailUrl)
@@ -457,17 +456,18 @@ class KpkuangProvider : MainAPI() {
 
     /** Reads the stream URL from the play page and checks its playlist (reachable, ads, resolution). */
     private suspend fun resolve(detailUrl: String, entry: EpisodeEntry): Stream? = runCatching {
-        val html = app.get(
-            "$mainUrl/vodplay/${entry.vodId}-${entry.sid}-${entry.nid}.html",
-            headers = mapOf("User-Agent" to userAgent, "Referer" to detailUrl),
-        ).text
+        val page = "$mainUrl/vodplay/${entry.vodId}-${entry.sid}-${entry.nid}.html"
+        val html = app.get("$page?embed=1", headers = mapOf("User-Agent" to userAgent, "Referer" to page)).text
         // Trial minutes mean the line is for paying members: never used.
         val trys = Regex("""data-trys="(\d+)"""").find(html)?.groupValues?.get(1)?.toIntOrNull() ?: 0
-        val tryMinutes = Regex(""""tryMinutes"\s*:\s*(\d+)""").find(html)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+        val tryMinutes = Regex(""""try[A-Za-z]*"\s*:\s*(\d+)""").find(html)?.groupValues?.get(1)?.toIntOrNull() ?: 0
         if (trys > 0 || tryMinutes > 0) return null
-        val encoded = Regex("""data-play="([^"]+)"""").find(html)?.groupValues?.get(1) ?: return null
-        if (encoded.length <= 3) return null
-        val url = String(Base64.decode(encoded.substring(3), Base64.DEFAULT), Charsets.UTF_8).trim()
+        val config = Regex("""(\{"mode".*?\})\s*</script>""", RegexOption.DOT_MATCHES_ALL).find(html)?.groupValues?.get(1)
+            ?.let { runCatching { jsonMapper.readTree(it) }.getOrNull() } ?: return null
+        // "hls": the stream itself; "iframe": another player, used only when it is handed a playlist.
+        val url = config.path("url").asText("").trim().ifBlank {
+            config.path("frameUrl").asText("").substringAfter("url=", "").trim()
+        }
         if (!url.startsWith("http")) return null
         val path = url.substringBefore('?').lowercase()
         if (path.endsWith(".mp4")) return Stream(url, Feed.CLEAN, Qualities.Unknown.value)
@@ -545,13 +545,10 @@ class KpkuangProvider : MainAPI() {
         else -> 2
     }
 
-    /** The detail page's "喜欢该作品的人也喜欢" grid (same page, no extra request). */
+    /** The detail page's related titles (its cards; same page, no extra request). */
     private fun recommendations(document: Document, detailUrl: String): List<SearchResponse> = runCatching {
-        val layout = document.select(".fed-part-layout").firstOrNull { layout ->
-            layout.selectFirst("h2")?.text()?.trim() == "喜欢该作品的人也喜欢"
-        } ?: return@runCatching emptyList()
-        layout.select("li.fed-list-item").mapNotNull { it.toCard(null) }
-            .filter { it.url != detailUrl }
+        cards(document, null)
+            .filter { it.url != detailUrl && it.url != detailUrl.replace(Regex("""/voddetail/(\d+)/$"""), "/voddetail/$1.html") }
             .distinctBy { it.url }
             .take(MAX_RECOMMENDATIONS)
     }.getOrDefault(emptyList())
@@ -569,15 +566,12 @@ class KpkuangProvider : MainAPI() {
     private data class EpisodeEntry(val name: String, val vodId: String, val sid: Int, val nid: Int)
     private data class Source(val label: String, val lineId: String, val episodes: List<EpisodeEntry>)
 
-    private fun parseSources(document: Document): List<Source> {
-        val lineIds = document.select("a.line-select[data-lineid]").associate {
-            it.attr("data-linename").trim() to it.attr("data-lineid").trim()
-        }
-        return document.select("li.fed-play-item").mapNotNull { item ->
-            val label = item.selectFirst(".fed-drop-head .uk-label")?.text()?.trim().orEmpty()
-            val lineId = lineIds[label].orEmpty()
+    private fun parseSources(document: Document): List<Source> =
+        document.select("div.al-episode-line").mapNotNull { line ->
+            val label = line.attr("data-label").trim()
+            val lineId = line.attr("data-provider").trim()
             if (!usableLine(label, lineId)) return@mapNotNull null
-            val episodes = item.select("a.fed-btns-info[href*=/vodplay/]").mapNotNull { link ->
+            val episodes = line.select("a.al-episode[href*=/vodplay/]").mapNotNull { link ->
                 val match = Regex("""/vodplay/(\d+)-(\d+)-(\d+)\.html""").find(link.attr("href"))
                     ?: return@mapNotNull null
                 val (vodId, sid, nid) = match.destructured
@@ -585,13 +579,13 @@ class KpkuangProvider : MainAPI() {
             }.distinctBy { it.nid }.distinctBy { normalizeEpisode(it.name) }
             if (episodes.isEmpty()) null else Source(label.ifBlank { "线路 ${episodes[0].sid}" }, lineId, episodes)
         }
-    }
 
     /** Free HLS lines only: no "VIP解析" (paid platforms) and no third-party embed hosts. */
     private fun usableLine(label: String, lineId: String): Boolean {
         if (label.contains("VIP", ignoreCase = true) || label.contains("解析")) return false
-        if (lineId in EMBED_LINES) return false
-        if (Regex("""^超清.{1,4}线$""").matches(label)) return false
+        // A line can name several hosts ("bys,dara,aby,mixdrop").
+        if (lineId.split(',').any { it.trim() in EMBED_LINES }) return false
+        if (Regex("""^超清.{1,4}线$""").matches(label) || label == "超清线路") return false
         return true
     }
 
@@ -669,21 +663,33 @@ class KpkuangProvider : MainAPI() {
         }
     }
 
-    /** A poster card: `a.fed-list-pics` with title + data-original, remark badge and hover labels. */
+    /**
+     * A card: `a.al-card-title` (title and link), the year and area in `.tags .text-box`, the category in
+     * `.tags .text`, the remark badge, and its pictures in the menu's data-video-card (portrait first).
+     */
     private fun Element.toCard(fallbackType: TvType?): SearchResponse? {
-        val link = selectFirst("a.fed-list-pics[href*=/voddetail/]") ?: return null
-        val title = link.attr("title").trim()
-            .ifBlank { selectFirst(".fed-list-title")?.text()?.trim().orEmpty() }
-            .ifBlank { return null }
-        val labels = select(".uk-position-center .uk-label").map { it.text().trim() }
-        if (labels.any { it == ADULT_LABEL }) return null
-        val year = labels.firstOrNull { Regex("""^\d{4}$""").matches(it) }?.toIntOrNull()
-        val type = labels.firstNotNullOfOrNull { label ->
-            typeForCategory(label).takeIf { label in KNOWN_CATEGORIES }
-        } ?: fallbackType ?: TvType.TvSeries
-        val remark = selectFirst(".fed-list-remarks")?.text()?.trim()
-        val poster = link.attr("data-original").takeIf { it.isNotBlank() }?.let { imageUrl(it) }
+        val link = selectFirst("a.al-card-title[href*=/voddetail/]") ?: return null
+        val title = link.attr("title").trim().ifBlank { link.text().trim() }.ifBlank { return null }
+        val category = selectFirst(".tags .text")?.text()?.trim().orEmpty()
+        if (category == ADULT_LABEL) return null
+        val year = select(".tags .text-box").map { it.text().trim() }.firstOrNull { Regex("""^\d{4}$""").matches(it) }?.toIntOrNull()
+        val type = typeForCategory(category).takeIf { category in KNOWN_CATEGORIES } ?: fallbackType ?: TvType.TvSeries
+        val remark = selectFirst(".al-remarks")?.text()?.trim()
+        val cardImages = selectFirst("[data-video-card]")?.attr("data-video-card")
+            ?.let { runCatching { jsonMapper.readTree(it).path("images") }.getOrNull() }
+            ?.mapNotNull { it.asText("").takeIf { u -> u.isNotBlank() && "placeholder" !in u } }.orEmpty()
+        val img: Element? = selectFirst("img")
+        val poster: String? = cardImages.firstOrNull()?.let { imageUrl(it) } ?: img?.let { imageOf(it) }
         return searchResult(title, fixUrl(link.attr("href")), poster, type, year, CsQuality.from(remark))
+    }
+
+    /** A picture's address: lazy images keep it in data-src, and data-image-sources lists fallbacks. */
+    private fun imageOf(img: Element): String? {
+        img.attr("data-src").takeIf { it.isNotBlank() }?.let { return imageUrl(it) }
+        img.attr("src").takeIf { it.isNotBlank() && !it.startsWith("data:") }?.let { return imageUrl(it) }
+        return img.attr("data-image-sources").takeIf { it.isNotBlank() }
+            ?.let { runCatching { jsonMapper.readTree(it) }.getOrNull() }
+            ?.firstOrNull { "placeholder" !in it.asText("") }?.asText()?.let { imageUrl(it) }
     }
 
     private fun searchResult(

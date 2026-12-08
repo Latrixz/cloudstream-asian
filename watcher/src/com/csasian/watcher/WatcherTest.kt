@@ -181,8 +181,24 @@ class WatcherTest {
         val res = app.get(url, headers = headers + ("Range" to "bytes=0-2047"), timeout = 20)
         if (res.code != 200 && res.code != 206) return "video HTTP ${res.code}"
         val type = res.headers["content-type"].orEmpty()
-        if (type.contains("text/html")) return "video returned a web page"
+        // Some hosts name and label their video pieces as web pages (".html", text/html) to hide them:
+        // what decides is what comes back, so only real markup counts as a web page.
+        if (type.contains("text/html") && !looksLikeVideo(res.okhttpResponse.body?.bytes() ?: ByteArray(0)))
+            return "video returned a web page"
         return null
+    }
+
+    /** MPEG-TS (sync byte 0x47 every 188 bytes, also after an image header some hosts put in front) or MP4. */
+    private fun looksLikeVideo(b: ByteArray): Boolean {
+        if (b.size < 8) return false
+        if (String(b, 4, 4, Charsets.ISO_8859_1) in setOf("ftyp", "moof", "styp")) return true
+        for (start in 0 until minOf(b.size, 1024)) {
+            if (b[start] != 0x47.toByte()) continue
+            var n = 0; var i = start
+            while (i < b.size && b[i] == 0x47.toByte()) { n++; i += 188 }
+            if (n >= 3 || (n >= 1 && start + 188 * n >= b.size)) return true
+        }
+        return false
     }
 
     private fun trustAll(builder: okhttp3.OkHttpClient.Builder): okhttp3.OkHttpClient.Builder {
