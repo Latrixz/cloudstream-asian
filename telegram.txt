@@ -1,11 +1,18 @@
-🩺 Source check 2026-12-08
-✅ 67 play · 🟡 4 unverified · ⚠️ 4 no video · ❌ 2 down
+🩺 Source check 2026-12-09
+✅ 66 play · 🟡 3 unverified · ⚠️ 4 no video · ❌ 4 down
 
 Newly broken:
-⚠️ FlixVision: The Man with the Bag: ErrorLoadingException: FlixVision asked for a browser check; try again later
-❌ 看片狂人 Kpkuang: IllegalStateException: home page and search returned nothing
-⚠️ Rivo: Dune: Part Three: no links found (https://rivo.st/watch/movie/1170608)
+❌ DramaDünyam Español: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Français: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam ไทย: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Tiếng Việt: IllegalStateException: home page and search returned nothing
+⚠️ 直播 Live TV: Beijing Satellite TV: 1 link(s), none played. 直播 Live TV: playlist HTTP 403
 
-Still broken: MyAsianTV, One Pace CS, 唐人街 Trjvod
+Working again:
+✅ 看片狂人 Kpkuang
+✅ MyAsianTV
+✅ One Pace CS
+
+Still broken: FlixVision, Rivo, 唐人街 Trjvod
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
