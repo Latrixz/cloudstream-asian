@@ -15,6 +15,7 @@ import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.Qualities
 import com.lagradost.cloudstream3.utils.newExtractorLink
+import com.lagradost.cloudstream3.network.WebViewResolver
 import java.net.URLEncoder
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -25,7 +26,8 @@ import java.util.Locale
  * `/api/search`, `/api/details/{type}/{id}`, `/api/tv/{id}/season/{n}`). Its title pages sit behind
  * a Cloudflare challenge, so only the JSON API is used. Playback comes from the player backend
  * at f.rivo.st (`/api/source/...?server=N`), which returns HLS playlists already wrapped in the
- * site's own proxies plus OpenSubtitles SRTs.
+ * site's own proxies plus OpenSubtitles SRTs. Since 2026-12 the site plays through cinesrc.st, whose page is
+ * loaded in the app's browser (loadOwnLinks).
  */
 class RivoProvider : MainAPI() {
     override var mainUrl = "https://rivo.st"
@@ -208,50 +210,47 @@ class RivoProvider : MainAPI() {
         // data is .../watch/movie/{id} or .../watch/tv/{id}/{season}/{episode}.
         val match = PLAY_REGEX.find(data) ?: return false
         val (type, id, season, episode) = match.destructured
-        val base = if (type == "tv") "$PLAYER/api/source/tv/$id?s=$season&e=$episode" else "$PLAYER/api/source/movie/$id"
-
-        val responses = servers().amap { (serverId, label) ->
-            runCatching {
-                val r = app.get("$base${if ('?' in base) "&" else "?"}server=$serverId", headers = playerHeaders, timeout = 15L)
-                if (r.isSuccessful) label to mapper.readTree(r.text) else null
-            }.getOrNull()
-        }.filterNotNull()
-
-        var found = false
-        responses.forEach { (label, json) ->
-            val server = json.text("server") ?: label
-            json["sources"]?.forEach { s ->
-                val url = s.text("url") ?: return@forEach
-                val mp4 = s.text("kind")?.lowercase() == "mp4" || url.substringBefore('?').endsWith(".mp4")
-                found = true
-                callback(
-                    newExtractorLink(name, "$name $server", url, if (mp4) ExtractorLinkType.VIDEO else ExtractorLinkType.M3U8) {
-                        referer = "$PLAYER/"
-                        quality = qualityOf(s.text("quality")) ?: Qualities.Unknown.value
-                        headers = playerHeaders
-                    },
-                )
+        // The site's player (cinesrc.st, since 2026-12) works out the video in its own page (a proof of work
+        // and keys it is issued), so its page is loaded in the app's browser and the playlist it asks for is
+        // taken. f.rivo.st's /api/source answers 403 to everyone now.
+        val page = if (type == "tv") "$PLAYER/embed/tv/$id?autoplay=true&s=$season&e=$episode" else "$PLAYER/embed/movie/$id?autoplay=true"
+        var master: String? = null
+        var masterAt = 0L
+        val subtitles = LinkedHashMap<String, String>()
+        val resolver = WebViewResolver(
+            interceptUrl = Regex("""^never-matches$"""),
+            additionalUrls = listOf(MASTER, SUBTITLE),
+            timeout = 45_000L,
+        )
+        runCatching {
+            resolver.resolveUsingWebView(page, "$mainUrl/", emptyMap(), "GET") { request ->
+                val url = request.url.toString()
+                when {
+                    MASTER.containsMatchIn(url) && master == null -> { master = url; masterAt = System.currentTimeMillis() }
+                    SUBTITLE.containsMatchIn(url) -> if (!subtitles.containsKey(url)) subtitles[url] = subtitleLabel(url)
+                }
+                // Done a few seconds after the playlist: the player asks for its subtitle just after.
+                master != null && System.currentTimeMillis() - masterAt > 3000
             }
-        }
-
-        // Every server returns the same OpenSubtitles list (SRT).
-        responses.flatMap { (_, json) -> json["subtitles"]?.toList().orEmpty() }
-            .mapNotNull { s -> s.text("url")?.let { it to (s.text("label") ?: s.text("lang") ?: "Unknown") } }
-            .distinctBy { it.first }
-            .take(MAX_SUBTITLES)
-            .forEach { (url, label) -> subtitleCallback(newSubtitleFile(label, url)) }
-        return found
+        }.onFailure { android.util.Log.w("Rivo", "player page: ${it.message}") }
+        val video = master ?: return false
+        callback(
+            newExtractorLink(name, "$name CineSrc", video, ExtractorLinkType.M3U8) {
+                referer = "$PLAYER/"
+                quality = Qualities.Unknown.value
+                headers = playerHeaders
+            },
+        )
+        subtitles.entries.take(MAX_SUBTITLES).forEach { (url, label) -> subtitleCallback(newSubtitleFile(label, url)) }
+        return true
     }
 
-    /** Server ids and labels from the player, minus the ones that cannot be played. */
-    private suspend fun servers(): List<Pair<String, String>> {
-        val list = runCatching {
-            mapper.readTree(app.get("$PLAYER/api/servers?v=7", headers = playerHeaders, timeout = 8L).text)["servers"]
-                ?.mapNotNull { s -> s.text("id")?.let { it to (s.text("label") ?: it) } }
-        }.getOrNull()?.takeIf { it.isNotEmpty() } ?: FALLBACK_SERVERS
-        // Oracle's segments are MPEG-TS hidden behind a fake PNG header, which the player rejects.
-        return list.filter { (id, label) -> id != "1" && !label.equals("Oracle", ignoreCase = true) }
-    }
+    /** The subtitle service puts what it is in its address (m=, base64 JSON with "display"). */
+    private fun subtitleLabel(url: String): String = runCatching {
+        val m = Regex("""[?&]m=([^&]+)""").find(url)?.groupValues?.get(1) ?: return "English"
+        val json = String(com.csasian.shared.CsBase64.decode(java.net.URLDecoder.decode(m, "UTF-8").replace('-', '+').replace('_', '/')))
+        mapper.readTree(json).text("display") ?: "English"
+    }.getOrDefault("English")
 
     private fun qualityOf(label: String?): Int? {
         val l = label?.lowercase() ?: return null
@@ -316,10 +315,11 @@ class RivoProvider : MainAPI() {
         this[field]?.takeIf { !it.isNull && !it.isContainerNode }?.asText()?.trim()?.takeIf { it.isNotEmpty() }
 
     companion object {
-        private const val PLAYER = "https://f.rivo.st"
+        private const val PLAYER = "https://cinesrc.st"
+        private val MASTER = Regex("""/hls/[^/]+/master\.m3u8""")
+        private val SUBTITLE = Regex("""subs\.[a-z0-9.]+/.*[?&]format=(srt|vtt)""")
         private const val MAX_SUBTITLES = 60
 
-        private val FALLBACK_SERVERS = listOf("2" to "Phoenix", "3" to "Kraken", "4" to "Titan")
 
         private val TITLE_REGEX = Regex("""/(movie|tv)/(\d+)""")
         private val PLAY_REGEX = Regex("""/watch/(movie|tv)/(\d+)(?:/(\d+)/(\d+))?""")

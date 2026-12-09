@@ -10,6 +10,9 @@ import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.newExtractorLink
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import java.net.URLEncoder
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
@@ -48,7 +51,7 @@ class DramaExpressProvider : MainAPI() {
         CATEGORIES.map { (slug, label) -> CsBrowse.Section("category/$slug", label, english = label, glyph = "🎬") } +
             APPS.map { (slug, label) -> CsBrowse.Section("source/$slug", label, english = label, glyph = "📱") },
     ) { id, _, query, page ->
-        if (query.isNotBlank()) (if (page == 1) search(query) else emptyList()) to false
+        if (query.isNotBlank()) searchPage(query, page)
         else listPage(id, page)
     }
 
@@ -90,11 +93,29 @@ class DramaExpressProvider : MainAPI() {
             newHomePageResponse(HomePageList(request.name, items), more)
         })
 
-    override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
+    override suspend fun quickSearch(query: String): List<SearchResponse> = searchPage(query, 1).first
 
-    override suspend fun search(query: String): List<SearchResponse> {
-        val q = query.trim().ifEmpty { return emptyList() }
-        return cards(page("/search?q=${URLEncoder.encode(q, "UTF-8")}"))
+    /**
+     * The site's search reads titles and what they're about ("revenge": about 8,900 titles, 24 a page). Apps that
+     * ask once get the first [ONCE_PAGES] pages; CloudStream asks page by page as the list is scrolled.
+     */
+    override suspend fun search(query: String): List<SearchResponse> = coroutineScope {
+        val first = async { searchPage(query, 1) }
+        val rest = (2..ONCE_PAGES).map { n -> async { runCatching { searchPage(query, n).first }.getOrDefault(emptyList()) } }
+        val (items, more) = first.await()
+        (items + if (more) rest.awaitAll().flatten() else { rest.forEach { it.cancel() }; emptyList() }).distinctBy { it.url }
+    }
+
+    override suspend fun search(query: String, page: Int): SearchResponseList {
+        val (items, more) = searchPage(query, page)
+        return newSearchResponseList(items, more)
+    }
+
+    /** Page [page] of the site's search and whether it has another. */
+    private suspend fun searchPage(query: String, page: Int): Pair<List<SearchResponse>, Boolean> {
+        val q = URLEncoder.encode(query.trim().ifEmpty { return emptyList<SearchResponse>() to false }, "UTF-8")
+        val html = page(if (page <= 1) "/search?q=$q" else "/search?q=$q&page=$page")
+        return cards(html) to html.contains("page=${page + 1}\"")
     }
 
     private fun cards(html: String): List<SearchResponse> =
@@ -184,6 +205,8 @@ class DramaExpressProvider : MainAPI() {
         .replace("&lt;", "<").replace("&gt;", ">").trim()
 
     companion object {
+        /** Search pages fetched at once for apps that ask for search results only once (24 titles each). */
+        private const val ONCE_PAGES = 5
         private const val USER_AGENT = "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
 
         /** The key the site's own player opens its addresses with. */

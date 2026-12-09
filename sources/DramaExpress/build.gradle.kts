@@ -1,5 +1,5 @@
 // Use an integer for version numbers
-version = 1
+version = 2
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/DramaExpress.png"
@@ -18,4 +18,9 @@ cloudstream {
     tvTypes = listOf("TvSeries", "AsianDrama")
 
     language = "en"
+}
+
+dependencies {
+    // Provided by the CloudStream app at runtime; needed here for async().
+    add("compileOnly", "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1")
 }
