@@ -1,18 +1,14 @@
-🩺 Source check 2026-12-09
-✅ 66 play · 🟡 3 unverified · ⚠️ 4 no video · ❌ 4 down
-
-Newly broken:
-❌ DramaDünyam Español: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam Français: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam ไทย: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam Tiếng Việt: IllegalStateException: home page and search returned nothing
-⚠️ 直播 Live TV: Beijing Satellite TV: 1 link(s), none played. 直播 Live TV: playlist HTTP 403
+🩺 Source check 2026-12-10
+✅ 64 play · 🟡 3 unverified · ⚠️ 2 no video · ❌ 0 down
 
 Working again:
-✅ 看片狂人 Kpkuang
-✅ MyAsianTV
-✅ One Pace CS
+✅ DramaDünyam Español
+✅ DramaDünyam Français
+✅ DramaDünyam ไทย
+✅ DramaDünyam Tiếng Việt
+✅ 直播 Live TV
+✅ Rivo
 
-Still broken: FlixVision, Rivo, 唐人街 Trjvod
+Still broken: FlixVision, 唐人街 Trjvod
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
