@@ -1,0 +1,22 @@
+{
+  "lists": [
+    {"kind": "cloudstream", "url": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/repo.json"},
+    {"kind": "cloudstream", "url": "https://raw.githubusercontent.com/recloudstream/cs-repos/master/repos-db.json"},
+    {"kind": "cloudstream", "url": "https://raw.githubusercontent.com/Kraptor123/Cs-GizliKeyif/master/repo.json"},
+    {"kind": "stremio", "url": "https://api.strem.io/addonscollection.json"},
+    {"kind": "stremio", "url": "https://stremio-addons.net/api/addon_catalog/all/stremio-addons.net.json"},
+    {"kind": "mihon", "url": "https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.pb"},
+    {"kind": "aniyomi", "url": "https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json"},
+    {"kind": "nuvio", "url": "https://raw.githubusercontent.com/tapframe/nuvio-providers/main/manifest.json"},
+    {"kind": "nuvio", "url": "https://nuvio-plugin-library.vercel.app/api/notion/326981dcb87e80f6b9f6f23469a00fd3"},
+    {"kind": "lnreader", "url": "https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json"}
+  ],
+  "picks": [
+    {"kind": "cloudstream", "list": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/repo.json", "id": "Kisskh", "why": "Asian dramas the day they air, with subtitles"},
+    {"kind": "cloudstream", "list": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/repo.json", "id": "AniKoto", "why": "Most anime, subbed and dubbed"},
+    {"kind": "cloudstream", "list": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/repo.json", "id": "StreamPlay", "why": "Films and series from many sites at once"},
+    {"kind": "cloudstream", "list": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/repo.json", "id": "LiveTv", "why": "News and sport channels, live"},
+    {"kind": "mihon", "list": "https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.pb", "id": "eu.kanade.tachiyomi.extension.all.mangadex", "why": "Manga in many languages, free to read"},
+    {"kind": "lnreader", "list": "https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json", "id": "royalroad", "why": "Web novels, free to read"}
+  ]
+}
