@@ -47,6 +47,35 @@ class AnizoneProvider : MainAPI() {
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     private val pageHeaders get() = mapOf("User-Agent" to userAgent, "Referer" to "$mainUrl/")
 
+    /**
+     * A page of the site. About one request in six hangs with no answer (seen 2026-12-12) while the rest answer
+     * in a second, so a request that hasn't answered in 8 s is given up and asked again (up to three tries).
+     * The retries go over a new connection each: a stuck HTTP/2 connection would otherwise stall them all.
+     */
+    private suspend fun fetch(url: String): com.lagradost.nicehttp.NiceResponse {
+        var last: Throwable? = null
+        repeat(3) { attempt ->
+            try {
+                val http = if (attempt == 0) app else freshHttp
+                return http.get(url, headers = pageHeaders, timeout = if (attempt < 2) 8L else 20L)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                last = e
+            }
+        }
+        throw last ?: ErrorLoadingException("AniZone did not answer")
+    }
+
+    /** Requests that never reuse a connection (HTTP/1.1, nothing kept in the pool). */
+    private val freshClient by lazy {
+        app.baseClient.newBuilder()
+            .protocols(listOf(okhttp3.Protocol.HTTP_1_1))
+            .connectionPool(okhttp3.ConnectionPool(0, 1, java.util.concurrent.TimeUnit.SECONDS))
+            .build()
+    }
+    private val freshHttp by lazy { com.lagradost.nicehttp.Requests(baseClient = freshClient, defaultHeaders = app.defaultHeaders) }
+
     // Rows named as the site names them: the home page's two lists, then the Anime Index sorts.
     override val mainPage = mainPageOf(
         "home:episodes" to "Latest Episodes",
@@ -63,7 +92,7 @@ class AnizoneProvider : MainAPI() {
         val data = request.data
         if (data.startsWith("home:")) {
             if (page > 1) return newHomePageResponse(request.name, emptyList(), false)
-            val html = app.get("$mainUrl/", headers = pageHeaders).text
+            val html = fetch("$mainUrl/").text
             if (data == "home:episodes") {
                 // Latest episodes → their shows, newest first, each once. Their show comes without its cover here:
                 // it is taken from the page's "Latest Anime" list, else from the show's own page (kept), else the
@@ -103,7 +132,7 @@ class AnizoneProvider : MainAPI() {
     private suspend fun searchPage(query: String, page: Int): Pair<List<SearchResponse>, Boolean> =
         CsSearch.withExtra(query, page, lang) { q, p ->
             if (q.isBlank() || p > 1) return@withExtra emptyList<SearchResponse>() to false
-            val html = app.get("$mainUrl/anime?search=${URLEncoder.encode(q.trim(), "UTF-8")}", headers = pageHeaders).text
+            val html = fetch("$mainUrl/anime?search=${URLEncoder.encode(q.trim(), "UTF-8")}").text
             cards(jsonVar(html, "items")?.toList().orEmpty()) to false
         }
 
@@ -124,7 +153,7 @@ class AnizoneProvider : MainAPI() {
 
     private suspend fun loadShow(url: String): LoadResponse {
         val showUrl = url.substringBefore('#').trimEnd('/')
-        val html = app.get(showUrl, headers = pageHeaders).text
+        val html = fetch(showUrl).text
         val doc = org.jsoup.Jsoup.parse(html, showUrl)
         val titles = Regex("""titles:\s*JSON\.parse\('(.*?)'\)""").find(html)?.groupValues?.get(1)?.let { parseJs(it) }
         val title = titles?.let { pickTitle(it, null) }
@@ -188,7 +217,7 @@ class AnizoneProvider : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
-        val html = app.get(data, headers = pageHeaders).text
+        val html = fetch(data).text
         val player = Regex("""vidstackPlayer\(JSON\.parse\('(.*?)'\)\)""", RegexOption.DOT_MATCHES_ALL).find(html)?.groupValues?.get(1)
             ?.let { parseJs(it) } ?: return false
         val src = player.text("src")?.takeIf { it.startsWith("http") } ?: return false
@@ -198,7 +227,7 @@ class AnizoneProvider : MainAPI() {
         }
         // Name the audio tracks the stream carries (switch them in the player).
         val audio = runCatching {
-            Regex("""TYPE=AUDIO[^\n]*NAME="([^"]+)"""").findAll(app.get(src, headers = pageHeaders, timeout = 10L).text)
+            Regex("""TYPE=AUDIO[^\n]*NAME="([^"]+)"""").findAll(app.get(src, headers = pageHeaders, timeout = 6L).text)
                 .map { it.groupValues[1] }.toList()
         }.getOrDefault(emptyList())
         val label = when {
@@ -220,7 +249,7 @@ class AnizoneProvider : MainAPI() {
 
     /** A show's cover from its page: the picture that isn't the backdrop banner. */
     private suspend fun coverOf(slug: String): String? = runCatching {
-        val doc = app.get("$mainUrl/anime/$slug", headers = pageHeaders, timeout = 15L).document
+        val doc = app.get("$mainUrl/anime/$slug", headers = pageHeaders, timeout = 6L).document
         val banner = doc.selectFirst("div.absolute img[src*=/images/anime/]")?.attr("src")
         doc.select("img[src*=/images/anime/]").map { it.attr("src") }.firstOrNull { it != banner }
     }.getOrNull()?.also { covers[slug] = it }
@@ -254,7 +283,7 @@ class AnizoneProvider : MainAPI() {
         }
 
         private suspend fun start(sort: String) {
-            val res = app.get("$mainUrl/anime", headers = pageHeaders)
+            val res = fetch("$mainUrl/anime")
             val html = res.text
             csrf = Regex("""name="csrf-token" content="([^"]+)"""").find(html)?.groupValues?.get(1)
             cookies = res.cookies.entries.joinToString("; ") { "${it.key}=${it.value}" }
@@ -291,14 +320,25 @@ class AnizoneProvider : MainAPI() {
                     .apply { cookies?.takeIf { it.isNotBlank() }?.let { header("Cookie", it) } }
                     .post(body.toRequestBody("application/json".toMediaType()))
                     .build()
-                livewireClient.newCall(req).execute().use { it.body?.string().orEmpty() }
+                var last: Exception? = null
+                var text: String? = null
+                for (attempt in 0 until 3) {
+                    val client = if (attempt == 0) livewireClient else livewireFresh
+                    try { text = client.newCall(req).execute().use { it.body?.string().orEmpty() }; break }
+                    catch (e: java.io.IOException) { last = e }
+                }
+                text ?: throw last ?: java.io.IOException("AniZone did not answer")
             }
             return mapper.readTree(text)["components"][0]
         }
     }
 
     /** No cookie jar: it would replace the session cookie header written above. */
-    private val livewireClient by lazy { app.baseClient.newBuilder().cookieJar(okhttp3.CookieJar.NO_COOKIES).build() }
+    private val livewireClient by lazy { app.baseClient.newBuilder().cookieJar(okhttp3.CookieJar.NO_COOKIES)
+            .callTimeout(8, java.util.concurrent.TimeUnit.SECONDS).build()
+    }
+    private val livewireFresh by lazy {
+        freshClient.newBuilder().cookieJar(okhttp3.CookieJar.NO_COOKIES).callTimeout(15, java.util.concurrent.TimeUnit.SECONDS).build() }
 
     // ---------------------------------------------------------------- parsing
 
