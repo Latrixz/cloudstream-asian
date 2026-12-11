@@ -1,13 +1,20 @@
-🩺 Source check 2026-12-10
-✅ 64 play · 🟡 3 unverified · ⚠️ 2 no video · ❌ 0 down
+🩺 Source check 2026-12-11
+✅ 52 play · 🟡 6 unverified · ⚠️ 4 no video · ❌ 11 down
 
-Working again:
-✅ DramaDünyam Español
-✅ DramaDünyam Français
-✅ DramaDünyam ไทย
-✅ DramaDünyam Tiếng Việt
-✅ 直播 Live TV
-✅ Rivo
+Newly broken:
+⚠️ DramaDünyam Shorts (+ Indo): My Silent Billionaire Husband: no links found (https://dramadunyam.com/play/968753034363/1)
+❌ DramaDünyam العربية: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Français: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam हिन्दी: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam 日本語: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam 한국어: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Melayu: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Русский: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam ไทย: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Tiếng Việt: IllegalStateException: home page and search returned nothing
+❌ IDLIX: needs the app's WebView to verify (site HTTP no answer). The Negotiation: loadLinks: NotImplementedError: An operation i
+⚠️ Kissasian: 更多 More › Latest Episodes: no links found (https://kissasian.ng/#csmore?n=Latest+Episodes&d=home%7Clatest&h=false&p=2)
+❌ MoviesMod CS: IllegalStateException: home page and search returned nothing
 
 Still broken: FlixVision, 唐人街 Trjvod
 
