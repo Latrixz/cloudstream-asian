@@ -1,21 +1,24 @@
-🩺 Source check 2026-12-11
-✅ 52 play · 🟡 6 unverified · ⚠️ 4 no video · ❌ 11 down
+🩺 Source check 2026-12-12
+✅ 46 play · 🟡 1 unverified · ⚠️ 18 no video · ❌ 9 down
 
 Newly broken:
-⚠️ DramaDünyam Shorts (+ Indo): My Silent Billionaire Husband: no links found (https://dramadunyam.com/play/968753034363/1)
-❌ DramaDünyam العربية: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam Français: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam हिन्दी: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam 日本語: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam 한국어: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam Melayu: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam Русский: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam ไทย: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam Tiếng Việt: IllegalStateException: home page and search returned nothing
-❌ IDLIX: needs the app's WebView to verify (site HTTP no answer). The Negotiation: loadLinks: NotImplementedError: An operation i
-⚠️ Kissasian: 更多 More › Latest Episodes: no links found (https://kissasian.ng/#csmore?n=Latest+Episodes&d=home%7Clatest&h=false&p=2)
-❌ MoviesMod CS: IllegalStateException: home page and search returned nothing
+❌ 低端影视 Ddys: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
+⚠️ DramaExpress Shorts: Winnie’s Magic Touch: InterruptedIOException: timeout
+⚠️ DramaDünyam Deutsch: Mein Eishokey-Alpha: no links found (https://dramadunyam.com/play/988450004951/1)
+⚠️ DramaDünyam Español: La venganza de la reina elfa abandonada: no links found (https://dramadunyam.com/play/989657392275/1)
+⚠️ DramaDünyam Filipino: Itinakwil Niyang Asawa, Pinapangarap na Dukesa: no links found (https://dramadunyam.com/play/795261/1)
+❌ DramaDünyam Português: IllegalStateException: home page and search returned nothing
+⚠️ FrameXTV: TimeoutCancellationException: Timed out waiting for 240000 ms
+⚠️ 剧迷 Gimy: TimeoutCancellationException: Timed out waiting for 240000 ms
+❌ 共青春影院 Gqc: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+⚠️ 华视界 Haotv: TimeoutCancellationException: Timed out waiting for 240000 ms
+❌ 可可影视 Kkys: IllegalStateException: home page and search returned nothing
+❌ 321Movies CS: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+❌ Rivo: needs the app's WebView to verify (site HTTP no answer). The Man with the Bag: no links found (https://rivo.st/watch/mov
 
-Still broken: FlixVision, 唐人街 Trjvod
+Working again:
+✅ MoviesMod CS
+
+Still broken: DramaDünyam Shorts (+ Indo), DramaDünyam العربية, DramaDünyam Français, DramaDünyam हिन्दी, DramaDünyam 日本語, DramaDünyam 한국어, DramaDünyam Melayu, DramaDünyam Русский, DramaDünyam ไทย, DramaDünyam Tiếng Việt, FlixVision, IDLIX, Kissasian, 唐人街 Trjvod
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
