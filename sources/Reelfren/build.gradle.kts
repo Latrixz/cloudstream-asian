@@ -3,7 +3,7 @@ version = 10
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Reelfren.png"
-    description = "Short dramas from ReelShort, DramaBox, ShortMax and more apps, in one place"
+    description = "Short drama site · ReelFren (reelfren.net): English short dramas from 50 apps, including ReelShort, DramaBox, ShortMax, GoodShort and FlickReels, each app with its own row on Home"
     authors = listOf("cloudstream-asian")
 
     /**

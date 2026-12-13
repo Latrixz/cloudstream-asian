@@ -3,7 +3,7 @@ version = 9
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramatip.png"
-    description = "Short dramas from 90+ apps: YourChannel, ShortWave, MyDramaWave, ReelShort and more"
+    description = "Short drama site · DramaTip (dramatip.net): English short dramas from 90+ apps, including YourChannel, ShortWave, MyDramaWave and ReelShort"
     authors = listOf("cloudstream-asian")
 
     /**

@@ -3,7 +3,7 @@ version = 18
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Duboku.png"
-    description = "独播库 Duboku：电影、连续剧（陆剧、日韩剧、台泰剧）、短剧、综艺和动漫"
+    description = "独播库 Duboku：电影、连续剧（陆剧、日韩剧、台泰剧）、短剧、综艺和动漫 / Movies, dramas (mainland Chinese, Japanese, Korean, Taiwanese and Thai), short dramas, variety shows and anime"
     authors = listOf("cloudstream-asian")
 
     /**

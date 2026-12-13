@@ -3,7 +3,7 @@ version = 18
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Huavod.png"
-    description = "华视影院 Huavod：电影、电视剧、综艺、动漫、短剧和纪录片"
+    description = "华视影院 Huavod：电影、电视剧、综艺、动漫、短剧和纪录片 / Chinese movies, dramas, variety shows, anime, short dramas and documentaries"
     authors = listOf("cloudstream-asian")
 
     /**

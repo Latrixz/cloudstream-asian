@@ -3,7 +3,7 @@ version = 9
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramafren.png"
-    description = "Chinese short dramas with English subtitles, plus DramaBox in English"
+    description = "Short drama site · DramaFren (v2.dramafren.org): Chinese short dramas with English subtitles, plus DramaBox's short dramas in English"
     authors = listOf("cloudstream-asian")
 
     /**

@@ -1,5 +1,5 @@
 // Use an integer for version numbers
-version = 1
+version = 2
 
 // The source itself is shared by every DramaDünyam language (sources/_dramadunyam-common).
 extensions.getByName<com.android.build.gradle.BaseExtension>("android")
@@ -7,7 +7,7 @@ extensions.getByName<com.android.build.gradle.BaseExtension>("android")
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Dramadunyam.png"
-    description = "DramaDünyam 日本語: DramaDünyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Japanese, with Japanese dubbing where the app has it. Categories by app with a genre filter, in the site's own Japanese words"
+    description = "Short drama site · DramaDünyam 日本語: DramaDünyam's short dramas from DramaWave, NetShort, ReelShort and many more apps, in Japanese, with Japanese dubbing where the app has it. Categories by app with a genre filter, in the site's own Japanese words"
     authors = listOf("cloudstream-asian")
 
     /**

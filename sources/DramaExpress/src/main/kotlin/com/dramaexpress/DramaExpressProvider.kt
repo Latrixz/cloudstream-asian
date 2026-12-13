@@ -154,27 +154,42 @@ class DramaExpressProvider : MainAPI() {
         browse.reopen(data)
         return CsBackup.loadLinks(this, data, subtitleCallback, callback) { callback ->
             val (book, n) = data.trimEnd('/').split('/').takeLast(2).let { it[0] to it[1] }
-            val res = app.get("$mainUrl/api/episode-source/$book/$n?lang=en&refresh=1", headers = headers, timeout = 30L)
-            val d = runCatching { mapper.readTree(res.text).get("descriptor") }.getOrNull() ?: return@loadLinks false
-            var found = false
-            d.get("chain")?.forEach { s ->
+            // Both answers are asked for. Since 2026-12-13 the refreshed one (refresh=1) gives DramaBox's scrambled
+            // file, while the plain one gives its playable MP4; but the plain one can hold links that have already
+            // expired (JoyReels), which the refreshed one renews. Expired, scrambled and duplicate links are left out,
+            // and the site's own HLS copies (pl.shortdizilab.com, now behind a Cloudflare check) come last.
+            suspend fun source(refresh: Boolean) = runCatching {
+                val q = if (refresh) "lang=en&refresh=1" else "lang=en"
+                mapper.readTree(app.get("$mainUrl/api/episode-source/$book/$n?$q", headers = headers, timeout = 30L).text).get("descriptor")
+            }.getOrNull()?.takeIf { it.get("chain")?.size() ?: 0 > 0 }
+            val answers = kotlinx.coroutines.coroutineScope {
+                listOf(async { source(false) }, async { source(true) }).map { it.await() }
+            }.filterNotNull()
+            val d = answers.firstOrNull() ?: return@loadLinks false
+            class Found(val label: String, val url: String, val hls: Boolean, val quality: Int)
+            val links = ArrayList<Found>()
+            for (answer in answers) answer.get("chain")?.forEach { s ->
                 val kind = s.text("type")
                 val app = s.text("source") ?: "DramaExpress"
                 val byQuality = s.get("encByQuality")?.fields()?.asSequence()?.mapNotNull { (q, v) -> q.toIntOrNull()?.let { it to v.asText() } }?.toList().orEmpty()
                 val all = byQuality.ifEmpty { listOfNotNull(s.text("enc")?.let { 0 to it }) }
                 for ((quality, enc) in all.sortedByDescending { it.first }) {
                     val link = open(enc) ?: continue
-                    if (".encrypt." in link) continue // DramaBox's scrambled file; its HLS copy follows
+                    if (".encrypt." in link || expired(link) || links.any { it.url == link }) continue
                     val hls = kind == "hls" || ".m3u8" in link
-                    callback(
-                        newExtractorLink(name, listOfNotNull(app, quality.takeIf { it > 0 }?.let { "${it}p" }, if (hls) "HLS" else null).joinToString(" "), link, if (hls) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO) {
-                            this.quality = quality
-                            this.headers = mapOf("User-Agent" to USER_AGENT)
-                        },
-                    )
-                    found = true
+                    links += Found(listOfNotNull(app, quality.takeIf { it > 0 }?.let { "${it}p" }, if (hls) "HLS" else null).joinToString(" "), link, hls, quality)
                 }
             }
+            val (gated, direct) = links.partition { "pl.shortdizilab.com" in it.url }
+            for (f in direct + gated) {
+                callback(
+                    newExtractorLink(name, f.label, f.url, if (f.hls) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO) {
+                        this.quality = f.quality
+                        this.headers = mapOf("User-Agent" to USER_AGENT)
+                    },
+                )
+            }
+            val found = links.isNotEmpty()
             d.get("subtitle")?.let { s ->
                 val url = s.text("enc")?.let(::open) ?: return@let
                 val language = when (s.text("language")?.lowercase()) { null, "", "en" -> "English"; else -> s.text("language")!! }
@@ -182,6 +197,13 @@ class DramaExpressProvider : MainAPI() {
             }
             found
         }
+    }
+
+    /** Whether a signed link's expiry time (auth_key=TS-…, Expires=TS, expiredTime=TS) has passed. */
+    private fun expired(link: String): Boolean {
+        val ts = Regex("""[?&](?:auth_key=(\d{10})-|[Ee]xpires=(\d{10})\b|expiredTime=(\d{10})\b)""").find(link)
+            ?.groupValues?.drop(1)?.firstOrNull { it.isNotEmpty() }?.toLongOrNull() ?: return false
+        return ts < System.currentTimeMillis() / 1000
     }
 
     /** An encrypted address from the site: AES-GCM, a 12-byte nonce first. Null if it doesn't open. */
@@ -213,7 +235,7 @@ class DramaExpressProvider : MainAPI() {
         private val KEY = CsBase64.decode("QC6Ir2trghxRAyyyWZEOEFR4GgLhnfQ4A19I3QBlQkc=")
 
         private val CARD = Regex("""aria-label="([^"]+)" href="/series/([a-z0-9-]+)"><img[^>]*?src="([^"]+)"""")
-        private val BOOK = Regex("""bookId\\":\\"(\d+)""")
+        private val BOOK = Regex("""bookId\\":\\"([^"\\]+)""")
         private val EPISODES = Regex("""Watch All (\d+) Episodes""")
 
         // The site's genres (its Categories page), in its own words.

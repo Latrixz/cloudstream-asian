@@ -3,7 +3,7 @@ version = 5
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Gimy.png"
-    description = "剧迷 Gimy：电视剧、电影、动漫、综艺、短剧和漫剧"
+    description = "剧迷 Gimy：电视剧、电影、动漫、综艺、短剧和漫剧 / TV dramas, movies, anime, variety shows, short dramas and animated comic dramas"
     authors = listOf("cloudstream-asian")
 
     /**

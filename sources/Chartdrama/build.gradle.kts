@@ -3,7 +3,7 @@ version = 9
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Chartdrama.png"
-    description = "Short dramas from ReelShort, DramaBox, GoodShort, ShortMax and 40 more apps"
+    description = "Short drama site · ChartDrama (chartdrama.com, also called FindDrama): vertical short dramas with 1–3 minute episodes from ReelShort, DramaBox, GoodShort, ShortMax and 40 more apps, in English"
     authors = listOf("cloudstream-asian")
 
     /**

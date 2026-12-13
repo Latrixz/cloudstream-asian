@@ -353,8 +353,9 @@ abstract class DramadunyamBase(private val ed: Edition) : MainAPI() {
         ticket
     }
 
+    // No Referer: since 2026-12-13 the site answers /play with 403 {"error":"kaynak"} when the Referer is its bare home page.
     private fun headers(t: String?, extra: Map<String, String> = emptyMap()) =
-        mapOf("User-Agent" to userAgent, "Referer" to "$mainUrl/", "Accept" to "application/json") +
+        mapOf("User-Agent" to userAgent, "Accept" to "application/json") +
             (if (t != null) mapOf("Cookie" to "dd_bilet=$t") else emptyMap()) + extra
 
     /** [path]'s answer and its status, getting a fresh ticket once if the site says it is missing or stale. */
