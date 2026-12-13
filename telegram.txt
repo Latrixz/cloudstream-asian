@@ -1,24 +1,20 @@
-🩺 Source check 2026-12-12
-✅ 46 play · 🟡 1 unverified · ⚠️ 18 no video · ❌ 9 down
+🩺 Source check 2026-12-13
+✅ 49 play · 🟡 4 unverified · ⚠️ 6 no video · ❌ 11 down
 
 Newly broken:
-❌ 低端影视 Ddys: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
-⚠️ DramaExpress Shorts: Winnie’s Magic Touch: InterruptedIOException: timeout
-⚠️ DramaDünyam Deutsch: Mein Eishokey-Alpha: no links found (https://dramadunyam.com/play/988450004951/1)
-⚠️ DramaDünyam Español: La venganza de la reina elfa abandonada: no links found (https://dramadunyam.com/play/989657392275/1)
-⚠️ DramaDünyam Filipino: Itinakwil Niyang Asawa, Pinapangarap na Dukesa: no links found (https://dramadunyam.com/play/795261/1)
-❌ DramaDünyam Português: IllegalStateException: home page and search returned nothing
-⚠️ FrameXTV: TimeoutCancellationException: Timed out waiting for 240000 ms
-⚠️ 剧迷 Gimy: TimeoutCancellationException: Timed out waiting for 240000 ms
-❌ 共青春影院 Gqc: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-⚠️ 华视界 Haotv: TimeoutCancellationException: Timed out waiting for 240000 ms
-❌ 可可影视 Kkys: IllegalStateException: home page and search returned nothing
-❌ 321Movies CS: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-❌ Rivo: needs the app's WebView to verify (site HTTP no answer). The Man with the Bag: no links found (https://rivo.st/watch/mov
+⚠️ Movy: Wildwood: no links found (https://www.movy.sx/movie/791523)
 
 Working again:
-✅ MoviesMod CS
+✅ 低端影视 Ddys
+✅ DramaExpress Shorts
+✅ FrameXTV
+✅ 剧迷 Gimy
+✅ 共青春影院 Gqc
+✅ 华视界 Haotv
+✅ IDLIX
+✅ 可可影视 Kkys
+✅ Rivo
 
-Still broken: DramaDünyam Shorts (+ Indo), DramaDünyam العربية, DramaDünyam Français, DramaDünyam हिन्दी, DramaDünyam 日本語, DramaDünyam 한국어, DramaDünyam Melayu, DramaDünyam Русский, DramaDünyam ไทย, DramaDünyam Tiếng Việt, FlixVision, IDLIX, Kissasian, 唐人街 Trjvod
+Still broken: DramaDünyam Shorts (+ Indo), DramaDünyam العربية, DramaDünyam Deutsch, DramaDünyam Español, DramaDünyam Filipino, DramaDünyam Français, DramaDünyam हिन्दी, DramaDünyam 日本語, DramaDünyam 한국어, DramaDünyam Melayu, DramaDünyam Português, DramaDünyam Русский, DramaDünyam Tiếng Việt, FlixVision, Kissasian, 唐人街 Trjvod
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
