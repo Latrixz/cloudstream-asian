@@ -27,6 +27,7 @@ import javax.crypto.spec.SecretKeySpec
  *
  *  - /p?u={relay playlist}: the playlist, its pieces (and variant playlists) pointing back here
  *  - /s?u={relay piece}: the piece, unscrambled
+ *  - /m?u={DramaBox .encrypt.mp4}: the MP4, unscrambled (DramaBoxMp4), byte ranges honoured
  */
 object ShortTvRelay {
     private const val RELAY = "https://cdn.dramadizilerim.xyz/"
@@ -41,6 +42,9 @@ object ShortTvRelay {
         val relayed = if (link.startsWith(RELAY)) link else Regex("""^(https?)://(.+)$""").replace(link) { "$RELAY${it.groupValues[1]}/${it.groupValues[2]}" }
         return "http://127.0.0.1:${port()}/p?u=${URLEncoder.encode(relayed, "UTF-8")}"
     }
+
+    /** The address to play [link] (one of DramaBox's scrambled MP4 files) at. */
+    fun mp4Url(link: String): String = "http://127.0.0.1:${port()}/m?u=${URLEncoder.encode(link, "UTF-8")}"
 
     @Synchronized
     private fun port(): Int {
@@ -61,13 +65,19 @@ object ShortTvRelay {
             sock.soTimeout = 60_000
             val reader = BufferedReader(InputStreamReader(sock.getInputStream(), Charsets.ISO_8859_1))
             val requestLine = reader.readLine() ?: return@use
-            while (true) { val h = reader.readLine() ?: break; if (h.isEmpty()) break }
+            var range: String? = null
+            while (true) {
+                val h = reader.readLine() ?: break
+                if (h.isEmpty()) break
+                if (h.startsWith("range:", ignoreCase = true)) range = h.substringAfter(':').trim()
+            }
             val parts = requestLine.split(' ')
             val method = parts.getOrNull(0) ?: "GET"
             val target = parts.getOrNull(1) ?: "/"
             val path = target.substringBefore('?')
             val u = target.substringAfter("u=", "").substringBefore('&').let { URLDecoder.decode(it, "UTF-8") }
             val out = sock.getOutputStream()
+            if (path == "/m" && DramaBoxMp4.master(u) != null) return@use DramaBoxMp4.serve(out, u, range, method)
             if (!u.startsWith(RELAY)) return@use respond(out, 404, "text/plain", "not found".toByteArray(), method)
             when (path) {
                 "/p" -> respond(out, 200, "application/vnd.apple.mpegurl", playlist(u).toByteArray(), method)

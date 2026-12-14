@@ -29,8 +29,8 @@ import javax.crypto.spec.SecretKeySpec
  *  - an episode: /api/episode-source/{bookId}/{n}?lang=en&refresh=1 (with the site as referer) →
  *    {descriptor:{chain:[{enc, type mp4|hls, source, encByQuality:{720:…,1080:…}}], subtitle:{enc, language}}}.
  *    Each enc is AES-GCM (a 12-byte nonce, then the text) with the key in the site's own player; refresh=1 asks
- *    for a fresh address (each lasts about 20 minutes). DramaBox's own .encrypt.mp4 files are scrambled for
- *    players other than its app: its HLS copy, the next in the chain, plays instead.
+ *    for a fresh address (each lasts about 20 minutes). DramaBox's own .encrypt.mp4 files are scrambled; our small
+ *    server on the device unscrambles them (DramaBoxMp4), as it does ShortTV's scrambled HLS (ShortTvRelay).
  *
  * Title URLs are {mainUrl}/series/{slug}; episode data is {mainUrl}/episode/{bookId}/{n}.
  */
@@ -166,7 +166,7 @@ class DramaExpressProvider : MainAPI() {
                 listOf(async { source(false) }, async { source(true) }).map { it.await() }
             }.filterNotNull()
             val d = answers.firstOrNull() ?: return@loadLinks false
-            class Found(val label: String, val url: String, val hls: Boolean, val quality: Int)
+            class Found(val label: String, val url: String, val hls: Boolean, val quality: Int, val file: String)
             val links = ArrayList<Found>()
             for (answer in answers) answer.get("chain")?.forEach { s ->
                 val kind = s.text("type")
@@ -178,13 +178,22 @@ class DramaExpressProvider : MainAPI() {
                     // ShortTV's scrambled HLS ("hls-enc") plays through our own small server (ShortTvRelay), which
                     // unscrambles it; its links may have expired, the site's relay serves them anyway. Not when casting:
                     // a TV can't reach that server on this device.
+                    // DramaBox's scrambled MP4 files (.encrypt.mp4) are unscrambled by the same server (DramaBoxMp4).
                     val scrambled = kind == "hls-enc"
-                    if (scrambled && isCasting) continue
-                    if (".encrypt." in raw || (!scrambled && expired(raw))) continue
-                    val link = if (scrambled) ShortTvRelay.playUrl(raw) else raw
+                    val scrambledMp4 = ".encrypt." in raw
+                    if ((scrambled || scrambledMp4) && isCasting) continue
+                    if (scrambledMp4 && DramaBoxMp4.master(raw) == null) continue
+                    if (!scrambled && expired(raw)) continue
+                    val link = when {
+                        scrambled -> ShortTvRelay.playUrl(raw)
+                        scrambledMp4 -> ShortTvRelay.mp4Url(raw)
+                        else -> raw
+                    }
                     if (links.any { it.url == link }) continue
+                    // The two answers sign the same file differently.
+                    if (scrambledMp4 && links.any { it.file == raw.substringBefore('?') }) continue
                     val hls = kind == "hls" || scrambled || ".m3u8" in raw
-                    links += Found(listOfNotNull(app, quality.takeIf { it > 0 }?.let { "${it}p" }, if (hls) "HLS" else null).joinToString(" "), link, hls, quality)
+                    links += Found(listOfNotNull(app, quality.takeIf { it > 0 }?.let { "${it}p" }, if (hls) "HLS" else null).joinToString(" "), link, hls, quality, raw.substringBefore('?'))
                 }
             }
             val (gated, direct) = links.partition { "pl.shortdizilab.com" in it.url }

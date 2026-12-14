@@ -15,6 +15,7 @@ import com.lagradost.cloudstream3.utils.newExtractorLink
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withTimeoutOrNull
 import java.net.URLEncoder
 
 /**
@@ -94,9 +95,31 @@ class AsiaflixProvider : MainAPI() {
 
     private suspend fun searchPage(query: String, page: Int): Pair<List<SearchResponse>, Boolean> {
         val q = query.trim().ifEmpty { return emptyList<SearchResponse>() to false }
-        val res = json("/drama/search?q=${enc(q)}&page=$page")
-        return cards(res["body"]) to (res["hasNext"]?.asBoolean() == true)
+        // The site's search matches any one of the words, the commonest first: "Love in Disguise" gives ten other
+        // "love" shows and not the show itself. In quotes it looks for the words together ("Love in Disguise" gives
+        // both shows of that name), so that is asked as well and comes first; on the first page the titles holding
+        // every word come before the rest, the one named exactly first.
+        val words = q.lowercase().split(Regex("""\s+""")).map { norm(it) }.filter { it.isNotEmpty() }
+        val phrase = q.replace("\"", "").takeIf { page == 1 && words.size > 1 }
+        val (res, together) = coroutineScope {
+            val together = phrase?.let { p -> async { runCatching { json("/drama/search?q=${enc("\"$p\"")}&page=1") }.getOrNull() } }
+            json("/drama/search?q=${enc(q)}&page=$page") to together?.await()
+        }
+        val found = (cards(together?.get("body")) + cards(res["body"])).distinctBy { it.url }
+        if (page > 1) return found to (res["hasNext"]?.asBoolean() == true)
+        val whole = norm(q)
+        val ranked = found.sortedBy { r ->
+            val name = norm(r.name)
+            when {
+                name == whole -> 0
+                words.all { it in name } -> 1
+                else -> 2
+            }
+        }
+        return ranked to (res["hasNext"]?.asBoolean() == true)
     }
+
+    private fun norm(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
 
     private fun cards(list: JsonNode?): List<SearchResponse> =
         list?.mapNotNull { show ->
@@ -192,46 +215,153 @@ class AsiaflixProvider : MainAPI() {
         val found = coroutineScope {
             servers.map { s ->
                 async {
-                    val source = s.text("source") ?: return@async false
-                    val url = s.text("url")?.let { if (it.startsWith("//")) "https:$it" else it }
-                    val value = if (source == "kisskh") s.text("id") ?: url else url
-                    value ?: return@async false
-                    // Newer shows play in one embedded player that the site's lookup doesn't answer for.
-                    if (url != null && EMBED.containsMatchIn(url)) {
-                        return@async runCatching { embedLinks(url, subtitleCallback, callback, subs) }.getOrDefault(false)
-                    }
-                    // The site's own lookup gives a direct stream; the embed pages themselves are the fallback.
-                    val res = runCatching {
-                        json("/drama/get-stream-url?value=${enc(CsBase64.encode(value.toByteArray()))}&server=${enc(source)}", timeout = 10L)
-                    }.getOrNull()
-                    var any = false
-                    res?.get("sources")?.forEach { src ->
-                        val link = src.text("url")?.takeIf { it.startsWith("http") } ?: return@forEach
-                        if (src["isTickCounter"]?.asBoolean() == true) return@forEach
-                        val m3u8 = src["isM3U8"]?.asBoolean() == true || link.contains(".m3u8")
-                        callback(
-                            newExtractorLink(name, "$name ${label(source)}", link, if (m3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO) {
-                                quality = Qualities.Unknown.value
-                                referer = "$mainUrl/"
-                            },
-                        )
-                        any = true
-                    }
-                    res?.get("subtitles")?.forEach { sub ->
-                        val file = sub.text("src") ?: sub.text("url") ?: sub.text("file") ?: return@forEach
-                        if (synchronized(subs) { subs.add(file) }) {
-                            subtitleCallback(newSubtitleFile(sub.text("label") ?: sub.text("lang") ?: "English", file))
-                        }
-                    }
-                    if (!any && url != null && url.startsWith("http")) {
-                        any = runCatching { loadExtractor(url, "$mainUrl/", subtitleCallback, callback) }.getOrDefault(false)
-                    }
-                    any
+                    // A server is given 20 s in all: the app waits for every one before it plays, so one that hangs
+                    // (the site's lookup sometimes answers after a minute, or never) held the whole episode up.
+                    withTimeoutOrNull(SERVER_MS) { serverLinks(s, subtitleCallback, callback, subs) } ?: false
                 }
             }.awaitAll()
         }
         return found.any { it }
     }
+
+    private suspend fun serverLinks(
+        s: JsonNode,
+        subtitleCallback: (SubtitleFile) -> Unit,
+        callback: (ExtractorLink) -> Unit,
+        subs: HashSet<String>,
+    ): Boolean {
+        val source = s.text("source") ?: return false
+        val url = s.text("url")?.let { if (it.startsWith("//")) "https:$it" else it }
+        val value = if (source == "kisskh") s.text("id") ?: url else url
+        value ?: return false
+        // Newer shows play in one embedded player that the site's lookup doesn't answer for.
+        if (url != null && EMBED.containsMatchIn(url)) {
+            return runCatching { embedLinks(url, subtitleCallback, callback, subs) }.getOrDefault(false)
+        }
+        // Vidbasic's player carries its stream and subtitles sealed with a key of its own page; the site's
+        // lookup for it answers 500.
+        if (url != null && url.contains("vidbasic")) {
+            if (runCatching { vidbasicLinks(url, subtitleCallback, callback, subs) }.getOrDefault(false)) return true
+        }
+        // The site's own lookup gives a direct stream, for the servers its own player asks it about; the
+        // rest it shows in a frame, and asking cost up to 10 s each for nothing. The embed pages
+        // themselves are the fallback.
+        val server = lookupServer(source, url)
+        val res = if (server == null) null else runCatching {
+            json("/drama/get-stream-url?value=${enc(CsBase64.encode(value.toByteArray()))}&server=${enc(server)}", timeout = 10L)
+        }.getOrNull()
+        var any = false
+        res?.get("sources")?.forEach { src ->
+            val link = src.text("url")?.takeIf { it.startsWith("http") } ?: return@forEach
+            if (src["isTickCounter"]?.asBoolean() == true) return@forEach
+            val m3u8 = src["isM3U8"]?.asBoolean() == true || link.contains(".m3u8")
+            // Its proxy for a whole file answers 500 unless a part of it is asked for, and a phone's player
+            // asks for none at the start: where the file itself opens from here, that is given instead.
+            val direct = if (m3u8) null else direct(link)
+            callback(
+                newExtractorLink(name, "$name ${label(source)}", direct?.first ?: link, if (m3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO) {
+                    quality = Qualities.Unknown.value
+                    referer = "$mainUrl/"
+                    if (direct != null) {
+                        referer = direct.second["Referer"] ?: referer
+                        headers = direct.second
+                    }
+                },
+            )
+            any = true
+        }
+        res?.get("subtitles")?.forEach { sub ->
+            val file = sub.text("src") ?: sub.text("url") ?: sub.text("file") ?: return@forEach
+            if (synchronized(subs) { subs.add(file) }) {
+                subtitleCallback(newSubtitleFile(sub.text("label") ?: sub.text("lang") ?: "English", file))
+            }
+        }
+        if (!any && url != null && url.startsWith("http")) {
+            any = runCatching { loadExtractor(url, "$mainUrl/", subtitleCallback, callback) }.getOrDefault(false)
+        }
+        return any
+    }
+
+    /**
+     * The name its lookup knows a server by, as the site's own player gives it ("asiaflix-streamwish" is "streamwish",
+     * "Streamwish" too, a Vidmoly page "vidmoly"), or null for the servers that player shows in a frame without asking.
+     * Asked under the name as written ("asiaflix-streamwish", "Streamwish"), the lookup answered after half a minute or
+     * not at all.
+     */
+    private fun lookupServer(source: String, url: String?): String? {
+        val s = source.lowercase().trim()
+        if (s == "kisskh") return s
+        if (s.contains("asiaflix")) return s.substringAfterLast('-').trim().ifEmpty { null }
+        if (s in LOOKED_UP) return s
+        return url?.let { u -> LOOKED_UP_HOSTS.firstOrNull { u.contains(it) } }
+    }
+
+    /**
+     * The proxy's address for a whole file carries the file's own and the headers it wants
+     * (…/mp4-proxy?url=…&headers={"Referer": …}). Given when that answers here with them (Streamtape's does;
+     * Mixdrop's is for the proxy's address alone).
+     */
+    private suspend fun direct(link: String): Pair<String, Map<String, String>>? = runCatching {
+        if (!link.contains("/mp4-proxy?")) return null
+        val query = link.substringAfter('?').split('&').associate {
+            it.substringBefore('=') to java.net.URLDecoder.decode(it.substringAfter('=', ""), "UTF-8")
+        }
+        val file = query["url"]?.takeIf { it.startsWith("http") } ?: return null
+        val headers = query["headers"]?.let { h -> mapper.readTree(h).fields().asSequence().associate { it.key to it.value.asText() } }.orEmpty()
+        val answer = app.get(file, headers = headers + ("Range" to "bytes=0-0"), timeout = 8L)
+        val type = answer.headers["Content-Type"].orEmpty()
+        if (answer.code in 200..299 && !type.contains("html")) file to headers else null
+    }.getOrNull()
+
+    /**
+     * Vidbasic (vidbasic.top/embed/ID): its servers are `/3rdplayer.html?key=…&id=…&sub=…`, `key` the stream's address
+     * and `sub` a subtitle's, sealed with AES (CBC) under the key and IV its player names; its own page asked with
+     * `?sub` answers {tracks: [{file, label, lang}]}, sealed the same way.
+     */
+    private suspend fun vidbasicLinks(
+        url: String,
+        subtitleCallback: (SubtitleFile) -> Unit,
+        callback: (ExtractorLink) -> Unit,
+        subs: HashSet<String>,
+    ): Boolean {
+        val origin = Regex("""^https?://[^/]+""").find(url)?.value ?: return false
+        val page = app.get(url, headers = mapOf("Referer" to "$mainUrl/"), timeout = 10L).text
+        val players = Regex("""(?:data-video|src)="(/3rdplayer\.html\?[^"]+)"""").findAll(page)
+            .map { it.groupValues[1].replace("&amp;", "&") }.distinct().toList()
+        var count = 0
+        for (player in players) {
+            val query = player.substringAfter('?').split('&').associate {
+                it.substringBefore('=') to java.net.URLDecoder.decode(it.substringAfter('=', ""), "UTF-8")
+            }
+            val stream = query["key"]?.let { unseal(it) }?.trim()?.takeIf { it.startsWith("http") } ?: continue
+            count++
+            callback(
+                newExtractorLink(name, "$name Vidbasic" + if (count > 1) " $count" else "", stream, ExtractorLinkType.M3U8) {
+                    quality = Qualities.Unknown.value
+                    referer = "$origin/"
+                },
+            )
+        }
+        if (count == 0) return false
+        runCatching {
+            val sealed = app.get("$url?sub", headers = mapOf("Referer" to "$origin${players.first()}"), timeout = 10L).text.trim()
+            mapper.readTree(unseal(sealed) ?: return@runCatching)["tracks"]?.forEach { t ->
+                val file = t.text("file") ?: return@forEach
+                if (synchronized(subs) { subs.add(file) }) subtitleCallback(newSubtitleFile(t.text("label") ?: t.text("lang") ?: "English", file))
+            }
+        }
+        return true
+    }
+
+    private fun unseal(text: String): String? = runCatching {
+        val cipher = javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding")
+        cipher.init(
+            javax.crypto.Cipher.DECRYPT_MODE,
+            javax.crypto.spec.SecretKeySpec(VIDBASIC_KEY.toByteArray(), "AES"),
+            javax.crypto.spec.IvParameterSpec(VIDBASIC_IV.toByteArray()),
+        )
+        String(cipher.doFinal(CsBase64.decode(text)), Charsets.UTF_8)
+    }.getOrNull()
 
     /**
      * The embedded player (…/player_embed.php?episode=N): its page names the subtitle list (`subApi`), and
@@ -275,10 +405,17 @@ class AsiaflixProvider : MainAPI() {
         return list.isNotEmpty()
     }
 
-    private fun label(source: String) = source.replaceFirstChar { it.uppercase() }
+    // "asiaflix-asianctv.net-streamwish" is the site's copy on Streamwish: named by the last part.
+    private fun label(source: String) =
+        (if (source.contains("asiaflix", true)) source.substringAfterLast('-') else source).trim().replaceFirstChar { it.uppercase() }
 
     companion object {
         private val EMBED = Regex("""/player_embed\.php\?episode=(\d+)""")
+        private const val SERVER_MS = 20_000L
+        private val LOOKED_UP = setOf("streamwish", "vidhide", "mixdrop", "streamtape")
+        private val LOOKED_UP_HOSTS = listOf("vidmoly", "dramacool.men", "asianload.cfd", "vidbasic")
+        private const val VIDBASIC_KEY = "94588293375053432799222445521289"
+        private const val VIDBASIC_IV = "5259228356829423"
     }
 
     private fun JsonNode.text(field: String): String? =
