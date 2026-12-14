@@ -1,20 +1,24 @@
-🩺 Source check 2026-12-13
-✅ 49 play · 🟡 4 unverified · ⚠️ 6 no video · ❌ 11 down
+🩺 Source check 2026-12-14
+✅ 69 play · 🟡 5 unverified · ⚠️ 4 no video · ❌ 1 down
 
 Newly broken:
-⚠️ Movy: Wildwood: no links found (https://www.movy.sx/movie/791523)
+❌ Rivestream: IllegalStateException: home page and search returned nothing
 
 Working again:
-✅ 低端影视 Ddys
-✅ DramaExpress Shorts
-✅ FrameXTV
-✅ 剧迷 Gimy
-✅ 共青春影院 Gqc
-✅ 华视界 Haotv
-✅ IDLIX
-✅ 可可影视 Kkys
-✅ Rivo
+✅ DramaDünyam Shorts (+ Indo)
+✅ DramaDünyam العربية
+✅ DramaDünyam Deutsch
+✅ DramaDünyam Español
+✅ DramaDünyam Filipino
+✅ DramaDünyam Français
+✅ DramaDünyam हिन्दी
+✅ DramaDünyam 日本語
+✅ DramaDünyam 한국어
+✅ DramaDünyam Melayu
+✅ DramaDünyam Português
+✅ DramaDünyam Русский
+✅ DramaDünyam Tiếng Việt
 
-Still broken: DramaDünyam Shorts (+ Indo), DramaDünyam العربية, DramaDünyam Deutsch, DramaDünyam Español, DramaDünyam Filipino, DramaDünyam Français, DramaDünyam हिन्दी, DramaDünyam 日本語, DramaDünyam 한국어, DramaDünyam Melayu, DramaDünyam Português, DramaDünyam Русский, DramaDünyam Tiếng Việt, FlixVision, Kissasian, 唐人街 Trjvod
+Still broken: FlixVision, Kissasian, Movy, 唐人街 Trjvod
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
