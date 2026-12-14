@@ -417,11 +417,30 @@ abstract class DramadunyamBase(private val ed: Edition) : MainAPI() {
         return newHomePageResponse(rows, false)
     }
 
-    override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
+    override suspend fun quickSearch(query: String): List<SearchResponse> = searchPage(query, 1).first
 
-    override suspend fun search(query: String): List<SearchResponse> {
-        val q = query.trim().ifEmpty { return emptyList() }
-        return cards(json("/api/search?q=${URLEncoder.encode(q, "UTF-8")}&page=1&lang=${ed.code}").get("data"))
+    /**
+     * The site answers 48 results a page and says how many pages there are. Apps that ask for search results only
+     * once get the first [ONCE_PAGES] pages; CloudStream asks page by page as the list is scrolled.
+     */
+    override suspend fun search(query: String): List<SearchResponse> = coroutineScope {
+        val first = async { searchPage(query, 1) }
+        val rest = (2..ONCE_PAGES).map { n -> async { runCatching { searchPage(query, n).first }.getOrDefault(emptyList()) } }
+        val (items, more) = first.await()
+        (items + if (more) rest.awaitAll().flatten() else { rest.forEach { it.cancel() }; emptyList() }).distinctBy { it.url }
+    }
+
+    override suspend fun search(query: String, page: Int): SearchResponseList {
+        val (items, more) = searchPage(query, page)
+        return newSearchResponseList(items, more)
+    }
+
+    /** Page [page] of the site's search and whether it has another. */
+    private suspend fun searchPage(query: String, page: Int): Pair<List<SearchResponse>, Boolean> {
+        val q = query.trim().ifEmpty { return emptyList<SearchResponse>() to false }
+        val res = json("/api/search?q=${URLEncoder.encode(q, "UTF-8")}&page=$page&lang=${ed.code}")
+        val pages = res.get("pages")?.asInt() ?: 1
+        return cards(res.get("data")) to (page < pages)
     }
 
     // Series that are mostly VIP on the site (only their first few episodes play) are left out of lists.
@@ -558,6 +577,8 @@ abstract class DramadunyamBase(private val ed: Edition) : MainAPI() {
     }
 
     companion object {
+        /** Search pages fetched at once for apps that ask for search results only once (48 titles each). */
+        private const val ONCE_PAGES = 4
         private const val LISTS = "lists"
         private const val ALL = "all"
         private const val DUBBED_SECTION = "dubbed"
