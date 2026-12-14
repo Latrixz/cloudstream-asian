@@ -174,9 +174,16 @@ class DramaExpressProvider : MainAPI() {
                 val byQuality = s.get("encByQuality")?.fields()?.asSequence()?.mapNotNull { (q, v) -> q.toIntOrNull()?.let { it to v.asText() } }?.toList().orEmpty()
                 val all = byQuality.ifEmpty { listOfNotNull(s.text("enc")?.let { 0 to it }) }
                 for ((quality, enc) in all.sortedByDescending { it.first }) {
-                    val link = open(enc) ?: continue
-                    if (".encrypt." in link || expired(link) || links.any { it.url == link }) continue
-                    val hls = kind == "hls" || ".m3u8" in link
+                    val raw = open(enc) ?: continue
+                    // ShortTV's scrambled HLS ("hls-enc") plays through our own small server (ShortTvRelay), which
+                    // unscrambles it; its links may have expired, the site's relay serves them anyway. Not when casting:
+                    // a TV can't reach that server on this device.
+                    val scrambled = kind == "hls-enc"
+                    if (scrambled && isCasting) continue
+                    if (".encrypt." in raw || (!scrambled && expired(raw))) continue
+                    val link = if (scrambled) ShortTvRelay.playUrl(raw) else raw
+                    if (links.any { it.url == link }) continue
+                    val hls = kind == "hls" || scrambled || ".m3u8" in raw
                     links += Found(listOfNotNull(app, quality.takeIf { it > 0 }?.let { "${it}p" }, if (hls) "HLS" else null).joinToString(" "), link, hls, quality)
                 }
             }
