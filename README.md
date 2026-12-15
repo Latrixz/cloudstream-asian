@@ -94,10 +94,12 @@ If these sources are useful to you, you can support their upkeep:
 | StreamPlay (StreamPlay CS, StreamPlay Anime CS) | TMDB catalogue | Movies, TV, K-drama, C-drama and anime, playing from all our TMDB sources at once |
 | Moviesmod (MoviesMod CS) | moviesmod.free | English and world movies and web series, many in dual or multi audio (480p to 1080p) |
 | Uhdmovies (UHDMovies CS) | uhdmovies.ceo | English and dual-audio movies and series in 1080p x264, 10-bit HEVC and 4K HDR |
+| Vegaplay (VegaPlay) | vegaplay.im | Bollywood, South Indian and Hollywood movies and web series (by VegaMovies), many with Hindi, Tamil, Telugu, Malayalam and Kannada audio, up to 1080p |
 | Kickassanime (KickAssAnime CS) | kaa.lt | Anime with English sub and dub (one stream, switch the audio track) and Chinese donghua |
 | Anizone (AniZone CS) | anizone.to | Anime with many audio tracks in one stream (Japanese, English, Spanish, French…) and subtitles in dozens of languages |
 | Onepace (One Pace CS) | onepace.net | One Piece re-edited arc by arc to follow the manga, without filler; English sub or dub, 480p to 1080p |
-| Dramadunyam (DramaDünyam Shorts, DramaDünyam Indo) | dramadunyam.com | Short dramas from DramaWave, NetShort, ReelShort, GoodShort and 40 more apps: in English (over 5,000 dubbed), and an Indonesian edition with Indonesian subtitles and dubbing; categories by app with a genre filter, and the site's viewer lists |
+| Dramadunyam (DramaDünyam Shorts) | dramadunyam.com | Short dramas from DramaWave, NetShort, ReelShort, GoodShort and 40 more apps in English (over 5,000 dubbed); categories by app with a genre filter, and the site's viewer lists |
+| DramadunyamId (DramaDünyam Indo) | dramadunyam.com | DramaDünyam in Indonesian, with Indonesian subtitles and dubbing |
 | DramadunyamEs, Pt, Th, Ja, Fr, Ar, De, Vi, Ko, Ms, Ru, Fil, Hi | dramadunyam.com | DramaDünyam in 13 more languages (Spanish, Portuguese, Thai, Japanese, French, Arabic, German, Vietnamese, Korean, Malay, Russian, Filipino, Hindi), one source each, in the site's own words for each language |
 | DramaExpress (DramaExpress Shorts) | dramaexpress.net | Over 140,000 English short dramas from ShortTV, NetShort, MyDramaWave, BlinkDrama, DramaBox, GoodShort, ReelShort and 100+ more apps; categories by genre and by app, up to 1080p, English subtitles where the app has them |
 | Twitch | twitch.tv | Live esports and gaming in English: Counter-Strike, Dota 2, VALORANT, League of Legends, Mobile Legends, PUBG Mobile and tournament channels (ESL, PGL, BLAST, Riot…); search by game or channel, past broadcasts; up to 1080p60 |

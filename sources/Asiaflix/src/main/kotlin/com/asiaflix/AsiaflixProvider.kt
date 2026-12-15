@@ -199,11 +199,12 @@ class AsiaflixProvider : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean = CsBackup.loadLinks(this, data, subtitleCallback, callback) { callback ->
-        loadOwnLinks(data, subtitleCallback, callback)
+        loadOwnLinks(data, isCasting, subtitleCallback, callback)
     }
 
     private suspend fun loadOwnLinks(
         data: String,
+        isCasting: Boolean,
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
@@ -217,7 +218,7 @@ class AsiaflixProvider : MainAPI() {
                 async {
                     // A server is given 20 s in all: the app waits for every one before it plays, so one that hangs
                     // (the site's lookup sometimes answers after a minute, or never) held the whole episode up.
-                    withTimeoutOrNull(SERVER_MS) { serverLinks(s, subtitleCallback, callback, subs) } ?: false
+                    withTimeoutOrNull(SERVER_MS) { serverLinks(s, isCasting, subtitleCallback, callback, subs) } ?: false
                 }
             }.awaitAll()
         }
@@ -226,6 +227,7 @@ class AsiaflixProvider : MainAPI() {
 
     private suspend fun serverLinks(
         s: JsonNode,
+        isCasting: Boolean,
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
         subs: HashSet<String>,
@@ -258,8 +260,13 @@ class AsiaflixProvider : MainAPI() {
             // Its proxy for a whole file answers 500 unless a part of it is asked for, and a phone's player
             // asks for none at the start: where the file itself opens from here, that is given instead.
             val direct = if (m3u8) null else direct(link)
+            // Where it doesn't (Mixdrop's file opens only for the proxy), our small server on the device asks the
+            // proxy for the file in parts (AsiaflixRelay). Not when casting: a TV can't reach that server.
+            val relayed = direct == null && !m3u8 && AsiaflixRelay.needed(link)
+            if (relayed && isCasting) return@forEach
+            val playUrl = direct?.first ?: if (relayed) AsiaflixRelay.playUrl(link) else link
             callback(
-                newExtractorLink(name, "$name ${label(source)}", direct?.first ?: link, if (m3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO) {
+                newExtractorLink(name, "$name ${label(source)}", playUrl, if (m3u8) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO) {
                     quality = Qualities.Unknown.value
                     referer = "$mainUrl/"
                     if (direct != null) {
