@@ -1,24 +1,15 @@
-🩺 Source check 2026-12-14
-✅ 69 play · 🟡 5 unverified · ⚠️ 4 no video · ❌ 1 down
+🩺 Source check 2026-12-15
+✅ 62 play · 🟡 5 unverified · ⚠️ 5 no video · ❌ 7 down
 
 Newly broken:
-❌ Rivestream: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Melayu: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Português: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Русский: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam ไทย: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Tiếng Việt: IllegalStateException: home page and search returned nothing
+⚠️ 剧迷 Gimy: 更多 More › 電視劇 · 本週人氣: no links found (https://gimyai.tw/#csmore?n=%E9%9B%BB%E8%A6%96%E5%8A%87+%C2%B7+%E6%9C%AC%E9%80%B1%
+❌ UHDMovies CS: IllegalStateException: home page and search returned nothing
 
-Working again:
-✅ DramaDünyam Shorts (+ Indo)
-✅ DramaDünyam العربية
-✅ DramaDünyam Deutsch
-✅ DramaDünyam Español
-✅ DramaDünyam Filipino
-✅ DramaDünyam Français
-✅ DramaDünyam हिन्दी
-✅ DramaDünyam 日本語
-✅ DramaDünyam 한국어
-✅ DramaDünyam Melayu
-✅ DramaDünyam Português
-✅ DramaDünyam Русский
-✅ DramaDünyam Tiếng Việt
-
-Still broken: FlixVision, Kissasian, Movy, 唐人街 Trjvod
+Still broken: FlixVision, Kissasian, Movy, Rivestream, 唐人街 Trjvod
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
