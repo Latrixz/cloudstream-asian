@@ -128,7 +128,8 @@ def api(method, **params):
 def main():
     mode, path = sys.argv[1], sys.argv[2]
     with open(path) as f:
-        plugins = json.load(f)
+        # Adult (NSFW) sources stay out of the guide; they're listed in the separate Triplex repo.
+        plugins = [p for p in json.load(f) if "NSFW" not in (p.get("tvTypes") or [])]
     text = guide(plugins)
     chat = os.environ.get("TELEGRAM_CHAT", "@csasian")
     if mode == "show":

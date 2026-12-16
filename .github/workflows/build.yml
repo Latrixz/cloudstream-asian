@@ -66,9 +66,30 @@ jobs:
           FILES=$(git rev-parse HEAD)
           sed -i "s#/main/\([^/\"]*\.cs3\)#/$FILES/\1#g" plugins.json
           grep -q "/$FILES/" plugins.json
+          # Adult (NSFW) sources are listed only in the Triplex list (the "triplex" release), not in this one.
+          mkdir -p $RUNNER_TEMP/triplex
+          python3 -c 'import json, sys
+          all = json.load(open("plugins.json")); nsfw = lambda p: "NSFW" in (p.get("tvTypes") or [])
+          json.dump([p for p in all if nsfw(p)], open(sys.argv[1] + "/plugins.json", "w"), indent=2, ensure_ascii=False)
+          json.dump([p for p in all if not nsfw(p)], open("plugins.json", "w"), indent=2, ensure_ascii=False)' $RUNNER_TEMP/triplex
           git add plugins.json
           git commit --amend -m "Build $GITHUB_SHA"
           git push --force
+
+      # Triplex: the adult sources' own list, a pre-release on this repo with no shortcode (address:
+      # releases/download/triplex/repo.json). Its .cs3 links point at this build's files, like plugins.json.
+      - name: Update the Triplex list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Nothing new was built (the step above stopped early): the list stays as it is.
+          [ -f $RUNNER_TEMP/triplex/plugins.json ] || exit 0
+          cd $RUNNER_TEMP/triplex
+          cp $GITHUB_WORKSPACE/src/triplex/repo.json $GITHUB_WORKSPACE/src/triplex/Triplex.png .
+          gh release view triplex -R $GITHUB_REPOSITORY >/dev/null 2>&1 || gh release create triplex -R $GITHUB_REPOSITORY \
+            --prerelease --target code --title "Triplex (18+ list, not a release)" \
+            --notes "18+ only. The Triplex list of adult sources, updated by every build. Add in the app: https://github.com/$GITHUB_REPOSITORY/releases/download/triplex/repo.json"
+          gh release upload triplex -R $GITHUB_REPOSITORY repo.json plugins.json Triplex.png --clobber
 
       - name: Announce source changes on Telegram
         if: success()

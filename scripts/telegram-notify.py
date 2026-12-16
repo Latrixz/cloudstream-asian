@@ -40,7 +40,8 @@ def label(p):
 def load(path):
     try:
         with open(path) as f:
-            return {p["internalName"]: p for p in json.load(f)}
+            # Adult (NSFW) sources are never announced; they're listed in the separate Triplex repo.
+            return {p["internalName"]: p for p in json.load(f) if "NSFW" not in (p.get("tvTypes") or [])}
     except Exception:
         return {}
 

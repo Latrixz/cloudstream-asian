@@ -1,0 +1,9 @@
+{
+  "name": "Triplex",
+  "iconUrl": "https://github.com/Latrixz/cloudstream-asian/releases/download/triplex/Triplex.png",
+  "description": "18+ only. Adult sources, built and updated with CloudStream Asian.",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://github.com/Latrixz/cloudstream-asian/releases/download/triplex/plugins.json"
+  ]
+}
