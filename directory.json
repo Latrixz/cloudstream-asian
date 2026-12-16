@@ -13,7 +13,8 @@
     {"kind": "mangayomi", "url": "https://raw.githubusercontent.com/mangayomi-forked/mangayomi-extensions/main/index.json"},
     {"kind": "vega", "url": "https://raw.githubusercontent.com/Zenda-Cross/vega-providers/main/manifest.json"},
     {"kind": "cloudstream", "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"},
-    {"kind": "yorin", "url": "https://raw.githubusercontent.com/harold0011/ext-index/repo/index.json"}
+    {"kind": "yorin", "url": "https://raw.githubusercontent.com/harold0011/ext-index/repo/index.json"},
+    {"kind": "aidoku", "url": "https://aidoku-community.github.io/sources/index.min.json"}
   ],
   "picks": [
     {"kind": "cloudstream", "list": "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/main/repo.json", "id": "Kisskh", "why": "Asian dramas the day they air, with subtitles"},
