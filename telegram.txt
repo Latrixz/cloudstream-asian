@@ -1,15 +1,18 @@
-🩺 Source check 2026-12-15
-✅ 62 play · 🟡 5 unverified · ⚠️ 5 no video · ❌ 7 down
+🩺 Source check 2026-12-17
+✅ 67 play · 🟡 6 unverified · ⚠️ 6 no video · ❌ 4 down
 
 Newly broken:
-❌ DramaDünyam Melayu: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam Português: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam Русский: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam ไทย: IllegalStateException: home page and search returned nothing
-❌ DramaDünyam Tiếng Việt: IllegalStateException: home page and search returned nothing
-⚠️ 剧迷 Gimy: 更多 More › 電視劇 · 本週人氣: no links found (https://gimyai.tw/#csmore?n=%E9%9B%BB%E8%A6%96%E5%8A%87+%C2%B7+%E6%9C%AC%E9%80%B1%
-❌ UHDMovies CS: IllegalStateException: home page and search returned nothing
+❌ DramaDünyam Indo: IllegalStateException: home page and search returned nothing
+❌ MoviesMod CS: IllegalStateException: home page and search returned nothing
+⚠️ VegaPlay: Trinity: no links found (https://vegaplay.im/series/tt37433759/s-01/ep-01)
 
-Still broken: FlixVision, Kissasian, Movy, Rivestream, 唐人街 Trjvod
+Working again:
+✅ DramaDünyam Melayu
+✅ DramaDünyam Português
+✅ DramaDünyam Русский
+✅ DramaDünyam ไทย
+✅ DramaDünyam Tiếng Việt
+
+Still broken: FlixVision, 剧迷 Gimy, Kissasian, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
