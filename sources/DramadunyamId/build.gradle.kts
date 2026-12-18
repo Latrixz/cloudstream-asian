@@ -1,5 +1,5 @@
 // Use an integer for version numbers
-version = 1
+version = 2
 
 // The source itself is shared by every DramaDünyam language (sources/_dramadunyam-common).
 extensions.getByName<com.android.build.gradle.BaseExtension>("android")

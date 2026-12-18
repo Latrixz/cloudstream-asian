@@ -22,7 +22,7 @@ SUPPORT = "https://buymeacoffee.com/latrixz"
 
 # Friendly names as shown in CloudStream, and which section each source belongs in.
 NAMES = {
-    "Olevod": "Olevod", "Kubb": "Kubb", "Mvffm": "Movieffm", "Len": "Len", "Huavod": "Huavod",
+    "Olevod": "Olevod", "Kubb": "Kubb", "Mvffm": "Movieffm", "Len": "Len", "Huavod": "Huavod", "Agoys": "Agoys", "Xgshort": "西瓜短剧 XGShort",
     "Ddys": "Ddys", "Duboku": "Duboku", "Xiaobao": "Xiaobao", "Kissasian": "Kissasian",
     "Crackle": "Crackle", "Flixvision": "FlixVision", "Framextv": "FrameXTV",
     "Rivestream": "Rivestream", "Rivo": "Rivo", "Movy": "Movy",

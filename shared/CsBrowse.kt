@@ -73,6 +73,10 @@ class CsBrowse private constructor(
     sections: List<Section>,
     /** The sort for the "popular" list on a category's own details page; null = the default sort. */
     private val popularSort: String?,
+    /** Keep adult-labelled sections/options for a source that intentionally mirrors its whole catalogue. */
+    private val includeAdultOptions: Boolean,
+    /** Show the category row even when the host also exposes categories in its own UI. */
+    private val alwaysShowRow: Boolean,
     /** Where pre-made tiles are hosted ("<base>/<slug>.png"), used only if drawing one fails. */
     private val hostedTiles: String?,
     private val fetcher: suspend (Query) -> Page,
@@ -86,8 +90,10 @@ class CsBrowse private constructor(
         siteName: String,
         sections: List<Section>,
         popularSort: String? = null,
+        includeAdultOptions: Boolean = false,
+        alwaysShowRow: Boolean = false,
         fetch: suspend (sectionId: String, filters: Map<String, String>, query: String, page: Int) -> Pair<List<SearchResponse>, Boolean>,
-    ) : this(api, siteName, sections, popularSort, null, { q ->
+    ) : this(api, siteName, sections, popularSort, includeAdultOptions, alwaysShowRow, null, { q ->
         val (items, hasNext) = fetch(q.section.id, q.filters, q.query, q.page)
         Page(items.map { Title(it) }, hasNext)
     })
@@ -129,12 +135,12 @@ class CsBrowse private constructor(
 
     /** Every section, without adult ones (and adult filters and options). */
     val sections: List<Section> by lazy {
-        sections.filterNot { CsCategories.isAdult(it.name) }.mapIndexed { i, s ->
+        (if (includeAdultOptions) sections else sections.filterNot { CsCategories.isAdult(it.name) }).mapIndexed { i, s ->
             s.copy(
-                filters = s.filters.filterNot { CsCategories.isAdult(it.name) }
-                    .map { f -> f.copy(options = f.options.filterNot { CsCategories.isAdult(it.label) }) }
+                filters = (if (includeAdultOptions) s.filters else s.filters.filterNot { CsCategories.isAdult(it.name) })
+                    .map { f -> f.copy(options = if (includeAdultOptions) f.options else f.options.filterNot { CsCategories.isAdult(it.label) }) }
                     .filter { it.options.isNotEmpty() },
-                sorts = s.sorts.filterNot { CsCategories.isAdult(it.label) },
+                sorts = if (includeAdultOptions) s.sorts else s.sorts.filterNot { CsCategories.isAdult(it.label) },
                 colors = s.colors ?: familyColors(s.name) ?: PALETTE[i % PALETTE.size],
                 slug = s.slug.replace(Regex("[^A-Za-z0-9_-]"), "_"),
             )
@@ -172,7 +178,7 @@ class CsBrowse private constructor(
         return newHomePageResponse(listOf(HomePageList(request.name, cards, true)), false)
     }
 
-    private val showsRow: Boolean get() = !CsCategories.hostShowsCategories && !CsLogos.onSkyStream
+    private val showsRow: Boolean get() = alwaysShowRow || (!CsCategories.hostShowsCategories && !CsLogos.onSkyStream)
 
     fun urlOf(section: Section) = "${api.mainUrl.trimEnd('/')}$PATH${URLEncoder.encode(section.id, "UTF-8")}"
 
@@ -303,7 +309,8 @@ class CsBrowse private constructor(
     suspend fun fetch(section: Section, chosen: Map<String, String>, query: String, page: Int): Page =
         fetcher(Query(section, clean(section, chosen), query.trim(), page.coerceAtLeast(1))).let { page ->
             // The shared adult filter, by title only. hasNext stays the site's own.
-            page.copy(items = page.items.filterNot { CsCategories.isAdultTitle(it.response.name) })
+            if (includeAdultOptions) page
+            else page.copy(items = page.items.filterNot { CsCategories.isAdultTitle(it.response.name) })
         }
 
     /** Page 1 of an in-category search also tries the title translated to the source's language. */
@@ -597,7 +604,7 @@ class CsBrowse private constructor(
             popularSort: String? = null,
             hostedTiles: String? = null,
             fetch: suspend (Query) -> Page,
-        ) = CsBrowse(api, siteName, sections, popularSort, hostedTiles, fetch)
+        ) = CsBrowse(api, siteName, sections, popularSort, false, false, hostedTiles, fetch)
 
         /** Tile gradients, picked by a section's place when it names none. */
         private val PALETTE = listOf(

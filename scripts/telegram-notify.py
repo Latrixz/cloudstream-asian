@@ -19,7 +19,7 @@ import urllib.request
 # Friendly names as shown in CloudStream (plugins.json only has the module names).
 NAMES = {
     "Olevod": "欧乐影院 Olevod", "Kubb": "酷播 Kubb", "Uvod": "优视频 UVOD", "Mvffm": "Movieffm", "Len": "冷映 Len",
-    "Huavod": "华视影院 Huavod", "Ddys": "低端影视 Ddys", "Duboku": "独播库 Duboku", "Xiaobao": "小宝影院 Xiaobao",
+    "Huavod": "华视影院 Huavod", "Agoys": "ago影院 Agoys", "Xgshort": "西瓜短剧 XGShort", "Ddys": "低端影视 Ddys", "Duboku": "独播库 Duboku", "Xiaobao": "小宝影院 Xiaobao",
     "Kissasian": "Kissasian", "Dramanice": "Dramanice", "Crackle": "Crackle", "Flixvision": "FlixVision", "Framextv": "FrameXTV",
     "Rivestream": "Rivestream", "Rivo": "Rivo", "Movy": "Movy",
     "Huarw": "华人影院 Huarw", "Nbyy": "泥巴影院 Nbyy", "Haotv": "华视界 Haotv", "Suikan": "随便看 Suikan", "Aigua": "爱瓜TV Aigua",

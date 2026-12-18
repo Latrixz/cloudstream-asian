@@ -47,6 +47,7 @@ If these sources are useful to you, you can support their upkeep:
 | Mvffm (Movieffm) | mvffm.net | Chinese |
 | Len | len.tv | Chinese |
 | Huavod | huavod.com | Chinese |
+| Agoys (ago影院) | agoys.com | Chinese movies, TV, variety, anime, short dramas and documentaries |
 | Ddys | ddys.io | Chinese |
 | Duboku | dbku.tv | Chinese |
 | Xiaobao | xiaobaotv.com | Chinese |
@@ -70,6 +71,7 @@ If these sources are useful to you, you can support their upkeep:
 | Cilixiong (磁力熊) | cilixiong.org | Chinese (top-rated movies and series, with magnet links) |
 | KokoTV | kokotv.me | Chinese (Hong Kong dramas, variety, movies, Cantonese dubs, short dramas) |
 | Gimy (剧迷 Gimy) | gimyai.tw | Chinese (series, movies, anime, variety, short dramas) |
+| Xgshort (西瓜短剧 XGShort) | xgshort.com | Chinese short dramas, AI short dramas, TV series and films (uses the app's built-in browser) |
 | MyAsianTV | myasiantv.es | English (Thai, Hong Kong, Korean, Chinese and Japanese dramas) |
 | Kissasian | kissasian.ng | English (Asian dramas) |
 | Dramanice | dramanice.cyou | English (Asian dramas, movies, K-shows) |
