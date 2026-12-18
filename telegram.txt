@@ -1,18 +1,15 @@
-🩺 Source check 2026-12-17
-✅ 67 play · 🟡 6 unverified · ⚠️ 6 no video · ❌ 4 down
+🩺 Source check 2026-12-18
+✅ 64 play · 🟡 6 unverified · ⚠️ 10 no video · ❌ 3 down
 
 Newly broken:
-❌ DramaDünyam Indo: IllegalStateException: home page and search returned nothing
-❌ MoviesMod CS: IllegalStateException: home page and search returned nothing
-⚠️ VegaPlay: Trinity: no links found (https://vegaplay.im/series/tt37433759/s-01/ep-01)
+⚠️ Donghuastream CS: Spiritual Realm Walker: no links found (https://donghuastream.org/spiritual-realm-walker-episode-1-multiple-subtitles/)
+⚠️ DramaFren: Secretly Acting Cute in the Moon’s Heart: no links found (https://v2.dramafren.org/watch/secretly-acting-cute-in-the-moo
+⚠️ FrameXTV: Bad Day: no links found (https://framextv.cc/embed/movie/1515392)
+❌ 小宝影院 Xiaobao: IllegalStateException: home page and search returned nothing
 
 Working again:
-✅ DramaDünyam Melayu
-✅ DramaDünyam Português
-✅ DramaDünyam Русский
-✅ DramaDünyam ไทย
-✅ DramaDünyam Tiếng Việt
+✅ DramaDünyam Indo
 
-Still broken: FlixVision, 剧迷 Gimy, Kissasian, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS
+Still broken: FlixVision, 剧迷 Gimy, Kissasian, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
