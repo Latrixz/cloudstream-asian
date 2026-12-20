@@ -1,13 +1,10 @@
-🩺 Source check 2026-12-19
-✅ 62 play · 🟡 6 unverified · ⚠️ 7 no video · ❌ 5 down
-
-Newly broken:
-❌ 低端影视 Ddys: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+🩺 Source check 2026-12-20
+✅ 68 play · 🟡 7 unverified · ⚠️ 6 no video · ❌ 4 down
 
 Working again:
-✅ DramaFren
-✅ FrameXTV
+✅ 低端影视 Ddys
+✅ Donghuastream CS
 
-Still broken: Donghuastream CS, FlixVision, 剧迷 Gimy, Kissasian, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
+Still broken: FlixVision, 剧迷 Gimy, Kissasian, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
