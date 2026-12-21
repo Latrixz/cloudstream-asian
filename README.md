@@ -108,6 +108,11 @@ If these sources are useful to you, you can support their upkeep:
 | Asiaflix | asiaflix.net | Over 35,000 Asian dramas and films with English subtitles: Korea, China, Japan, Thailand, Taiwan, Hong Kong, the Philippines; latest updates, trending, up to five servers per episode |
 | Idlix (IDLIX) | idlixku.com | Films, series, anime and Korean dramas with Indonesian subtitles (720p); to play, IDLIX's own page opens for its countdown and robot check (CloudStream: a window; StreamLah and SkyStream: their own browser) |
 | Reelfren (ReelFren Shorts) | reelfren.net | English short dramas (ReelShort, DramaBox, ShortMax and 40+ apps) |
+| Microtv (MicroTV Shorts) | microtv.cv | Hindi short dramas and vertical reels, each as one full video |
+| Nartodrama (Narto Drama Shorts) | narto-drama.com | English short dramas and mini series (subtitled and dubbed) from many short-drama apps, by tag (uses the app's built-in browser) |
+| Cdrama (سي دراما CDrama) | cdrama.cc | Korean, Chinese and Japanese dramas, Asian films and shows with Arabic subtitles (up to 720p) |
+| Donghuaar (عالم الدونغهوا Donghua Realm) | donghua-ar.me | Chinese donghua series and films with Arabic subtitles |
+| Oploverz (Oploverz Plus) | oploverz.xin | Anime and anime films with Indonesian subtitles |
 | Chartdrama (ChartDrama Shorts) | chartdrama.com | English short dramas (GoodShort, StarShort, DramaTV and 30+ apps) |
 | Dramatip (DramaTip Shorts) | dramatip.net | English short dramas (YourChannel, ShortWave, MyDramaWave and 70+ apps) |
 | Dramafren (DramaFren) | v2.dramafren.org | Chinese short dramas with English subtitles, plus DramaBox |
