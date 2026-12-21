@@ -1,9 +1,11 @@
-🩺 Source check 2026-12-20
-✅ 68 play · 🟡 7 unverified · ⚠️ 6 no video · ❌ 4 down
+🩺 Source check 2026-12-21
+✅ 66 play · 🟡 5 unverified · ⚠️ 7 no video · ❌ 7 down
 
-Working again:
-✅ 低端影视 Ddys
-✅ Donghuastream CS
+Newly broken:
+❌ Animenosub CS: IllegalStateException: home page and search returned nothing
+❌ Avple: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+⚠️ 看片狂人 Kpkuang: 首席御灵师: ErrorLoadingException: 找不到影片标题
+❌ 321Movies CS: needs the app's WebView to verify (site HTTP no answer). Spider-Man: Brand New Day: no links found (https://321movies.xy
 
 Still broken: FlixVision, 剧迷 Gimy, Kissasian, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
 
