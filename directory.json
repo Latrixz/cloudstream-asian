@@ -16,6 +16,7 @@
     {"kind": "vega", "url": "https://raw.githubusercontent.com/Zenda-Cross/vega-providers/main/manifest.json"},
     {"kind": "cloudstream", "url": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"},
     {"kind": "yorin", "url": "https://raw.githubusercontent.com/harold0011/ext-index/repo/index.json"},
+    {"kind": "sora", "url": "https://raw.githubusercontent.com/xdfkenny/Sora-Modules/main/modules.json"},
     {"kind": "aidoku", "url": "https://aidoku-community.github.io/sources/index.min.json"},
     {"kind": "kotatsu", "url": "https://github.com/InvalidDavid/UMA/releases/latest/download/uma.jar"},
     {"kind": "cloudstream", "url": "https://github.com/Latrixz/cloudstream-asian/releases/download/triplex/repo.json"}
