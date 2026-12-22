@@ -1,12 +1,18 @@
-🩺 Source check 2026-12-21
-✅ 66 play · 🟡 5 unverified · ⚠️ 7 no video · ❌ 7 down
+🩺 Source check 2026-12-22
+✅ 64 play · 🟡 2 unverified · ⚠️ 9 no video · ❌ 10 down
 
 Newly broken:
-❌ Animenosub CS: IllegalStateException: home page and search returned nothing
-❌ Avple: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-⚠️ 看片狂人 Kpkuang: 首席御灵师: ErrorLoadingException: 找不到影片标题
-❌ 321Movies CS: needs the app's WebView to verify (site HTTP no answer). Spider-Man: Brand New Day: no links found (https://321movies.xy
+❌ 爱瓜TV Aigua: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+⚠️ Donghuastream CS: Tales of herding gods: no links found (https://donghuastream.org/tales-of-herding-gods-episode-1-multiple-subtitles/)
+⚠️ DramaExpress Shorts: Forbidden Love with the Merman King of Atlantis: 2 link(s), none played. DramaExpress Shorts: playlist HTTP 451
+⚠️ DramaDünyam Tiếng Việt: TimeoutCancellationException: Timed out waiting for 240000 ms
+❌ 共青春影院 Gqc: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+❌ 七味网 Qwfilm: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+❌ Rivo: needs the app's WebView to verify (site HTTP no answer). Ray Gunn: no links found (https://rivo.st/watch/movie/940009)
 
-Still broken: FlixVision, 剧迷 Gimy, Kissasian, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
+Working again:
+✅ 看片狂人 Kpkuang
+
+Still broken: Animenosub CS, Avple, FlixVision, 剧迷 Gimy, Kissasian, 321Movies CS, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
