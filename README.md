@@ -112,6 +112,7 @@ If these sources are useful to you, you can support their upkeep:
 | Nartodrama (Narto Drama Shorts) | narto-drama.com | English short dramas and mini series (subtitled and dubbed) from many short-drama apps, by tag (uses the app's built-in browser) |
 | Cdrama (سي دراما CDrama) | cdrama.cc | Korean, Chinese and Japanese dramas, Asian films and shows with Arabic subtitles (up to 720p) |
 | Donghuaar (عالم الدونغهوا Donghua Realm) | donghua-ar.me | Chinese donghua series and films with Arabic subtitles |
+| Donghuarabic (دونغهوا عربي Donghuarabic) | donghuarabic.com | Chinese donghua series and films with Arabic subtitles, up to 1440p |
 | Oploverz (Oploverz Plus) | oploverz.xin | Anime and anime films with Indonesian subtitles |
 | Chartdrama (ChartDrama Shorts) | chartdrama.com | English short dramas (GoodShort, StarShort, DramaTV and 30+ apps) |
 | Dramatip (DramaTip Shorts) | dramatip.net | English short dramas (YourChannel, ShortWave, MyDramaWave and 70+ apps) |
