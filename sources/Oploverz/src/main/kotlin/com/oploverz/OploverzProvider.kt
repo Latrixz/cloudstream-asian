@@ -11,6 +11,9 @@ import com.lagradost.cloudstream3.utils.getQualityFromName
 import com.lagradost.cloudstream3.utils.loadExtractor
 import com.lagradost.cloudstream3.utils.newExtractorLink
 import java.net.URLEncoder
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 
 /**
  * Oploverz Plus (oploverz.xin): Indonesian fansub anime and anime films.
@@ -24,7 +27,8 @@ import java.net.URLEncoder
  * Links: Google's Blogger player (CloudStream's own Blogger extractor) and the Filedon downloads, whose embed page
  * hands out a signed MP4 address on Cloudflare R2 (seekable, no headers); Filedon appears both as a player and as a
  * download. Left out: the Abyss player (encrypted video), Upbolt (Cloudflare check), VikingFile (captcha) and the
- * other download hosts (Acefile, FileQ, Linkbox, Akira, Buzz).
+ * other download hosts (Acefile, FileQ, Linkbox, Akira, Buzz). For shows of up to 30 episodes, episodes with only those
+ * hosts are marked "(hanya di situs)" when the show is opened.
  */
 class OploverzProvider : MainAPI() {
     override var mainUrl = "https://oploverz.xin"
@@ -95,11 +99,20 @@ class OploverzProvider : MainAPI() {
         val series = api("/series/$slug").path("data")
         val title = text(series, "title") ?: throw ErrorLoadingException("Anime tidak ditemukan")
         val list = api("/series/$slug/episodes?page=1&pageSize=5000").path("data")
-        val episodes = list.mapNotNull { ep ->
-            val number = text(ep, "episodeNumber") ?: return@mapNotNull null
+        val numbers = list.mapNotNull { ep -> text(ep, "episodeNumber")?.let { it to ep } }
+        // Many current shows have their early episodes only on hosts the source can't play (Abyss, VikingFile):
+        // for a short show, each episode is checked so those are marked instead of answering "no links".
+        val siteOnly: Set<String> = if (numbers.size in 1..MAX_CHECKED) {
+            coroutineScope {
+                numbers.map { (n, _) -> async { n to runCatching { episodeData("/series/$slug/episode/$n")?.let { playable(it) } }.getOrNull() } }
+                    .awaitAll().filter { it.second == false }.map { it.first }.toSet()
+            }
+        } else emptySet()
+        val episodes = numbers.map { (number, ep) ->
             newEpisode("/series/$slug/episode/$number") {
                 episode = number.toDoubleOrNull()?.toInt()
-                name = text(ep, "title") ?: "Episode $number"
+                val title = text(ep, "title") ?: "Episode $number"
+                name = if (number in siteOnly) "$title ($SITE_ONLY)" else title
             }
         }.sortedBy { it.episode ?: 0 }
         val movie = isMovie(series)
@@ -169,6 +182,14 @@ class OploverzProvider : MainAPI() {
             }
         }
         return found
+    }
+
+    /** Whether an episode has a server the source plays (Blogger, Filedon). */
+    private fun playable(episode: JsonNode): Boolean {
+        val urls = ArrayList<String>()
+        episode.path("streamUrl").forEach { s -> text(s, "url")?.let { urls.add(it) } }
+        episode.path("downloadUrl").forEach { f -> f.path("resolutions").forEach { r -> r.path("download_links").forEach { d -> text(d, "url")?.let { urls.add(it) } } } }
+        return urls.any { it.contains("blogger.com/video") || it.contains("filedon.co/") }
     }
 
     /** The `episode` object of an episode page's SvelteKit data, following the page's redirect (films). */
@@ -243,6 +264,8 @@ class OploverzProvider : MainAPI() {
     private companion object {
         const val API = "https://backapi.oploverz.ac/api"
         const val PAGE = 30
+        const val MAX_CHECKED = 30
+        const val SITE_ONLY = "hanya di situs"
         const val UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     }
 }
