@@ -1,18 +1,22 @@
-🩺 Source check 2026-12-22
-✅ 64 play · 🟡 2 unverified · ⚠️ 9 no video · ❌ 10 down
+🩺 Source check 2026-12-23
+✅ 69 play · 🟡 7 unverified · ⚠️ 8 no video · ❌ 7 down
 
 Newly broken:
-❌ 爱瓜TV Aigua: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-⚠️ Donghuastream CS: Tales of herding gods: no links found (https://donghuastream.org/tales-of-herding-gods-episode-1-multiple-subtitles/)
-⚠️ DramaExpress Shorts: Forbidden Love with the Merman King of Atlantis: 2 link(s), none played. DramaExpress Shorts: playlist HTTP 451
-⚠️ DramaDünyam Tiếng Việt: TimeoutCancellationException: Timed out waiting for 240000 ms
-❌ 共青春影院 Gqc: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-❌ 七味网 Qwfilm: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-❌ Rivo: needs the app's WebView to verify (site HTTP no answer). Ray Gunn: no links found (https://rivo.st/watch/movie/940009)
+⚠️ DramaDünyam 한국어: 치료는 끝났는데 널 떠날 수 없어: no links found (https://dramadunyam.com/play/883132828204/1)
+❌ FrameXTV: IllegalStateException: home page and search returned nothing
+⚠️ KickAssAnime CS: Suikoden: The Anime: ErrorLoadingException: No episodes yet
+❌ 小宝影院 Xiaobao: IllegalStateException: home page and search returned nothing
 
 Working again:
-✅ 看片狂人 Kpkuang
+✅ 爱瓜TV Aigua
+✅ Avple
+✅ DramaExpress Shorts
+✅ DramaDünyam Tiếng Việt
+✅ 共青春影院 Gqc
+✅ 321Movies CS
+✅ 七味网 Qwfilm
+✅ Rivo
 
-Still broken: Animenosub CS, Avple, FlixVision, 剧迷 Gimy, Kissasian, 321Movies CS, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay
+Still broken: Animenosub CS, Donghuastream CS, FlixVision, 剧迷 Gimy, Kissasian, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
