@@ -56,6 +56,7 @@ If these sources are useful to you, you can support their upkeep:
 | Haotv (华视界) | haotv.app | Chinese |
 | Suikan (随便看) | suikan365.vip | Chinese |
 | Aigua (爱瓜TV) | aigua9.com | Chinese |
+| Ikanbot (爱看机器人 ikanbot) | ikanbot.com | Chinese (many lines per title, spliced ads removed) |
 | Trjvod (唐人街) | trjvod.com | Chinese |
 | Csxyy (CN影院) | csxyy.com | Chinese (spliced ads removed) |
 | Qwfilm (七味网) | qwfilm.com | Chinese |
