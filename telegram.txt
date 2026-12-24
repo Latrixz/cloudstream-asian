@@ -1,22 +1,13 @@
-🩺 Source check 2026-12-23
-✅ 69 play · 🟡 7 unverified · ⚠️ 8 no video · ❌ 7 down
+🩺 Source check 2026-12-24
+✅ 57 play · 🟡 6 unverified · ⚠️ 7 no video · ❌ 5 down
 
 Newly broken:
-⚠️ DramaDünyam 한국어: 치료는 끝났는데 널 떠날 수 없어: no links found (https://dramadunyam.com/play/883132828204/1)
-❌ FrameXTV: IllegalStateException: home page and search returned nothing
-⚠️ KickAssAnime CS: Suikoden: The Anime: ErrorLoadingException: No episodes yet
-❌ 小宝影院 Xiaobao: IllegalStateException: home page and search returned nothing
+❌ 华视界 Haotv: IllegalStateException: home page and search returned nothing
 
 Working again:
-✅ 爱瓜TV Aigua
-✅ Avple
-✅ DramaExpress Shorts
-✅ DramaDünyam Tiếng Việt
-✅ 共青春影院 Gqc
-✅ 321Movies CS
-✅ 七味网 Qwfilm
-✅ Rivo
+✅ DramaDünyam 한국어
+✅ FrameXTV
 
-Still broken: Animenosub CS, Donghuastream CS, FlixVision, 剧迷 Gimy, Kissasian, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay
+Still broken: Donghuastream CS, FlixVision, KickAssAnime CS, Kissasian, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
