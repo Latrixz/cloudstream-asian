@@ -78,7 +78,7 @@ for line in os.environ.get("COMMIT_MESSAGE", "").splitlines()[1:]:
 if notes:
     lines += ["", "📝 What changed:"] + notes[:12]
 
-lines += ["", "CloudStream updates installed sources automatically. New sources: open the CloudStream Asian repo and tap Download.",
+lines += ["", "Installed sources update automatically. New sources: in StreamLah open Extensions → CloudStream Asian and install them.",
           "Repo: csasian · https://github.com/Latrixz/cloudstream-asian"]
 text = "\n".join(lines)
 
