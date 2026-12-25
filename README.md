@@ -115,6 +115,8 @@ If these sources are useful to you, you can support their upkeep:
 | Donghuaar (عالم الدونغهوا Donghua Realm) | donghua-ar.me | Chinese donghua series and films with Arabic subtitles |
 | Donghuarabic (دونغهوا عربي Donghuarabic) | donghuarabic.com | Chinese donghua series and films with Arabic subtitles, up to 1440p |
 | Oploverz (Oploverz Plus) | oploverz.xin | Anime and anime films with Indonesian subtitles |
+| Animexin (AnimeXin) | animexin.dev | Chinese donghua series and films with hardsubbed English and Indonesian subtitles |
+| Shahiidanime (شاهد أنمي Shahiid Anime) | shahiid-anime.net | Anime series by season and films with Arabic subtitles or dubs |
 | Chartdrama (ChartDrama Shorts) | chartdrama.com | English short dramas (GoodShort, StarShort, DramaTV and 30+ apps) |
 | Dramatip (DramaTip Shorts) | dramatip.net | English short dramas (YourChannel, ShortWave, MyDramaWave and 70+ apps) |
 | Dramafren (DramaFren) | v2.dramafren.org | Chinese short dramas with English subtitles, plus DramaBox |
