@@ -1,27 +1,19 @@
-🩺 Source check 2026-12-25
-✅ 58 play · 🟡 1 unverified · ⚠️ 13 no video · ❌ 13 down
+🩺 Source check 2026-12-26
+✅ 53 play · 🟡 2 unverified · ⚠️ 6 no video · ❌ 14 down
 
 Newly broken:
-❌ Animenosub CS: IllegalStateException: home page and search returned nothing
-❌ Avple: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-❌ 低端影视 Ddys: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
-⚠️ DramaDünyam Shorts: My Silent Billionaire Husband: no links found (https://dramadunyam.com/play/968753034363/1)
-⚠️ DramaDünyam Deutsch: Mein Eishokey-Alpha: no links found (https://dramadunyam.com/play/988450004951/1)
-⚠️ DramaDünyam 한국어: 치료는 끝났는데 널 떠날 수 없어: no links found (https://dramadunyam.com/play/883132828204/1)
-⚠️ DramaDünyam Português: A Barriga de Aluguel do Bilionário: no links found (https://dramadunyam.com/play/907171612261/1)
-⚠️ DramaDünyam Русский: Нежданный развод: no links found (https://dramadunyam.com/play/980871508189/1)
-⚠️ DramaDünyam Tiếng Việt: Con trai tôi là người thừa kế bí mật của công tước: no links found (https://dramadunyam.com/play/823460961805/1)
-⚠️ 剧迷 Gimy: 更多 More › 電視劇 · 本週人氣: no links found (https://gimyai.tw/#csmore?n=%E9%9B%BB%E8%A6%96%E5%8A%87+%C2%B7+%E6%9C%AC%E9%80%B1%
-❌ 共青春影院 Gqc: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-❌ IDLIX: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
-❌ 321Movies CS: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
-❌ Narto Drama Shorts: needs the app's WebView to verify (site HTTP no answer). (Sulih suara) Evolusi Bermula dari Ular Licik: ErrorLoadingExce
-❌ Rivo: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
-❌ 西瓜短剧 XGShort: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+❌ 爱瓜TV Aigua: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
+⚠️ FlixVision: Mission: Cross 2: ErrorLoadingException: FlixVision asked for a browser check; try again later
+❌ 4KHDHub CS: IllegalStateException: home page and search returned nothing
 
 Working again:
-✅ 华视界 Haotv
+✅ Donghuastream CS
+✅ DramaDünyam 한국어
+✅ DramaDünyam Português
+✅ DramaDünyam Русский
+✅ DramaDünyam Tiếng Việt
+✅ 共青春影院 Gqc
 
-Still broken: Donghuastream CS, KickAssAnime CS, Kissasian, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
+Still broken: Animenosub CS, Avple, 低端影视 Ddys, 剧迷 Gimy, IDLIX, KickAssAnime CS, Kissasian, 321Movies CS, MoviesMod CS, Narto Drama Shorts, Rivestream, Rivo, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 西瓜短剧 XGShort, 小宝影院 Xiaobao
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
