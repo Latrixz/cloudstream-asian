@@ -30,7 +30,7 @@ import java.util.Locale
  *  - detail:  /anime/{slug}/  (info in .infox, episodes newest-first in .eplister li a -> episode pages)
  *  - episode: /{slug}-episode-N-indonesia-english-sub/  servers are base64-encoded <iframe> tags in
  *    `select.mirror option`, named by subtitle language ("Hardsub English Dailymotion AX").
- * Players: Dailymotion, ok.ru and Rumble are read here (open HLS / MP4); Dood goes through CloudStream's
+ * Players: ok.ru, Rumble and Dailymotion are read here (open MP4 / HLS; Dailymotion's playlist only answers browsers); Dood goes through CloudStream's
  * extractors. MEGA (encrypted in the browser), DTube and Odysee (its file server refuses apps) are left out.
  */
 class AnimexinProvider : MainAPI() {
@@ -477,11 +477,14 @@ class AnimexinProvider : MainAPI() {
         return url
     }
 
-    /** Dailymotion first (HLS with the site's own subtitle tracks), then ok.ru, Rumble, then the rest. */
+    /**
+     * ok.ru first (open MP4 up to 1080p), then Rumble, then Dailymotion: its master playlist (cdndirector) answers
+     * only a real browser and refuses other clients with 403, so on most players it won't start. Then the rest.
+     */
     private fun rank(url: String): Int = when {
-        url.contains("dailymotion", true) -> 0
-        url.contains("ok.ru", true) || url.contains("odnoklassniki", true) -> 1
-        url.contains("rumble.com", true) -> 2
+        url.contains("ok.ru", true) || url.contains("odnoklassniki", true) -> 0
+        url.contains("rumble.com", true) -> 1
+        url.contains("dailymotion", true) -> 2
         else -> 3
     }
 

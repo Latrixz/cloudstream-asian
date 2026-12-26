@@ -34,7 +34,8 @@ class MixDropTop : MixDrop() {
 }
 
 class KissasianProvider : MainAPI() {
-    override var mainUrl = "https://kissasian.ng"
+    // The site moved to ww1. in Dec 2026; old kissasian.ng addresses (saved shows, history) redirect there.
+    override var mainUrl = "https://ww1.kissasian.ng"
     override var name = "Kissasian"
     override var lang = "en"
     override val hasMainPage = true
@@ -476,7 +477,8 @@ class KissasianProvider : MainAPI() {
     private fun Element.toCard(): SearchResponse? {
         val link = selectFirst(".bsx > a, a[href]") ?: return null
         val href = link.attr("abs:href").ifBlank { return null }
-        if (!href.startsWith(mainUrl) || href.contains("/random") || href.contains("list-mode")) return null
+        val host = href.substringAfter("://").substringBefore('/')
+        if (!(host == "kissasian.ng" || host.endsWith(".kissasian.ng")) || href.contains("/random") || href.contains("list-mode")) return null
         val title = (link.attr("title").ifBlank { selectFirst("h2")?.text().orEmpty() }).trim()
         if (title.isBlank()) return null
         val poster = imageOf(selectFirst("img"))
