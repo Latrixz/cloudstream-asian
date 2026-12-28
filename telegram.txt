@@ -1,34 +1,25 @@
-🩺 Source check 2026-12-27
-✅ 59 play · 🟡 7 unverified · ⚠️ 21 no video · ❌ 7 down
+🩺 Source check 2026-12-28
+✅ 38 play · 🟡 1 unverified · ⚠️ 5 no video · ❌ 12 down
 
 Newly broken:
-⚠️ DramaDünyam Shorts: My Silent Billionaire Husband: no links found (https://dramadunyam.com/play/968753034363/1)
-⚠️ DramaDünyam العربية: ثورة على سارقة الأرواح: no links found (https://dramadunyam.com/play/989256306227/1)
-⚠️ DramaDünyam Deutsch: Mein Eishokey-Alpha: no links found (https://dramadunyam.com/play/988450004951/1)
-⚠️ DramaDünyam Español: La venganza de la reina elfa abandonada: no links found (https://dramadunyam.com/play/989657392275/1)
-⚠️ DramaDünyam Filipino: Naririnig ng Buong Pamilya ang Mga Iniisip Ko: no links found (https://dramadunyam.com/play/936724/1)
-⚠️ DramaDünyam Français: TRAHIE PAR LE ROI-DRAGON: no links found (https://dramadunyam.com/play/846848602808/1)
-⚠️ DramaDünyam हिन्दी: सब कुछ छिन गया, मैंने गाँव बसाया: no links found (https://dramadunyam.com/play/937849/1)
-⚠️ DramaDünyam Indo: Aku dan Kucingku Pilot Mecha Tertinggi: no links found (https://dramadunyam.com/play/919783767764/1)
-⚠️ DramaDünyam 日本語: 竜王への生贄：望まれぬ王女: no links found (https://dramadunyam.com/play/935888/1)
-⚠️ DramaDünyam 한국어: 치료는 끝났는데 널 떠날 수 없어: no links found (https://dramadunyam.com/play/883132828204/1)
-⚠️ DramaDünyam Melayu: Pakar Teknologi 6G yang Dikhianati Keluarga Sendiri: no links found (https://dramadunyam.com/play/936637/1)
-⚠️ DramaDünyam Português: A Barriga de Aluguel do Bilionário: no links found (https://dramadunyam.com/play/907171612261/1)
-⚠️ DramaDünyam Русский: Нежданный развод: no links found (https://dramadunyam.com/play/980871508189/1)
-⚠️ DramaDünyam ไทย: เจ็ดวันสู่รุ่งอรุณ: no links found (https://dramadunyam.com/play/937334/1)
-⚠️ DramaDünyam Tiếng Việt: Mối tình bị cấm đoán: no links found (https://dramadunyam.com/play/935866/1)
-⚠️ Movy: THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH: no links found (https://www.movy.sx/movie/1457866)
+❌ 爱瓜TV Aigua: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
+❌ AniKoto CS: IllegalStateException: home page and search returned nothing
+❌ Avple: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+❌ FrameXTV: IllegalStateException: home page and search returned nothing
+⚠️ 华视界 Haotv: 武士警察: no links found (https://www.haotv.app/index.php/vod/play/id/456691/sid/1/nid/1.html#ep=%E7%AC%AC02%E6%9C%9F%5D)
+❌ Kissasian: IllegalStateException: home page and search returned nothing
+⚠️ 直播 Live TV: Beijing Satellite TV: 1 link(s), none played. 直播 Live TV: playlist HTTP 403
+❌ Narto Drama Shorts: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+❌ 七味网 Qwfilm: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
+❌ Rivo: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
 
 Working again:
-✅ 爱瓜TV Aigua
-✅ Avple
-✅ 低端影视 Ddys
-✅ Kissasian
-✅ 321Movies CS
-✅ Narto Drama Shorts
-✅ Rivo
-✅ 西瓜短剧 XGShort
+✅ DramaDünyam Shorts
+✅ DramaDünyam العربية
+✅ DramaDünyam Filipino
+✅ DramaDünyam 한국어
+✅ 4KHDHub CS
 
-Still broken: Animenosub CS, FlixVision, 4KHDHub CS, 剧迷 Gimy, IDLIX, KickAssAnime CS, MoviesMod CS, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
+Still broken: Animenosub CS, FlixVision, KickAssAnime CS, MoviesMod CS, Movy, 唐人街 Trjvod, UHDMovies CS
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
