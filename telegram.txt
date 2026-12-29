@@ -1,25 +1,27 @@
-🩺 Source check 2026-12-28
-✅ 38 play · 🟡 1 unverified · ⚠️ 5 no video · ❌ 12 down
+🩺 Source check 2026-12-29
+✅ 64 play · 🟡 6 unverified · ⚠️ 10 no video · ❌ 14 down
 
 Newly broken:
-❌ 爱瓜TV Aigua: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
-❌ AniKoto CS: IllegalStateException: home page and search returned nothing
-❌ Avple: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-❌ FrameXTV: IllegalStateException: home page and search returned nothing
-⚠️ 华视界 Haotv: 武士警察: no links found (https://www.haotv.app/index.php/vod/play/id/456691/sid/1/nid/1.html#ep=%E7%AC%AC02%E6%9C%9F%5D)
-❌ Kissasian: IllegalStateException: home page and search returned nothing
-⚠️ 直播 Live TV: Beijing Satellite TV: 1 link(s), none played. 直播 Live TV: playlist HTTP 403
-❌ Narto Drama Shorts: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-❌ 七味网 Qwfilm: needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing
-❌ Rivo: needs the app's WebView to verify (site HTTP no answer). TimeoutCancellationException: Timed out waiting for 90000 ms
+❌ Cableav: IllegalStateException: home page and search returned nothing
+⚠️ DramaDünyam Melayu: Dijual Suami, Diselamat Musuh: no links found (https://dramadunyam.com/play/954725/1)
+⚠️ DramaDünyam Português: A Barriga de Aluguel do Bilionário: no links found (https://dramadunyam.com/play/907171612261/1)
+⚠️ DramaDünyam Русский: Нежданный развод: no links found (https://dramadunyam.com/play/980871508189/1)
+⚠️ DramaDünyam ไทย: อัลฟาทั้งสามหมดสิทธิ์รัก: no links found (https://dramadunyam.com/play/954645/1)
+⚠️ DramaDünyam Tiếng Việt: Lò Gạch Bỏ Hoang Và Cơ Nghiệp: no links found (https://dramadunyam.com/play/879549531465/1)
+⚠️ 剧迷 Gimy: 更多 More › 電視劇 · 本週人氣: no links found (https://gimyai.tw/#csmore?n=%E9%9B%BB%E8%A6%96%E5%8A%87+%C2%B7+%E6%9C%AC%E9%80%B1%
+❌ Kisskh Asia: IllegalStateException: home page and search returned nothing
+❌ MyAsianTV: IllegalStateException: home page and search returned nothing
+❌ Rivestream: IllegalStateException: home page and search returned nothing
+⚠️ VegaPlay: Cosmic Samson: no links found (https://vegaplay.im/watch/tt39139918)
+❌ 小宝影院 Xiaobao: IllegalStateException: home page and search returned nothing
 
 Working again:
-✅ DramaDünyam Shorts
-✅ DramaDünyam العربية
-✅ DramaDünyam Filipino
-✅ DramaDünyam 한국어
-✅ 4KHDHub CS
+✅ 爱瓜TV Aigua
+✅ 华视界 Haotv
+✅ 直播 Live TV
+✅ 七味网 Qwfilm
+✅ Rivo
 
-Still broken: Animenosub CS, FlixVision, KickAssAnime CS, MoviesMod CS, Movy, 唐人街 Trjvod, UHDMovies CS
+Still broken: AniKoto CS, Animenosub CS, Avple, FlixVision, FrameXTV, KickAssAnime CS, Kissasian, MoviesMod CS, Movy, Narto Drama Shorts, 唐人街 Trjvod, UHDMovies CS
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
