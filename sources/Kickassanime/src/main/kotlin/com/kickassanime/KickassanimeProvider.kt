@@ -20,7 +20,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
 
 /**
- * KickAssAnime (kaa.lt) is a Nuxt site over a JSON API on the same host:
+ * KickAssAnime (kaa.al; moved from kaa.lt in Dec 2026, whose redirect drops the query) is a Nuxt site over a JSON API on the same host:
  *  - lists:    /api/show/recent?type=all|sub|dub|chinese&page=N ("Latest Update"), /api/show/popular?page=N,
  *              /api/show/trending, /api/anime?page=N; items carry slug, title(_en), year, poster.hq
  *  - search:   POST /api/fsearch {"query","page"} → {result, maxPage}
@@ -34,7 +34,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
  * Posters: /image/poster/{hq}.webp. Uncensored / Rx titles are left out.
  */
 class KickassanimeProvider : MainAPI() {
-    override var mainUrl = "https://kaa.lt"
+    override var mainUrl = "https://kaa.al"
     override var name = "KickAssAnime CS"
     override var lang = "en"
     override val hasMainPage = true

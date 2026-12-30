@@ -1,9 +1,9 @@
 // Use an integer for version numbers
-version = 4
+version = 5
 
 cloudstream {
     iconUrl = "https://raw.githubusercontent.com/Latrixz/cloudstream-asian/code/branding/icons/Kickassanime.png"
-    description = "KickAssAnime (kaa.lt): anime with English sub and dub (one stream, switch the audio track) and Chinese donghua, 360p to 1080p, with English subtitles"
+    description = "KickAssAnime (kaa.al): anime with English sub and dub (one stream, switch the audio track) and Chinese donghua, 360p to 1080p, with English subtitles"
     authors = listOf("cloudstream-asian")
 
     /**
