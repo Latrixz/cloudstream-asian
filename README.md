@@ -117,6 +117,8 @@ If these sources are useful to you, you can support their upkeep:
 | Oploverz (Oploverz Plus) | oploverz.xin | Anime and anime films with Indonesian subtitles |
 | Animexin (AnimeXin) | animexin.dev | Chinese donghua series and films with hardsubbed English and Indonesian subtitles |
 | Shahiidanime (شاهد أنمي Shahiid Anime) | shahiid-anime.net | Anime series by season and films with Arabic subtitles or dubs |
+| Animezid (أنمي زد AnimeZid) | animezid.org | Arabic dubbed and subbed anime, cartoons and films (plays through the app's built-in browser) |
+| Nekoanime (NekoAnime) | nekoanime.mx | Spanish-subtitled anime series and films in up to 1080p |
 | Chartdrama (ChartDrama Shorts) | chartdrama.com | English short dramas (GoodShort, StarShort, DramaTV and 30+ apps) |
 | Dramatip (DramaTip Shorts) | dramatip.net | English short dramas (YourChannel, ShortWave, MyDramaWave and 70+ apps) |
 | Dramafren (DramaFren) | v2.dramafren.org | Chinese short dramas with English subtitles, plus DramaBox |

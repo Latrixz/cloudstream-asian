@@ -21,7 +21,7 @@ import java.net.URI
 import java.net.URLEncoder
 
 /**
- * 4KHDHub (4khdhub.one) is a download-link site (sister of HDHub4u):
+ * 4KHDHub (4khdhub.lol, formerly 4khdhub.one) is a download-link site (sister of HDHub4u):
  *  - lists:   / and /category/{slug}/ (paged /page/{n}/), 18 `a.movie-card` per page
  *  - search:  /?s={q} (paged /page/{n}/?s={q})
  *  - detail:  movies list files as `.download-item`; series list single episodes as
@@ -492,7 +492,7 @@ class FourKHDHubProvider : MainAPI() {
 
     companion object {
         // Domains rotate; keep them here.
-        private const val SITE_URL = "https://4khdhub.one"
+        private const val SITE_URL = "https://4khdhub.lol" // moved from 4khdhub.one (gone) in Dec 2026
         private const val HUBCLOUD_PREFIX = "hubcloud."
         private const val HUBDRIVE_PREFIX = "hubdrive."
 
