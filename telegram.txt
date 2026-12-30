@@ -1,27 +1,26 @@
-🩺 Source check 2026-12-29
-✅ 64 play · 🟡 6 unverified · ⚠️ 10 no video · ❌ 14 down
+🩺 Source check 2026-12-30
+✅ 73 play · 🟡 7 unverified · ⚠️ 9 no video · ❌ 5 down
 
 Newly broken:
-❌ Cableav: IllegalStateException: home page and search returned nothing
-⚠️ DramaDünyam Melayu: Dijual Suami, Diselamat Musuh: no links found (https://dramadunyam.com/play/954725/1)
-⚠️ DramaDünyam Português: A Barriga de Aluguel do Bilionário: no links found (https://dramadunyam.com/play/907171612261/1)
-⚠️ DramaDünyam Русский: Нежданный развод: no links found (https://dramadunyam.com/play/980871508189/1)
-⚠️ DramaDünyam ไทย: อัลฟาทั้งสามหมดสิทธิ์รัก: no links found (https://dramadunyam.com/play/954645/1)
-⚠️ DramaDünyam Tiếng Việt: Lò Gạch Bỏ Hoang Và Cơ Nghiệp: no links found (https://dramadunyam.com/play/879549531465/1)
-⚠️ 剧迷 Gimy: 更多 More › 電視劇 · 本週人氣: no links found (https://gimyai.tw/#csmore?n=%E9%9B%BB%E8%A6%96%E5%8A%87+%C2%B7+%E6%9C%AC%E9%80%B1%
-❌ Kisskh Asia: IllegalStateException: home page and search returned nothing
-❌ MyAsianTV: IllegalStateException: home page and search returned nothing
-❌ Rivestream: IllegalStateException: home page and search returned nothing
-⚠️ VegaPlay: Cosmic Samson: no links found (https://vegaplay.im/watch/tt39139918)
-❌ 小宝影院 Xiaobao: IllegalStateException: home page and search returned nothing
+⚠️ DramaDünyam Filipino: Lumuhod ang Mapagmataas Kong Manugang: no links found (https://dramadunyam.com/play/954188/1)
+⚠️ 4KHDHub CS: The Trust: 5 link(s), none played. 4KHDHub CS: video HTTP 401
+⚠️ شاهد أنمي Shahiid Anime: Dengeki Daisy مترجم: SocketTimeoutException: timeout
 
 Working again:
-✅ 爱瓜TV Aigua
-✅ 华视界 Haotv
-✅ 直播 Live TV
-✅ 七味网 Qwfilm
-✅ Rivo
+✅ AniKoto CS
+✅ Avple
+✅ Cableav
+✅ DramaDünyam Melayu
+✅ DramaDünyam Português
+✅ DramaDünyam Русский
+✅ DramaDünyam ไทย
+✅ DramaDünyam Tiếng Việt
+✅ FrameXTV
+✅ Kissasian
+✅ Kisskh Asia
+✅ MyAsianTV
+✅ Narto Drama Shorts
 
-Still broken: AniKoto CS, Animenosub CS, Avple, FlixVision, FrameXTV, KickAssAnime CS, Kissasian, MoviesMod CS, Movy, Narto Drama Shorts, 唐人街 Trjvod, UHDMovies CS
+Still broken: Animenosub CS, FlixVision, 剧迷 Gimy, KickAssAnime CS, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md

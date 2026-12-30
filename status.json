@@ -5,15 +5,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "醉胆追凶",
+  "title": "不差钱",
   "link": "ago影院 Agoys (M3U8)",
   "http": 200,
-  "seconds": 114,
+  "seconds": 5,
   "log": [
-   "31 titles listed",
-   "不差钱: 1 link(s), none played. ago影院 Agoys: playlist HTTP 404"
+   "31 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Aigua": {
   "module": "Aigua",
@@ -24,36 +23,26 @@
   "title": "疾风劲草",
   "link": "爱瓜TV Aigua (M3U8)",
   "http": 200,
-  "seconds": 118,
+  "seconds": 13,
   "log": [
    "7 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "AniKoto": {
   "module": "AniKoto",
   "site": "https://anikototv.bz",
-  "status": "down",
-  "stage": "home",
-  "detail": "IllegalStateException: home page and search returned nothing",
-  "title": null,
-  "link": null,
-  "http": null,
-  "seconds": 20,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Chiikawa",
+  "link": "AniKoto CS (M3U8)",
+  "http": 200,
+  "seconds": 4,
   "log": [
-   "site: NoRouteToHostException: No route to host",
-   "home 'Recently Updated': NoRouteToHostException: No route to host",
-   "home 'Top Airing': NoRouteToHostException: No route to host",
-   "home 'Most Viewed': NoRouteToHostException: No route to host",
-   "search: NoRouteToHostException: No route to host",
-   "failed at home: IllegalStateException: home page and search returned nothing",
-   "http: NoRouteToHostException GET https://anikototv.bz/",
-   "http: NoRouteToHostException GET https://anikototv.bz/filter?sort=recently_updated&page=1",
-   "http: NoRouteToHostException GET https://anikototv.bz/filter?status%5B%5D=currently-airing&sort=most-viewed&page=1",
-   "http: NoRouteToHostException GET https://anikototv.bz/filter?sort=most-viewed&page=1",
-   "http: NoRouteToHostException GET https://anikototv.bz/filter?keyword=love&page=1"
+   "31 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "AnimeSuge": {
   "module": "AnimeSuge",
@@ -61,14 +50,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Gumihodyeon: Yeonui Sijag",
+  "title": "Chiikawa",
   "link": "AnimeSuge CS (M3U8)",
   "http": 200,
-  "seconds": 135,
+  "seconds": 4,
   "log": [
    "29 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Animenosub": {
   "module": "Animenosub",
@@ -79,17 +68,17 @@
   "title": null,
   "link": null,
   "http": 403,
-  "seconds": 64,
+  "seconds": 1,
   "log": [
    "failed at home: IllegalStateException: home page and search returned nothing",
    "http: 403 GET https://animenosub.to/anime/?page=1&status=ongoing&order=popular ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0",
    "http: 403 GET https://animenosub.to/genres/hentai/ ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
    "http: 403 GET https://animenosub.to/genres/erotica/ ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
    "http: 403 GET https://animenosub.to/?s=love ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://animenosub.to/genres/hentai/ ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://animenosub.to/genres/erotica/ ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
+   "http: 403 GET https://animenosub.to/genres/erotica/ ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 403 GET https://animenosub.to/genres/hentai/ ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Animepahe": {
   "module": "Animepahe",
@@ -97,14 +86,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Psyren",
+  "title": "Battle Spirits [Re]: Zekkai no Kuu",
   "link": "Animepahe CS (VIDEO)",
   "http": 200,
-  "seconds": 113,
+  "seconds": 5,
   "log": [
    "31 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Animexin": {
   "module": "Animexin",
@@ -112,15 +101,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Swallowed Star Season 5",
-  "link": "AnimeXin (M3U8)",
-  "http": null,
-  "seconds": 124,
+  "title": "Shrouding the Heavens",
+  "link": "AnimeXin (VIDEO)",
+  "http": 200,
+  "seconds": 9,
   "log": [
-   "site: InterruptedIOException: timeout",
    "31 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Anizone": {
   "module": "Anizone",
@@ -128,14 +116,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Psyren",
+  "title": "Battle Spirits [Re] Zekkai no Ku",
   "link": "AniZone CS (M3U8)",
   "http": 200,
-  "seconds": 106,
+  "seconds": 4,
   "log": [
    "6 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Asiaflix": {
   "module": "Asiaflix",
@@ -143,66 +131,44 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "A Trap Called Desire",
-  "link": "Asiaflix (M3U8)",
-  "http": null,
-  "seconds": 110,
+  "title": "Park Hanhoo’s Manager",
+  "link": "Asiaflix (VIDEO)",
+  "http": 200,
+  "seconds": 6,
   "log": [
-   "site: InterruptedIOException: timeout",
    "33 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Avple": {
   "module": "Avple",
   "site": "https://avple.tv",
-  "status": "down",
-  "stage": "home",
-  "detail": "needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing",
-  "title": null,
-  "link": null,
-  "http": null,
-  "seconds": 48,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "性感淫妻的付出為了老公的事業出賣肉穴中出嫩逼插出漿水",
+  "link": "Avple (M3U8)",
+  "http": 403,
+  "seconds": 3,
   "log": [
-   "site: NoRouteToHostException: No route to host",
-   "home '麻豆傳媒': NoRouteToHostException: No route to host",
-   "home '果凍傳媒': NoRouteToHostException: No route to host",
-   "home '皇家華人': NoRouteToHostException: No route to host",
-   "search: NoRouteToHostException: No route to host",
-   "failed at home: IllegalStateException: home page and search returned nothing",
-   "http: NoRouteToHostException GET https://avple.tv/",
-   "http: NoRouteToHostException GET https://avple.tv/tags/121/1/date",
-   "http: NoRouteToHostException GET https://avple.tv/tags/123/1/date",
-   "http: NoRouteToHostException GET https://avple.tv/tags/124/1/date",
-   "http: NoRouteToHostException GET https://avple.tv/search?key=%E7%88%B1"
+   "24 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Cableav": {
   "module": "Cableav",
   "site": "https://cableav.video",
-  "status": "down",
-  "stage": "home",
-  "detail": "IllegalStateException: home page and search returned nothing",
-  "title": null,
-  "link": null,
-  "http": null,
-  "seconds": 43,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "糖心Vlog高颜值UP主 白婉婉 剧情演绎 喜欢你的那些年之离别前的性爱 无套深插白虎蜜穴内射灌精",
+  "link": "CableAV (M3U8)",
+  "http": 200,
+  "seconds": 3,
   "log": [
-   "site: NoRouteToHostException: No route to host",
-   "home '国内片商': NoRouteToHostException: No route to host",
-   "home 'AV大全': NoRouteToHostException: No route to host",
-   "home '中文字幕': NoRouteToHostException: No route to host",
-   "search: ErrorLoadingException: CableAV didn't answer",
-   "failed at home: IllegalStateException: home page and search returned nothing",
-   "http: NoRouteToHostException GET https://cableav.video/t/%E5%9B%BD%E5%86%85%E7%89%87%E5%95%86",
-   "http: NoRouteToHostException GET https://cableav.video/t/AV%E5%A4%A7%E5%85%A8",
-   "http: NoRouteToHostException GET https://cableav.video/t/AV%E5%A4%A7%E5%85%A8/%E4%B8%AD%E6%96%87%E5%AD%97%E5%B9%95",
-   "http: NoRouteToHostException GET https://cableav.video/search?q=%E7%88%B1&page=1",
-   "http: NoRouteToHostException GET https://cableav.video/search?q=%E7%88%B1&page=2",
-   "http: NoRouteToHostException GET https://cableav.video/search?q=%E7%88%B1&page=3"
+   "36 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Cdrama": {
   "module": "Cdrama",
@@ -213,11 +179,11 @@
   "title": "شمس وسط المطر",
   "link": "سي دراما CDrama (VIDEO)",
   "http": 200,
-  "seconds": 133,
+  "seconds": 17,
   "log": [
    "7 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Chartdrama": {
   "module": "Chartdrama",
@@ -228,11 +194,11 @@
   "title": "My Secret Billionaire Mom",
   "link": "ChartDrama Shorts (VIDEO)",
   "http": 200,
-  "seconds": 73,
+  "seconds": 1,
   "log": [
    "23 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Cilixiong": {
   "module": "Cilixiong",
@@ -243,11 +209,11 @@
   "title": "克里夫·布斯的惊险再冒险",
   "link": "磁力熊 Cilixiong: magnet/torrent (not test-played)",
   "http": 200,
-  "seconds": 82,
+  "seconds": 2,
   "log": [
    "17 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Cinejoy": {
   "module": "Cinejoy",
@@ -257,13 +223,12 @@
   "detail": "",
   "title": "Avengers: Doomsday",
   "link": "Cinejoy CS (M3U8)",
-  "http": null,
-  "seconds": 115,
+  "http": 200,
+  "seconds": 17,
   "log": [
-   "site: ConnectException: Failed to connect to cinejoy.pk/202.169.44.80:443",
    "21 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Crackle": {
   "module": "Crackle",
@@ -271,15 +236,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Harry Potter",
+  "title": "The Hunger Games: Sunrise on the Reaping",
   "link": "Crackle (M3U8)",
-  "http": null,
-  "seconds": 139,
+  "http": 200,
+  "seconds": 8,
   "log": [
-   "site: InterruptedIOException: timeout",
-   "18 titles listed"
+   "19 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Csxyy": {
   "module": "Csxyy",
@@ -290,11 +254,11 @@
   "title": "仙逆",
   "link": "CN影院 Csxyy (M3U8)",
   "http": 200,
-  "seconds": 125,
+  "seconds": 5,
   "log": [
    "12 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Darkvod": {
   "module": "Darkvod",
@@ -305,11 +269,11 @@
   "title": "欢迎来龙餐馆",
   "link": "黑夜影院 Darkvod (M3U8)",
   "http": 200,
-  "seconds": 120,
+  "seconds": 7,
   "log": [
    "7 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Ddys": {
   "module": "Ddys",
@@ -320,11 +284,11 @@
   "title": "暖暖内含光",
   "link": "低端影视 ddys (M3U8)",
   "http": 200,
-  "seconds": 108,
+  "seconds": 6,
   "log": [
    "25 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Dm233": {
   "module": "Dm233",
@@ -332,15 +296,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "PSYREN 决战游戏",
+  "title": "逆天至尊",
   "link": "233动漫 Dm233 (M3U8)",
-  "http": null,
-  "seconds": 111,
+  "http": 200,
+  "seconds": 6,
   "log": [
-   "site: InterruptedIOException: timeout",
-   "22 titles listed"
+   "19 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Donghuaar": {
   "module": "Donghuaar",
@@ -350,13 +313,12 @@
   "detail": "",
   "title": "مسير السيف في الثلج (Sword Snow Stride)",
   "link": "عالم الدونغهوا Donghua Realm (VIDEO)",
-  "http": null,
-  "seconds": 92,
+  "http": 200,
+  "seconds": 6,
   "log": [
-   "site: InterruptedIOException: timeout",
    "40 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Donghuarabic": {
   "module": "Donghuarabic",
@@ -364,15 +326,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "فوق الجميع (above myriads)",
+  "title": "داو الخالد العجيب (Dao of the Bizarre Immortal)",
   "link": "دونغهوا عربي Donghuarabic (VIDEO)",
   "http": 200,
-  "seconds": 75,
+  "seconds": 5,
   "log": [
-   "25 titles listed",
-   "داو الخالد العجيب (Dao of the Bizarre Immortal): no links found (https://www.donghuarabic.com/854eeed4-b16d-406b-ab68-5f649c148cfa)"
+   "25 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Donghuastream": {
   "module": "Donghuastream",
@@ -383,13 +344,13 @@
   "title": "Tales of herding gods",
   "link": "Donghuastream CS (M3U8)",
   "http": 200,
-  "seconds": 112,
+  "seconds": 5,
   "log": [
    "21 titles listed",
    "Renegade Immortal: no links found (https://donghuastream.org/renegade-immortal-episode-1-multiple-subtitles/)",
    "Absolute Resonance: ErrorLoadingException: No episodes available yet"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramaExpress": {
   "module": "DramaExpress",
@@ -397,14 +358,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "My Billionaire Parents Had My Back",
+  "title": "Bloom Against the Odds",
   "link": "DramaExpress Shorts (VIDEO)",
   "http": 200,
-  "seconds": 77,
+  "seconds": 3,
   "log": [
-   "24 titles listed"
+   "19 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Dramadunyam": {
   "module": "Dramadunyam",
@@ -415,11 +376,11 @@
   "title": "The Awakening Dragon of Legend",
   "link": "DramaDünyam Shorts (M3U8)",
   "http": 200,
-  "seconds": 84,
+  "seconds": 8,
   "log": [
-   "50 titles listed"
+   "48 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamAr": {
   "module": "DramadunyamAr",
@@ -430,11 +391,11 @@
   "title": "المدبلج-العودة الباهرة للقاء حب الطفولة",
   "link": "DramaDünyam العربية (M3U8)",
   "http": 200,
-  "seconds": 93,
+  "seconds": 4,
   "log": [
    "50 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamDe": {
   "module": "DramadunyamDe",
@@ -445,11 +406,11 @@
   "title": "Blitzheirat direkt zum Glücklichsein",
   "link": "DramaDünyam Deutsch (M3U8)",
   "http": 200,
-  "seconds": 91,
+  "seconds": 5,
   "log": [
    "50 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamEs": {
   "module": "DramadunyamEs",
@@ -460,26 +421,36 @@
   "title": "Hablar con animales, casarse con el rey​",
   "link": "DramaDünyam Español (VIDEO)",
   "http": 200,
-  "seconds": 92,
+  "seconds": 7,
   "log": [
    "50 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamFil": {
   "module": "DramadunyamFil",
   "site": "https://dramadunyam.com",
-  "status": "playable",
-  "stage": "done",
-  "detail": "",
-  "title": "Lumuhod ang Mapagmataas Kong Manugang",
-  "link": "DramaDünyam Filipino (VIDEO)",
+  "status": "up",
+  "stage": "play",
+  "detail": "Lumuhod ang Mapagmataas Kong Manugang: no links found (https://dramadunyam.com/play/954188/1)",
+  "title": null,
+  "link": null,
   "http": 200,
-  "seconds": 92,
+  "seconds": 6,
   "log": [
-   "50 titles listed"
+   "50 titles listed",
+   "Ibinenta sa mga Lobo, Ngunit Siya ang Naging Batas: no links found (https://dramadunyam.com/play/961519/1)",
+   "Pagpapakasal sa Hari ng mga Soro: no links found (https://dramadunyam.com/play/961066/1)",
+   "Hamak na Asawa, Sinamba Bilang Diyos: no links found (https://dramadunyam.com/play/961064/1)",
+   "Lumuhod ang Mapagmataas Kong Manugang: no links found (https://dramadunyam.com/play/954188/1)",
+   "http: 404 GET https://dramadunyam.com/api/series/1?lang=fil ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 200 GET https://dramadunyam.com/api/series/961064?lang=fil ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 200 GET https://dramadunyam.com/api/series/954188?lang=fil ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 403 GET https://dramadunyam.com/play/954188/1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 404 GET https://dramadunyam.com/api/series/1?lang=fil ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 200 GET https://dramadunyam.com/api/series/954188?lang=fil ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamFr": {
   "module": "DramadunyamFr",
@@ -490,11 +461,11 @@
   "title": "HOLLYWOOD SOUS CONTRAT",
   "link": "DramaDünyam Français (VIDEO)",
   "http": 200,
-  "seconds": 96,
+  "seconds": 6,
   "log": [
    "50 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamHi": {
   "module": "DramadunyamHi",
@@ -505,11 +476,11 @@
   "title": "आख़िरी सिक्के की कॉल",
   "link": "DramaDünyam हिन्दी (VIDEO)",
   "http": 200,
-  "seconds": 87,
+  "seconds": 7,
   "log": [
    "50 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamId": {
   "module": "DramadunyamId",
@@ -520,11 +491,11 @@
   "title": "Dari Putri Ningrat Menjadi Ratu Roti",
   "link": "DramaDünyam Indo (VIDEO)",
   "http": 200,
-  "seconds": 87,
+  "seconds": 6,
   "log": [
-   "50 titles listed"
+   "48 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamJa": {
   "module": "DramadunyamJa",
@@ -535,11 +506,11 @@
   "title": "偽りの盲目～不倫妻を結婚式で暴く～",
   "link": "DramaDünyam 日本語 (VIDEO)",
   "http": 200,
-  "seconds": 69,
+  "seconds": 5,
   "log": [
-   "50 titles listed"
+   "49 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamKo": {
   "module": "DramadunyamKo",
@@ -550,136 +521,86 @@
   "title": "전화 한 통에 재벌 아빠가 생겼다",
   "link": "DramaDünyam 한국어 (M3U8)",
   "http": 200,
-  "seconds": 81,
+  "seconds": 14,
   "log": [
-   "50 titles listed"
+   "28 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamMs": {
   "module": "DramadunyamMs",
   "site": "https://dramadunyam.com",
-  "status": "up",
-  "stage": "play",
-  "detail": "Dijual Suami, Diselamat Musuh: no links found (https://dramadunyam.com/play/954725/1)",
-  "title": null,
-  "link": null,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Majlis Kahwin Berdarah, Ayah Tampil",
+  "link": "DramaDünyam Melayu (VIDEO)",
   "http": 200,
-  "seconds": 70,
+  "seconds": 5,
   "log": [
-   "50 titles listed",
-   "Majlis Kahwin Berdarah, Ayah Tampil: no links found (https://dramadunyam.com/play/962584545830/1)",
-   "Kutukan Subur, Isteri Dibuang: no links found (https://dramadunyam.com/play/923564934509/1)",
-   "Bangun 300 Tahun, Peliharaan Menakluk: no links found (https://dramadunyam.com/play/829951894314/1)",
-   "Dijual Suami, Diselamat Musuh: no links found (https://dramadunyam.com/play/954725/1)",
-   "http: 404 GET https://dramadunyam.com/api/series/1?lang=ms ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/829951894314?lang=ms ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/954725?lang=ms ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://dramadunyam.com/play/954725/1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 404 GET https://dramadunyam.com/api/series/1?lang=ms ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/954725?lang=ms ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
+   "50 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamPt": {
   "module": "DramadunyamPt",
   "site": "https://dramadunyam.com",
-  "status": "up",
-  "stage": "play",
-  "detail": "A Barriga de Aluguel do Bilionário: no links found (https://dramadunyam.com/play/907171612261/1)",
-  "title": null,
-  "link": null,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Ele Me Negou, e Eu Virei o Jogo",
+  "link": "DramaDünyam Português (VIDEO)",
   "http": 200,
-  "seconds": 71,
+  "seconds": 6,
   "log": [
-   "50 titles listed",
-   "Ele Me Negou, e Eu Virei o Jogo: no links found (https://dramadunyam.com/play/920125448940/1)",
-   "Ele Me Trocou pela Falsa Herdeira: no links found (https://dramadunyam.com/play/916649353367/1)",
-   "O Inimigo que Me Assumiu: no links found (https://dramadunyam.com/play/909237239598/1)",
-   "A Barriga de Aluguel do Bilionário: no links found (https://dramadunyam.com/play/907171612261/1)",
-   "http: 404 GET https://dramadunyam.com/api/series/1?lang=pt ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/909237239598?lang=pt ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/907171612261?lang=pt ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://dramadunyam.com/play/907171612261/1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 404 GET https://dramadunyam.com/api/series/1?lang=pt ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/907171612261?lang=pt ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
+   "44 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamRu": {
   "module": "DramadunyamRu",
   "site": "https://dramadunyam.com",
-  "status": "up",
-  "stage": "play",
-  "detail": "Нежданный развод: no links found (https://dramadunyam.com/play/980871508189/1)",
-  "title": null,
-  "link": null,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Интриги наложницы",
+  "link": "DramaDünyam Русский (M3U8)",
   "http": 200,
-  "seconds": 68,
+  "seconds": 9,
   "log": [
-   "50 titles listed",
-   "Интриги наложницы: no links found (https://dramadunyam.com/play/989307842748/1)",
-   "мести к настоящей любви: no links found (https://dramadunyam.com/play/987479846723/1)",
-   "ИЗБАЛОВАНА МОИМ ПАПИКОМ-МИЛЛИАРДЕРОМ: no links found (https://dramadunyam.com/play/981319968914/1)",
-   "Нежданный развод: no links found (https://dramadunyam.com/play/980871508189/1)",
-   "http: 404 GET https://dramadunyam.com/api/series/1?lang=ru ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/981319968914?lang=ru ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/980871508189?lang=ru ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://dramadunyam.com/play/980871508189/1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 404 GET https://dramadunyam.com/api/series/1?lang=ru ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/980871508189?lang=ru ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
+   "50 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamTh": {
   "module": "DramadunyamTh",
   "site": "https://dramadunyam.com",
-  "status": "up",
-  "stage": "play",
-  "detail": "อัลฟาทั้งสามหมดสิทธิ์รัก: no links found (https://dramadunyam.com/play/954645/1)",
-  "title": null,
-  "link": null,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "หลานยังไม่เกิด ใครกระซิบให้ฉันตาย",
+  "link": "DramaDünyam ไทย (VIDEO)",
   "http": 200,
-  "seconds": 89,
+  "seconds": 5,
   "log": [
-   "50 titles listed",
-   "หลานยังไม่เกิด ใครกระซิบให้ฉันตาย: no links found (https://dramadunyam.com/play/869742097168/1)",
-   "หลังโป๊ะแตกเรื่องแกล้งท้อง ก็ถูกเจ้าพ่อมาเฟียตามใจสุด ๆ: no links found (https://dramadunyam.com/play/863892685256/1)",
-   "ป่วนโลกพิศวง [ภาค 4]: no links found (https://dramadunyam.com/play/954648/1)",
-   "อัลฟาทั้งสามหมดสิทธิ์รัก: no links found (https://dramadunyam.com/play/954645/1)",
-   "http: 404 GET https://dramadunyam.com/api/series/1?lang=th ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/954648?lang=th ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/954645?lang=th ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://dramadunyam.com/play/954645/1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 404 GET https://dramadunyam.com/api/series/1?lang=th ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/954645?lang=th ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
+   "49 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "DramadunyamVi": {
   "module": "DramadunyamVi",
   "site": "https://dramadunyam.com",
-  "status": "up",
-  "stage": "play",
-  "detail": "Lò Gạch Bỏ Hoang Và Cơ Nghiệp: no links found (https://dramadunyam.com/play/879549531465/1)",
-  "title": null,
-  "link": null,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Siêu Binh Về Cảng & Kiếp Hồng Nhan",
+  "link": "DramaDünyam Tiếng Việt (VIDEO)",
   "http": 200,
-  "seconds": 46,
+  "seconds": 5,
   "log": [
-   "50 titles listed",
-   "Siêu Binh Về Cảng & Kiếp Hồng Nhan: no links found (https://dramadunyam.com/play/986861887827/1)",
-   "Giấc Ngủ 300 Năm: Thú Cưng Hóa Chủ: no links found (https://dramadunyam.com/play/812002597353/1)",
-   "Tái hôn với cha chồng: no links found (https://dramadunyam.com/play/949833470625/1)",
-   "Lò Gạch Bỏ Hoang Và Cơ Nghiệp: no links found (https://dramadunyam.com/play/879549531465/1)",
-   "http: 404 GET https://dramadunyam.com/api/series/1?lang=vi ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/949833470625?lang=vi ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/879549531465?lang=vi ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://dramadunyam.com/play/879549531465/1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 404 GET https://dramadunyam.com/api/series/1?lang=vi ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://dramadunyam.com/api/series/879549531465?lang=vi ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
+   "50 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Dramafren": {
   "module": "Dramafren",
@@ -690,11 +611,11 @@
   "title": "Lime Meets Soda",
   "link": "DramaFren (VIDEO)",
   "http": 200,
-  "seconds": 90,
+  "seconds": 6,
   "log": [
    "41 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Dramanice": {
   "module": "Dramanice",
@@ -702,14 +623,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "The Inverse Cocoon (2024) Episode 1-20 Full Drama",
-  "link": "MixDrop (VIDEO)",
+  "title": "Park Hanhoo’s Manager (2026) Episode 2",
+  "link": "Vidmoly (M3U8)",
   "http": 200,
-  "seconds": 100,
+  "seconds": 7,
   "log": [
    "13 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Dramatip": {
   "module": "Dramatip",
@@ -720,11 +641,12 @@
   "title": "The Mute Don's Chatty Wife",
   "link": "DramaTip Shorts (M3U8)",
   "http": 403,
-  "seconds": 78,
+  "seconds": 5,
   "log": [
-   "23 titles listed"
+   "20 titles listed",
+   "The Villain's One and Only: no links found (https://dramatip.net/series/the-villains-one-and-only/episode-1#b=the-villain-s-one-and-only&s=1)"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Duboku": {
   "module": "Duboku",
@@ -735,76 +657,76 @@
   "title": "心诉",
   "link": "独播库 Duboku (M3U8)",
   "http": 200,
-  "seconds": 86,
+  "seconds": 2,
   "log": [
    "49 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Flixvision": {
   "module": "Flixvision",
   "site": "https://flixvision.st",
   "status": "up",
   "stage": "play",
-  "detail": "Avengers: Doomsday: ErrorLoadingException: FlixVision asked for a browser check; try again later",
+  "detail": "Harry Potter: ErrorLoadingException: FlixVision asked for a browser check; try again later",
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 70,
+  "seconds": 3,
   "log": [
    "25 titles listed",
-   "Harry Potter: ErrorLoadingException: FlixVision asked for a browser check; try again later",
    "The Hunger Games..: ErrorLoadingException: FlixVision asked for a browser check; try again later",
-   "Digger: ErrorLoadingException: FlixVision asked for a browser check; try again later",
    "Avengers: Doomsday: ErrorLoadingException: FlixVision asked for a browser check; try again later",
-   "http: 200 GET https://flixvision.st/watch/movie-the-hunger-games-sunrise-on-the-reaping-3bu2v3gk ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chro",
-   "http: 200 GET https://flixvision.st/api/go?t=movie&slug=movie-the-hunger-games-sunrise-on-the-reaping-3bu2v3gk&x=0&st=0 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (",
+   "Digger: ErrorLoadingException: FlixVision asked for a browser check; try again later",
+   "Harry Potter: ErrorLoadingException: FlixVision asked for a browser check; try again later",
+   "http: 200 GET https://flixvision.st/watch/movie-avengers-doomsday-3gky6voq ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+   "http: 200 GET https://flixvision.st/api/go?t=movie&slug=movie-avengers-doomsday-3gky6voq&x=0&st=0 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chr",
    "http: 200 GET https://flixvision.st/watch/movie-digger-2v3khqmh ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36]",
    "http: 200 GET https://flixvision.st/api/go?t=movie&slug=movie-digger-2v3khqmh&x=0&st=0 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 S",
-   "http: 200 GET https://flixvision.st/watch/movie-avengers-doomsday-3gky6voq ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
-   "http: 200 GET https://flixvision.st/api/go?t=movie&slug=movie-avengers-doomsday-3gky6voq&x=0&st=0 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chr"
+   "http: 200 GET https://flixvision.st/watch/tv-harry-potter-3vqvmyii ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36]",
+   "http: 200 GET https://flixvision.st/api/go?t=tv&slug=tv-harry-potter-3vqvmyii&x=0&st=0&s=1&e=1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "FourKHDHub": {
   "module": "FourKHDHub",
   "site": "https://4khdhub.one",
-  "status": "playable",
-  "stage": "done",
-  "detail": "",
-  "title": "Dark",
-  "link": "4KHDHub CS (VIDEO)",
+  "status": "up",
+  "stage": "play",
+  "detail": "The Trust: 5 link(s), none played. 4KHDHub CS: video HTTP 401",
+  "title": null,
+  "link": null,
   "http": 200,
-  "seconds": 100,
+  "seconds": 4,
   "log": [
-   "19 titles listed"
+   "19 titles listed",
+   "Dark: 2 link(s), none played. 4KHDHub CS: video HTTP 404",
+   "Spider-Man Brand New Day - Extended Cut: 11 link(s), none played. 4KHDHub CS: UnknownHostException: lob.the-fat-guy.mom",
+   "The Are Murders: 4 link(s), none played. 4KHDHub CS: video HTTP 401",
+   "The Trust: 5 link(s), none played. 4KHDHub CS: video HTTP 401",
+   "http: 200 GET https://gamerxyt.com/hubcloud.php?host=hubcloud&id=d4zddgv4ztxcgvd&token=SnpQdit3Y0VESTFyQ2ZaZkdLT3pIcVNaNWlUR1c5SkNuQys0S09qN0grUT0= ua=[Mozilla/5.0 (Windows NT 10.0; Win6",
+   "http: 401 GET https://8f420fedc42571cf76f3c39ca4491a29.r2.cloudflarestorage.com/hub/1002d5b51a640f3e80e78882df5dce1c?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=843b1a6a8513dd43a5e",
+   "http: 401 GET https://8f420fedc42571cf76f3c39ca4491a29.r2.cloudflarestorage.com/hub/2af9060f72cd1b9e2d8874e5bab38921?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=843b1a6a8513dd43a5e",
+   "http: 401 GET https://8f420fedc42571cf76f3c39ca4491a29.r2.cloudflarestorage.com/hub/0ad59e3bd59388c82caabe3f2bc4b7c3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=843b1a6a8513dd43a5e",
+   "http: 401 GET https://8f420fedc42571cf76f3c39ca4491a29.r2.cloudflarestorage.com/hub/21d72aa2a64b17a630b5eae58e532332?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=843b1a6a8513dd43a5e",
+   "http: 401 GET https://8f420fedc42571cf76f3c39ca4491a29.r2.cloudflarestorage.com/hub/630c92ffd2da445b5af920b70bbd4604?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=843b1a6a8513dd43a5e"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Framextv": {
   "module": "Framextv",
   "site": "https://framextv.cc",
-  "status": "down",
-  "stage": "home",
-  "detail": "IllegalStateException: home page and search returned nothing",
-  "title": null,
-  "link": null,
-  "http": null,
-  "seconds": 46,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Avengers: Doomsday",
+  "link": "frameXTV (M3U8)",
+  "http": 200,
+  "seconds": 7,
   "log": [
-   "site: ConnectException: Failed to connect to framextv.cc/202.169.44.80:443",
-   "home 'Trending Movies': ConnectException: Failed to connect to api.framextv.cc/202.169.44.80:443",
-   "home 'Popular Movies': ConnectException: Failed to connect to api.framextv.cc/202.169.44.80:443",
-   "home 'In Theaters / Now Playing': ConnectException: Failed to connect to api.framextv.cc/202.169.44.80:443",
-   "search: ConnectException: Failed to connect to api.framextv.cc/202.169.44.80:443",
-   "failed at home: IllegalStateException: home page and search returned nothing",
-   "http: ConnectException GET https://framextv.cc/",
-   "http: ConnectException GET https://api.framextv.cc/api/discover?type=movie&category=trending&page=1",
-   "http: ConnectException GET https://api.framextv.cc/api/discover?type=movie&category=popular&page=1",
-   "http: ConnectException GET https://api.framextv.cc/api/discover?type=movie&category=now_playing&page=1",
-   "http: ConnectException GET https://api.framextv.cc/api/search?q=love&page=1&per_page=24"
+   "21 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Gimy": {
   "module": "Gimy",
@@ -815,7 +737,7 @@
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 63,
+  "seconds": 2,
   "log": [
    "1 titles listed",
    "更多 More › 電視劇 · 本週人氣: no links found (https://gimyai.tw/#csmore?n=%E9%9B%BB%E8%A6%96%E5%8A%87+%C2%B7+%E6%9C%AC%E9%80%B1%E4%BA%BA%E6%B0%A3&d=2%7Chits_week&h=fa)",
@@ -823,7 +745,7 @@
    "http: 200 GET https://gimyai.tw/explore/2--hits_week---------.html ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36]",
    "http: 200 GET https://gimyai.tw/explore/2--hits_week------2---.html ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36]"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Gqc": {
   "module": "Gqc",
@@ -834,7 +756,7 @@
   "title": null,
   "link": null,
   "http": 403,
-  "seconds": 124,
+  "seconds": 91,
   "log": [
    "home '影院热映': TimeoutCancellationException: Timed out waiting for 90000 ms",
    "home '最新电影': TimeoutCancellationException: Timed out waiting for 90000 ms",
@@ -846,7 +768,7 @@
    "http: IOException GET https://gqc7.top/vodshow/dianying--time------1---.html",
    "http: IOException GET https://gqc7.top/vodshow/dianying--hits_week------1---.html"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Haotv": {
   "module": "Haotv",
@@ -856,13 +778,12 @@
   "detail": "",
   "title": "灵魂重生番外",
   "link": "华视界 Haotv (M3U8)",
-  "http": null,
-  "seconds": 100,
+  "http": 200,
+  "seconds": 7,
   "log": [
-   "site: StreamResetException: stream was reset: REFUSED_STREAM",
    "12 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Huarw": {
   "module": "Huarw",
@@ -873,11 +794,11 @@
   "title": "仙逆",
   "link": "华人影院 Huarw (M3U8)",
   "http": 200,
-  "seconds": 110,
+  "seconds": 4,
   "log": [
    "12 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Huavod": {
   "module": "Huavod",
@@ -888,36 +809,36 @@
   "title": "给阿嬷的情书",
   "link": "华视影院 Huavod (M3U8)",
   "http": 200,
-  "seconds": 109,
+  "seconds": 15,
   "log": [
    "41 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Idlix": {
   "module": "Idlix",
   "site": "https://z4.idlixku.com",
   "status": "unverified",
   "stage": "play",
-  "detail": "needs the app's WebView to verify (site HTTP 200). Ebenezer: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
+  "detail": "needs the app's WebView to verify (site HTTP 200). The Hunger Games: Sunrise on the Reaping: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 92,
+  "seconds": 3,
   "log": [
    "30 titles listed",
+   "The Rope Curse 4: Kuntilanak: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
+   "Focker In-Law: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
+   "The Assassin(s): loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
    "The Hunger Games: Sunrise on the Reaping: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
-   "Digger: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
-   "The Trust: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
-   "Ebenezer: loadLinks: NotImplementedError: An operation is not implemented: Not yet implemented",
-   "http: 200 GET https://z4.idlixku.com/api/movies/digger-2026 ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36]",
-   "http: 200 GET https://z4.idlixku.com/api/movies/digger-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537",
-   "http: 200 GET https://z4.idlixku.com/api/movies/the-trust-2026 ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36]",
-   "http: 200 GET https://z4.idlixku.com/api/movies/the-trust-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/",
-   "http: 200 GET https://z4.idlixku.com/api/movies/ebenezer-2026 ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36]",
-   "http: 200 GET https://z4.idlixku.com/api/movies/ebenezer-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/5"
+   "http: 200 GET https://z4.idlixku.com/api/movies/focker-in-law-2026 ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.",
+   "http: 200 GET https://z4.idlixku.com/api/movies/focker-in-law-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Saf",
+   "http: 200 GET https://z4.idlixku.com/api/movies/the-assassins-2026 ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.",
+   "http: 200 GET https://z4.idlixku.com/api/movies/the-assassins-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Saf",
+   "http: 200 GET https://z4.idlixku.com/api/movies/the-hunger-games-sunrise-on-the-reaping-2026 ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/13",
+   "http: 200 GET https://z4.idlixku.com/api/movies/the-hunger-games-sunrise-on-the-reaping-2026/related ua=[Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) C"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Ikanbot": {
   "module": "Ikanbot",
@@ -928,11 +849,11 @@
   "title": "以他人之名",
   "link": "爱看机器人 ikanbot (M3U8)",
   "http": 200,
-  "seconds": 86,
+  "seconds": 4,
   "log": [
    "25 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Kankanya": {
   "module": "Kankanya",
@@ -940,89 +861,69 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "尚公主",
-  "link": "看看鸭 Kankanya (M3U8)",
+  "title": "美顺与长生",
+  "link": "看看鸭 Kankanya (VIDEO)",
   "http": 200,
-  "seconds": 94,
+  "seconds": 9,
   "log": [
    "16 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Kickassanime": {
   "module": "Kickassanime",
   "site": "https://kaa.lt",
-  "status": "down",
-  "stage": "home",
-  "detail": "IllegalStateException: home page and search returned nothing",
+  "status": "up",
+  "stage": "play",
+  "detail": "Dragon Ball Super: Beerus: SocketTimeoutException: timeout",
   "title": null,
   "link": null,
-  "http": null,
-  "seconds": 46,
+  "http": 200,
+  "seconds": 971,
   "log": [
-   "site: NoRouteToHostException: No route to host",
-   "home 'Latest Update': NoRouteToHostException: No route to host",
-   "home 'Trending': NoRouteToHostException: No route to host",
-   "home 'Popular Shows': NoRouteToHostException: No route to host",
-   "search: NoRouteToHostException: No route to host",
-   "failed at home: IllegalStateException: home page and search returned nothing",
-   "http: NoRouteToHostException GET https://kaa.lt/",
-   "http: NoRouteToHostException GET https://kaa.lt/api/show/recent?type=all&page=1",
-   "http: NoRouteToHostException GET https://kaa.lt/api/show/trending?page=1",
-   "http: NoRouteToHostException GET https://kaa.lt/api/show/popular?page=1",
-   "http: NoRouteToHostException POST https://kaa.lt/api/fsearch"
+   "35 titles listed",
+   "Magical Girl Raising Project: Restart: ErrorLoadingException: No episodes yet",
+   "Battle Spirits [Re] Zekkai no Ku: ErrorLoadingException: No episodes yet",
+   "Psyren: ErrorLoadingException: No episodes yet",
+   "Dragon Ball Super: Beerus: SocketTimeoutException: timeout",
+   "http: 200 GET https://kaa.lt/api/show/mahou-shoujo-ikusei-keikaku-restart-1748/episodes?lang=ja-JP&page=1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Ge",
+   "http: 200 GET https://kaa.lt/api/show/battle-spirits-re-zekkai-no-kuu-31c4 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/53",
+   "http: 200 GET https://kaa.lt/api/show/battle-spirits-re-zekkai-no-kuu-31c4/episodes?lang=ja-JP&page=1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
+   "http: 200 GET https://kaa.lt/api/show/psyren-e0d3 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 200 GET https://kaa.lt/api/show/psyren-e0d3/episodes?lang=ja-JP&page=1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/",
+   "http: SocketTimeoutException GET https://kaa.lt/api/show/dragon-ball-super-beerus-13f6"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Kissasian": {
   "module": "Kissasian",
   "site": "https://ww1.kissasian.ng",
-  "status": "down",
-  "stage": "home",
-  "detail": "IllegalStateException: home page and search returned nothing",
-  "title": null,
-  "link": null,
-  "http": null,
-  "seconds": 45,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Park Hanhoo’s Manager Episode 2",
+  "link": "StreamTape (VIDEO)",
+  "http": 200,
+  "seconds": 8,
   "log": [
-   "site: NoRouteToHostException: No route to host",
-   "home 'Latest Episodes': NoRouteToHostException: No route to host",
-   "home 'Hot Series Update': NoRouteToHostException: No route to host",
-   "home 'Recently Updated Dramas': NoRouteToHostException: No route to host",
-   "search: NoRouteToHostException: No route to host",
-   "failed at home: IllegalStateException: home page and search returned nothing",
-   "http: NoRouteToHostException GET https://ww1.kissasian.ng/",
-   "http: NoRouteToHostException GET https://ww1.kissasian.ng/",
-   "http: NoRouteToHostException GET https://ww1.kissasian.ng/",
-   "http: NoRouteToHostException GET https://ww1.kissasian.ng/series/?order=update&page=1",
-   "http: NoRouteToHostException GET https://ww1.kissasian.ng/?s=love"
+   "26 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Kisskh": {
   "module": "Kisskh",
   "site": "https://kisskh.co",
-  "status": "down",
-  "stage": "home",
-  "detail": "IllegalStateException: home page and search returned nothing",
-  "title": null,
-  "link": null,
-  "http": null,
-  "seconds": 43,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "Park Hanhoo's Manager (2026)",
+  "link": "Kisskh Asia (M3U8)",
+  "http": 200,
+  "seconds": 3,
   "log": [
-   "site: NoRouteToHostException: No route to host",
-   "home 'Latest Updates': NoRouteToHostException: No route to host",
-   "home 'Popular': NoRouteToHostException: No route to host",
-   "home 'Korean Dramas': NoRouteToHostException: No route to host",
-   "search: NoRouteToHostException: No route to host",
-   "failed at home: IllegalStateException: home page and search returned nothing",
-   "http: NoRouteToHostException GET https://kisskh.co/",
-   "http: NoRouteToHostException GET https://kisskh.co/api/DramaList/List?page=1&type=0&sub=0&country=0&status=0&order=2&pageSize=40",
-   "http: NoRouteToHostException GET https://kisskh.co/api/DramaList/List?page=1&type=0&sub=0&country=0&status=0&order=1&pageSize=40",
-   "http: NoRouteToHostException GET https://kisskh.co/api/DramaList/List?page=1&type=1&sub=0&country=2&status=0&order=2&pageSize=40",
-   "http: NoRouteToHostException GET https://kisskh.co/api/DramaList/Search?q=love&type=0"
+   "41 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Kkys": {
   "module": "Kkys",
@@ -1033,11 +934,11 @@
   "title": "以他人之名",
   "link": "可可影视 Kkys (M3U8)",
   "http": 200,
-  "seconds": 87,
+  "seconds": 4,
   "log": [
    "9 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Kokotv": {
   "module": "Kokotv",
@@ -1045,14 +946,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Like Mother Like Daughter – 愛．回家之三代同糖",
+  "title": "Mission Possesable – 警是個大佬",
   "link": "KokoTV (M3U8)",
   "http": 200,
-  "seconds": 105,
+  "seconds": 10,
   "log": [
    "10 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Kpkuang": {
   "module": "Kpkuang",
@@ -1060,15 +961,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "我会永远保护你",
+  "title": "妓疗师",
   "link": "看片狂人 Kpkuang (M3U8)",
   "http": 200,
-  "seconds": 153,
+  "seconds": 4,
   "log": [
-   "24 titles listed",
-   "大王别慌张2: ErrorLoadingException: 找不到影片标题"
+   "24 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Kubb": {
   "module": "Kubb",
@@ -1079,11 +979,11 @@
   "title": "哪吒之魔童降世",
   "link": "酷播 Kubb (M3U8)",
   "http": 200,
-  "seconds": 117,
+  "seconds": 3,
   "log": [
    "25 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Len": {
   "module": "Len",
@@ -1094,11 +994,11 @@
   "title": "蜘蛛侠：崭新之日",
   "link": "冷映 Len (M3U8)",
   "http": 200,
-  "seconds": 138,
+  "seconds": 10,
   "log": [
    "61 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "LiveTv": {
   "module": "LiveTv",
@@ -1109,12 +1009,12 @@
   "title": "Anhui TV",
   "link": "直播 Live TV (M3U8)",
   "http": 200,
-  "seconds": 125,
+  "seconds": 3,
   "log": [
    "41 titles listed",
    "Ando TV: 1 link(s), none played. 直播 Live TV: UnknownHostException: play.kankanlive.com"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Microtv": {
   "module": "Microtv",
@@ -1124,13 +1024,12 @@
   "detail": "",
   "title": "Cyber Sarkar",
   "link": "MicroTV Shorts (VIDEO)",
-  "http": null,
-  "seconds": 98,
+  "http": 200,
+  "seconds": 4,
   "log": [
-   "site: InterruptedIOException: timeout",
    "51 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Movies321": {
   "module": "Movies321",
@@ -1141,21 +1040,21 @@
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 123,
+  "seconds": 40,
   "log": [
    "21 titles listed",
    "Avengers: Doomsday: no links found (https://321movies.xyz/watch/movie/1003596)",
    "Dune: Part Three: no links found (https://321movies.xyz/watch/movie/1170608)",
    "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH: no links found (https://321movies.xyz/watch/movie/1457866)",
    "The Hunger Games: Sunrise on the Reaping: no links found (https://321movies.xyz/watch/movie/1300968)",
-   "http: 200 GET https://db.wecollege.net/3/movie/1457866 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://321movies.xyz/api/player/subtitles?id=1457866&type=movie ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safar",
+   "http: 200 GET https://321movies.xyz/api/player/vixsrc-playlist?type=movie&id=1457866 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0",
+   "http: IOException GET https://db.wecollege.net/3/movie/1457866",
    "http: 200 GET https://db.wecollege.net/3/movie/1300968?append_to_response=credits,recommendations,similar,external_ids,videos ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/53",
    "http: 200 GET https://db.wecollege.net/3/movie/1300968 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
    "http: 200 GET https://321movies.xyz/api/player/vixsrc-playlist?type=movie&id=1300968 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0",
    "http: 200 GET https://321movies.xyz/api/player/subtitles?id=1300968&type=movie ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safar"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Moviesmod": {
   "module": "Moviesmod",
@@ -1166,7 +1065,7 @@
   "title": null,
   "link": null,
   "http": null,
-  "seconds": 21,
+  "seconds": 0,
   "log": [
    "site: UnknownHostException: moviesmod.free: nodename nor servname provided, or not known",
    "home 'Latest Released': UnknownHostException: moviesmod.free",
@@ -1180,33 +1079,34 @@
    "http: UnknownHostException GET https://moviesmod.free/movies/hollywood/",
    "http: UnknownHostException GET https://moviesmod.free/search/love/"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Movy": {
   "module": "Movy",
   "site": "https://www.movy.sx",
   "status": "up",
   "stage": "play",
-  "detail": "Dune: Part Three: no links found (https://www.movy.sx/movie/1170608)",
+  "detail": "Spider-Man: Brand New Day: no links found (https://www.movy.sx/movie/969681)",
   "title": null,
   "link": null,
   "http": null,
-  "seconds": 112,
+  "seconds": 1036,
   "log": [
    "site: UnknownHostException: www.movy.sx: nodename nor servname provided, or not known",
+   "home 'Trending': InterruptedIOException: timeout",
    "21 titles listed",
    "Avengers: Doomsday: no links found (https://www.movy.sx/movie/1003596)",
-   "Harry Potter: no links found (https://www.movy.sx/tv/224377?s=1&e=1)",
-   "The Hunger Games: Sunrise on the Reaping: no links found (https://www.movy.sx/movie/1300968)",
+   "Revenge: no links found (https://www.movy.sx/movie/1620334)",
    "Dune: Part Three: no links found (https://www.movy.sx/movie/1170608)",
-   "http: 403 GET https://api.wecollege.net/seed?mediaId=1170608 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://api.wecollege.net/seed?mediaId=1170608 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://api.wecollege.net/seed?mediaId=1170608 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://api.wecollege.net/seed?mediaId=1170608 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://api.wecollege.net/seed?mediaId=1170608 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 403 GET https://api.wecollege.net/seed?mediaId=1170608 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
+   "Spider-Man: Brand New Day: no links found (https://www.movy.sx/movie/969681)",
+   "http: 403 GET https://api.wecollege.net/seed?mediaId=969681 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 403 GET https://api.wecollege.net/seed?mediaId=969681 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 403 GET https://api.wecollege.net/seed?mediaId=969681 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 403 GET https://api.wecollege.net/seed?mediaId=969681 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 403 GET https://api.wecollege.net/seed?mediaId=969681 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 403 GET https://api.wecollege.net/seed?mediaId=969681 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Mujizy": {
   "module": "Mujizy",
@@ -1217,11 +1117,11 @@
   "title": "菲托·帕兹：歌中的世界",
   "link": "母鸡资源 Mujizy (M3U8)",
   "http": 200,
-  "seconds": 90,
+  "seconds": 3,
   "log": [
    "21 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Mvffm": {
   "module": "Mvffm",
@@ -1232,37 +1132,26 @@
   "title": "復仇者聯盟5：末日崛起",
   "link": "Movieffm (M3U8)",
   "http": 200,
-  "seconds": 99,
+  "seconds": 12,
   "log": [
    "42 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Myasiantv": {
   "module": "Myasiantv",
   "site": "https://ww19.myasiantv.es",
-  "status": "down",
-  "stage": "home",
-  "detail": "IllegalStateException: home page and search returned nothing",
-  "title": null,
-  "link": null,
-  "http": null,
-  "seconds": 55,
+  "status": "playable",
+  "stage": "done",
+  "detail": "",
+  "title": "The Kingmakers Episode 10",
+  "link": "KissCloud (M3U8)",
+  "http": 200,
+  "seconds": 7,
   "log": [
-   "site: NoRouteToHostException: No route to host",
-   "home 'Recently Drama': NoRouteToHostException: No route to host",
-   "home 'Thailand Dramas': NoRouteToHostException: No route to host",
-   "home 'Hong Kong Dramas': NoRouteToHostException: No route to host",
-   "search: NoRouteToHostException: No route to host",
-   "failed at home: IllegalStateException: home page and search returned nothing",
-   "http: NoRouteToHostException GET https://ww19.myasiantv.es/country/hong-kong/",
-   "http: 301 GET https://myasiantv.es/ ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: NoRouteToHostException GET https://ww1.myasiantv.es/",
-   "http: NoRouteToHostException GET https://ww19.myasiantv.es/?s=love",
-   "http: 301 GET https://myasiantv.es/ ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: NoRouteToHostException GET https://ww1.myasiantv.es/"
+   "25 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Nangua": {
   "module": "Nangua",
@@ -1270,39 +1159,35 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "新聊斋",
+  "title": "心诉",
   "link": "南瓜影视 Nangua (M3U8)",
   "http": 200,
-  "seconds": 92,
+  "seconds": 2,
   "log": [
    "70 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Nartodrama": {
   "module": "Nartodrama",
   "site": "https://narto-drama.com",
-  "status": "down",
-  "stage": "home",
-  "detail": "needs the app's WebView to verify (site HTTP no answer). IllegalStateException: home page and search returned nothing",
+  "status": "unverified",
+  "stage": "play",
+  "detail": "needs the app's WebView to verify (site HTTP 200). (Sulih suara) Evolusi Bermula dari Ular Licik: ErrorLoadingException: Narto Drama didn't open in the built-in browser; try again",
   "title": null,
   "link": null,
-  "http": null,
-  "seconds": 42,
+  "http": 200,
+  "seconds": 1,
   "log": [
-   "site: NoRouteToHostException: No route to host",
-   "home 'Featured': NoRouteToHostException: No route to host",
-   "home '#Romance': NoRouteToHostException: No route to host",
-   "home '#Revenge': NoRouteToHostException: No route to host",
-   "search: NoRouteToHostException: No route to host",
-   "failed at home: IllegalStateException: home page and search returned nothing",
-   "http: NoRouteToHostException GET https://narto-drama.com/",
-   "http: NoRouteToHostException GET https://narto-drama.com/featured?lang=en-US&page=1",
-   "http: NoRouteToHostException GET https://narto-drama.com/tag/romance?lang=en-US&page=1",
-   "http: NoRouteToHostException GET https://narto-drama.com/tag/revenge?lang=en-US&page=1",
-   "http: NoRouteToHostException GET https://narto-drama.com/search?q=love&lang=en-US&page=1"
+   "25 titles listed",
+   "(Sulih Suara) Ayah, Identitasmu Terungkap!: ErrorLoadingException: Narto Drama didn't open in the built-in browser; try again",
+   "(Sulih suara) Dunia Game Ini, Aku yang Berkuasa: ErrorLoadingException: Narto Drama didn't open in the built-in browser; try again",
+   "(Sulih suara) Dunia Hantu di Mataku Berbeda: ErrorLoadingException: Narto Drama didn't open in the built-in browser; try again",
+   "(Sulih suara) Evolusi Bermula dari Ular Licik: ErrorLoadingException: Narto Drama didn't open in the built-in browser; try again",
+   "http: 200 GET https://narto-drama.com/ ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36]",
+   "http: 200 GET https://narto-drama.com/featured?lang=en-US&page=1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Nbyy": {
   "module": "Nbyy",
@@ -1313,11 +1198,11 @@
   "title": "驱魔人：殉道者",
   "link": "泥巴影院 Nbyy (M3U8)",
   "http": 200,
-  "seconds": 105,
+  "seconds": 7,
   "log": [
    "49 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Ncat": {
   "module": "Ncat",
@@ -1327,13 +1212,12 @@
   "detail": "",
   "title": "以他人之名",
   "link": "网飞猫 Ncat (M3U8)",
-  "http": null,
-  "seconds": 105,
+  "http": 200,
+  "seconds": 4,
   "log": [
-   "site: ConnectionShutdownException: null",
    "9 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Netflixgc": {
   "module": "Netflixgc",
@@ -1344,11 +1228,11 @@
   "title": "弗兰肯斯坦",
   "link": "奈飞工厂 Netflixgc (M3U8)",
   "http": 200,
-  "seconds": 112,
+  "seconds": 11,
   "log": [
    "8 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Olevod": {
   "module": "Olevod",
@@ -1358,13 +1242,12 @@
   "detail": "",
   "title": "孤注一掷",
   "link": "欧乐影院 Olevod (M3U8)",
-  "http": null,
-  "seconds": 118,
+  "http": 200,
+  "seconds": 7,
   "log": [
-   "site: InterruptedIOException: timeout",
    "21 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "OneTouchTV": {
   "module": "OneTouchTV",
@@ -1375,11 +1258,11 @@
   "title": "Sword & Silence",
   "link": "OneTouchTV Asia (M3U8)",
   "http": 200,
-  "seconds": 91,
+  "seconds": 3,
   "log": [
    "7 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Onepace": {
   "module": "Onepace",
@@ -1390,11 +1273,11 @@
   "title": "One Pace: Romance Dawn",
   "link": "One Pace CS (VIDEO)",
   "http": 200,
-  "seconds": 113,
+  "seconds": 4,
   "log": [
    "38 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Oploverz": {
   "module": "Oploverz",
@@ -1405,12 +1288,12 @@
   "title": "Diamond no Ace Season 4: Act II Part 2",
   "link": "Oploverz (VIDEO)",
   "http": 200,
-  "seconds": 104,
+  "seconds": 13,
   "log": [
    "24 titles listed",
    "Dragon Ball Super: Beerus: no links found (https://oploverz.xin/series/dragon-ball-super-beerus/episode/1)"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Qwfilm": {
   "module": "Qwfilm",
@@ -1421,7 +1304,7 @@
   "title": null,
   "link": null,
   "http": 403,
-  "seconds": 140,
+  "seconds": 961,
   "log": [
    "home '七味推荐': TimeoutCancellationException: Timed out waiting for 90000 ms",
    "home '最新电影': TimeoutCancellationException: Timed out waiting for 90000 ms",
@@ -1434,7 +1317,7 @@
    "http: IOException GET https://www.qwfilm.com/ms/1--hits------1---.html",
    "http: IOException GET https://www.qwfilm.com/vs/%E7%88%B1----------1---.html"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Reelfren": {
   "module": "Reelfren",
@@ -1442,14 +1325,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "The High School Omega is the War Alpha from 100 Years Ago",
-  "link": "ReelFren Shorts (M3U8)",
+  "title": "I CAN HEAR MY BOSS'S THOUGHTS!",
+  "link": "ReelFren Shorts (VIDEO)",
   "http": 403,
-  "seconds": 81,
+  "seconds": 1,
   "log": [
    "41 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Rivestream": {
   "module": "Rivestream",
@@ -1460,7 +1343,7 @@
   "title": null,
   "link": null,
   "http": 403,
-  "seconds": 61,
+  "seconds": 0,
   "log": [
    "home 'Trending Movies': ErrorLoadingException: Rivestream API error 403",
    "home 'Trending TV': ErrorLoadingException: Rivestream API error 403",
@@ -1469,54 +1352,62 @@
    "failed at home: IllegalStateException: home page and search returned nothing",
    "http: 403 GET https://www.rivestream.app/ ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36]",
    "http: 403 GET https://www.rivestream.app/ ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36]",
-   "http: 403 GET https://www.rivestream.app/api/backendfetch?requestID=trendingMovie&language=en-US&page=1&secretKey=6Sisb6mVhMuLoIWGvLXuSZi5&proxyMode=noProxy ua=[Mozilla/5.0 (Windows NT 1",
-   "http: 403 GET https://www.rivestream.app/api/backendfetch?requestID=trendingTv&language=en-US&page=1&secretKey=6Sisb6mVhMuLoIWGvLXuSZi5&proxyMode=noProxy ua=[Mozilla/5.0 (Windows NT 10.0",
-   "http: 403 GET https://www.rivestream.app/api/backendfetch?requestID=latestMovie&language=en-US&page=1&secretKey=6Sisb6mVhMuLoIWGvLXuSZi5&proxyMode=noProxy ua=[Mozilla/5.0 (Windows NT 10.",
-   "http: 403 GET https://www.rivestream.app/api/backendfetch?requestID=searchMulti&query=love&language=en-US&page=1&secretKey=bA52IJHZmxRtTOIaVTTFoYFR&proxyMode=noProxy ua=[Mozilla/5.0 (Win"
+   "http: 403 GET https://www.rivestream.app/api/backendfetch?requestID=trendingMovie&language=en-US&page=1&secretKey=6ZuGi6J_Fx9E0m65HQ4F21AC&proxyMode=noProxy ua=[Mozilla/5.0 (Windows NT 1",
+   "http: 403 GET https://www.rivestream.app/api/backendfetch?requestID=trendingTv&language=en-US&page=1&secretKey=6ZuGi6J_Fx9E0m65HQ4F21AC&proxyMode=noProxy ua=[Mozilla/5.0 (Windows NT 10.0",
+   "http: 403 GET https://www.rivestream.app/api/backendfetch?requestID=latestMovie&language=en-US&page=1&secretKey=6ZuGi6J_Fx9E0m65HQ4F21AC&proxyMode=noProxy ua=[Mozilla/5.0 (Windows NT 10.",
+   "http: 403 GET https://www.rivestream.app/api/backendfetch?requestID=searchMulti&query=love&language=en-US&page=1&secretKey=-m5YfuCmYNspU6Ul3quhAS2X&proxyMode=noProxy ua=[Mozilla/5.0 (Win"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Rivo": {
   "module": "Rivo",
   "site": "https://rivo.st",
   "status": "unverified",
   "stage": "play",
-  "detail": "needs the app's WebView to verify (site HTTP 200). Digger: no links found (https://rivo.st/watch/movie/1248832)",
+  "detail": "needs the app's WebView to verify (site HTTP 200). The Odyssey: no links found (https://rivo.st/watch/movie/1368337)",
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 77,
+  "seconds": 4,
   "log": [
    "21 titles listed",
    "Avengers: Doomsday: no links found (https://rivo.st/watch/movie/1003596)",
    "Dune: Part Three: no links found (https://rivo.st/watch/movie/1170608)",
-   "The Hunger Games: Sunrise on the Reaping: no links found (https://rivo.st/watch/movie/1300968)",
-   "Digger: no links found (https://rivo.st/watch/movie/1248832)",
+   "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH: no links found (https://rivo.st/watch/movie/1457866)",
+   "The Odyssey: no links found (https://rivo.st/watch/movie/1368337)",
    "http: 200 GET https://rivo.st/ ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36]",
    "http: 200 GET https://rivo.st/api/media/movie/trending?page=1 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36]",
    "http: 200 GET https://rivo.st/api/details/movie/1003596 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36]",
    "http: 200 GET https://rivo.st/api/details/movie/1170608 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36]",
-   "http: 200 GET https://rivo.st/api/details/movie/1300968 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36]",
-   "http: 200 GET https://rivo.st/api/details/movie/1248832 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36]"
+   "http: 200 GET https://rivo.st/api/details/movie/1457866 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36]",
+   "http: 200 GET https://rivo.st/api/details/movie/1368337 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36]"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Shahiidanime": {
   "module": "Shahiidanime",
   "site": "https://shahiid-anime.net",
-  "status": "playable",
-  "stage": "done",
-  "detail": "",
-  "title": "Spirit Circle مترجم",
-  "link": "Okru (VIDEO)",
+  "status": "up",
+  "stage": "play",
+  "detail": "Dengeki Daisy مترجم: SocketTimeoutException: timeout",
+  "title": null,
+  "link": null,
   "http": 200,
-  "seconds": 88,
+  "seconds": 981,
   "log": [
    "55 titles listed",
-   "Kakunaru Ue wa مترجم: no episodes",
-   "Kininatteru Hito ga Otoko ja Nakatta مترجم: no episodes"
+   "Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made مترجم: no episodes",
+   "Shishite Ikiru SSS-kyuu Hunter مترجم: no episodes",
+   "Sekiro: No Defeat (TV) مترجم: SocketTimeoutException: timeout",
+   "Dengeki Daisy مترجم: SocketTimeoutException: timeout",
+   "http: 200 GET https://shahiid-anime.net/series/zatsuyou-fuyo-jutsushi-ga-jibun-no-saikyou-ni-kizuku-made/ ua=[Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrom",
+   "http: 200 GET https://shahiid-anime.net/seasons/zatsuyou-fuyo-jutsushi-ga-jibun-no-saikyou-ni-kizuku-made/ ua=[Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chro",
+   "http: 200 GET https://shahiid-anime.net/series/shishite-ikiru-sss-kyuu-hunter/ ua=[Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.3",
+   "http: 200 GET https://shahiid-anime.net/seasons/shishite-ikiru-sss-kyuu-hunter/ ua=[Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.",
+   "http: SocketTimeoutException GET https://shahiid-anime.net/series/sekiro-no-defeat/",
+   "http: SocketTimeoutException GET https://shahiid-anime.net/series/dengeki-daisy/"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "StreamPlay": {
   "module": "StreamPlay",
@@ -1524,14 +1415,14 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "Harry Potter",
-  "link": "Cinejoy CS (M3U8)",
+  "title": "The Hunger Games: Sunrise on the Reaping",
+  "link": "Crackle (M3U8)",
   "http": 200,
-  "seconds": 114,
+  "seconds": 17,
   "log": [
    "21 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Suikan": {
   "module": "Suikan",
@@ -1542,11 +1433,11 @@
   "title": "两京十五日",
   "link": "随便看 Suikan (M3U8)",
   "http": 200,
-  "seconds": 81,
+  "seconds": 9,
   "log": [
    "7 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Trjvod": {
   "module": "Trjvod",
@@ -1557,21 +1448,21 @@
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 85,
+  "seconds": 3,
   "log": [
    "12 titles listed",
    "斗破苍穹 年番: no links found (https://www.trjvod.com/index.php/vod/detail/id/320.html#ep=%E6%80%BB%E7%BB%93%E7%AF%87%E4%B8%8B&nid=1)",
    "我们的蓝调时光: no links found (https://www.trjvod.com/index.php/vod/detail/id/223164.html#ep=1&nid=1)",
    "师兄啊师兄: no links found (https://www.trjvod.com/index.php/vod/detail/id/347.html#ep=1&nid=1)",
    "无声的回响: no links found (https://www.trjvod.com/index.php/vod/detail/id/221682.html#ep=1&nid=1)",
-   "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/221682/sid/1/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0",
    "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/221682/sid/4/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0",
    "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/221682/sid/7/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0",
-   "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/221682/sid/5/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0",
    "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/221682/sid/9/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0",
+   "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/221682/sid/1/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0",
+   "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/221682/sid/5/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0",
    "http: 403 GET https://www.trjvod.com/index.php/vod/play/id/221682/sid/3/nid/1.html ua=[Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Twitch": {
   "module": "Twitch",
@@ -1582,11 +1473,11 @@
   "title": "BLASTPremier · HIGHLIGHTS RERUN: Best BLAST Counter-Strike Matches of 2026",
   "link": "Twitch (M3U8)",
   "http": 200,
-  "seconds": 79,
+  "seconds": 3,
   "log": [
    "24 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Uhdmovies": {
   "module": "Uhdmovies",
@@ -1597,7 +1488,7 @@
   "title": null,
   "link": null,
   "http": null,
-  "seconds": 40,
+  "seconds": 1,
   "log": [
    "site: UnknownHostException: uhdmovies.ceo: nodename nor servname provided, or not known",
    "home 'Movies': UnknownHostException: uhdmovies.ceo",
@@ -1611,7 +1502,7 @@
    "http: UnknownHostException GET https://uhdmovies.ceo/web-series/",
    "http: UnknownHostException GET https://uhdmovies.ceo/search/love"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Uvod": {
   "module": "Uvod",
@@ -1622,36 +1513,36 @@
   "title": "2022央视春节联欢晚会",
   "link": "优视频 UVOD (M3U8)",
   "http": 200,
-  "seconds": 90,
+  "seconds": 5,
   "log": [
    "7 titles listed"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Vegaplay": {
   "module": "Vegaplay",
   "site": "https://vegaplay.im",
   "status": "up",
   "stage": "play",
-  "detail": "Cosmic Samson: no links found (https://vegaplay.im/watch/tt39139918)",
+  "detail": "Cosmic Samson: InterruptedIOException: timeout",
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 84,
+  "seconds": 998,
   "log": [
    "33 titles listed",
    "Avengers: Doomsday - V4HDCam: no links found (https://vegaplay.im/watch/tt21357150)",
-   "King - HDCamv2: no links found (https://vegaplay.im/watch/tt28228084)",
-   "G.O.A.T: no links found (https://vegaplay.im/watch/tt27730178)",
-   "Cosmic Samson: no links found (https://vegaplay.im/watch/tt39139918)",
+   "King - v3HDCam: no links found (https://vegaplay.im/watch/tt28228084)",
+   "G.O.A.T: InterruptedIOException: timeout",
+   "Cosmic Samson: InterruptedIOException: timeout",
+   "http: 200 GET https://vegaplay.im/watch/tt21357150 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
+   "http: 200 GET https://vegaplay.im/watch/tt21357150 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
    "http: 200 GET https://vegaplay.im/watch/tt28228084 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
    "http: 200 GET https://vegaplay.im/watch/tt28228084 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
    "http: 200 GET https://vegaplay.im/watch/tt27730178 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://vegaplay.im/watch/tt27730178 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://vegaplay.im/watch/tt39139918 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]",
-   "http: 200 GET https://vegaplay.im/watch/tt39139918 ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36]"
+   "http: SocketTimeoutException GET https://vegaplay.im/watch/tt39139918"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Xgshort": {
   "module": "Xgshort",
@@ -1662,7 +1553,7 @@
   "title": null,
   "link": null,
   "http": 200,
-  "seconds": 28,
+  "seconds": 1,
   "log": [
    "home '推荐': ErrorLoadingException: 西瓜短剧没有在内置浏览器里打开，请稍后再试",
    "home '短剧': ErrorLoadingException: 西瓜短剧没有在内置浏览器里打开，请稍后再试",
@@ -1671,7 +1562,7 @@
    "failed at home: IllegalStateException: home page and search returned nothing",
    "http: 200 GET https://www.xgshort.com/ ua=[Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36]"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Xiaobao": {
   "module": "Xiaobao",
@@ -1682,7 +1573,7 @@
   "title": null,
   "link": null,
   "http": null,
-  "seconds": 17,
+  "seconds": 0,
   "log": [
    "site: UnknownHostException: www.xiaobaotv.com: nodename nor servname provided, or not known",
    "home '电影 · 热播': UnknownHostException: www.xiaobaotv.com",
@@ -1696,7 +1587,7 @@
    "http: UnknownHostException GET https://www.xiaobaotv.com/vod/show/by/time/id/1.html",
    "http: UnknownHostException GET https://www.xiaobaotv.com/search/page/1/wd/%E7%88%B1.html"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
  "Zxcstream": {
   "module": "Zxcstream",
@@ -1704,15 +1595,15 @@
   "status": "playable",
   "stage": "done",
   "detail": "",
-  "title": "The Hunger Games: Sunrise on the Reaping",
+  "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
   "link": "ZXCStream CS (M3U8)",
   "http": 200,
-  "seconds": 38,
+  "seconds": 7,
   "log": [
    "21 titles listed",
    "Avengers: Doomsday: no links found (https://zxcstream.com/watch/movie/1003596)",
    "Dune: Part Three: no links found (https://zxcstream.com/watch/movie/1170608)"
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  }
 }
