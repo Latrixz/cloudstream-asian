@@ -1,26 +1,16 @@
-🩺 Source check 2026-12-30
-✅ 73 play · 🟡 7 unverified · ⚠️ 9 no video · ❌ 5 down
+🩺 Source check 2026-12-31
+✅ 71 play · 🟡 9 unverified · ⚠️ 10 no video · ❌ 6 down
 
 Newly broken:
-⚠️ DramaDünyam Filipino: Lumuhod ang Mapagmataas Kong Manugang: no links found (https://dramadunyam.com/play/954188/1)
-⚠️ 4KHDHub CS: The Trust: 5 link(s), none played. 4KHDHub CS: video HTTP 401
-⚠️ شاهد أنمي Shahiid Anime: Dengeki Daisy مترجم: SocketTimeoutException: timeout
+❌ AniZone CS: IllegalStateException: home page and search returned nothing
+⚠️ DramaDünyam Русский: Нежданный развод: no links found (https://dramadunyam.com/play/980871508189/1)
+⚠️ DramaDünyam ไทย: ถอนทัพพนักงานแสนคน: no links found (https://dramadunyam.com/play/896633958001/1)
+⚠️ DramaDünyam Tiếng Việt: Rơi Vào Vòng Tay Anh Ta: no links found (https://dramadunyam.com/play/977108/1)
 
 Working again:
-✅ AniKoto CS
-✅ Avple
-✅ Cableav
-✅ DramaDünyam Melayu
-✅ DramaDünyam Português
-✅ DramaDünyam Русский
-✅ DramaDünyam ไทย
-✅ DramaDünyam Tiếng Việt
-✅ FrameXTV
-✅ Kissasian
-✅ Kisskh Asia
-✅ MyAsianTV
-✅ Narto Drama Shorts
+✅ 4KHDHub CS
+✅ KickAssAnime CS
 
-Still broken: Animenosub CS, FlixVision, 剧迷 Gimy, KickAssAnime CS, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
+Still broken: Animenosub CS, DramaDünyam Filipino, FlixVision, 剧迷 Gimy, MoviesMod CS, Movy, Rivestream, شاهد أنمي Shahiid Anime, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
