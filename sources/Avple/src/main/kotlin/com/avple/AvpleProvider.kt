@@ -116,7 +116,11 @@ class AvpleProvider : MainAPI() {
     override suspend fun load(url: String): LoadResponse {
         val v = page(url).get("instance")?.takeIf { it.has("_id") } ?: throw ErrorLoadingException("Video not found")
         if (excluded(v)) throw ErrorLoadingException("Not offered here")
-        return newMovieLoadResponse(v.text("title") ?: "Avple", url, TvType.NSFW, url) {
+        // The play path and its source type travel with the video, so pressing play needs no second page load
+        // (each Avple page waits on its Cloudflare check).
+        val play = v.text("play")
+        val data = if (play != null) "$DATA_TAG${v.get("play_source_type")?.asInt() ?: 0}|$play" else url
+        return newMovieLoadResponse(v.text("title") ?: "Avple", url, TvType.NSFW, data) {
             posterUrl = v.text("img_normal") ?: v.text("img_preview")
             tags = listOfNotNull(v.text("code")) + v.get("acters")?.mapNotNull { it.asText().ifBlank { null } }.orEmpty() +
                 v.get("tags")?.mapNotNull { it.asText().ifBlank { null } }.orEmpty()
@@ -133,10 +137,15 @@ class AvpleProvider : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
-        val v = page(data).get("instance") ?: return false
-        if (excluded(v)) return false
-        val play = v.text("play") ?: return false
-        val urls = streams(v.get("play_source_type")?.asInt() ?: 0, play)
+        val urls = if (data.startsWith(DATA_TAG)) {
+            val rest = data.removePrefix(DATA_TAG)
+            streams(rest.substringBefore('|').toIntOrNull() ?: 0, rest.substringAfter('|'))
+        } else {
+            // A video saved before this version: its page is read for the play path.
+            val v = page(data).get("instance") ?: return false
+            if (excluded(v)) return false
+            streams(v.get("play_source_type")?.asInt() ?: 0, v.text("play") ?: return false)
+        }
         urls.forEachIndexed { i, u ->
             callback(
                 newExtractorLink(name, if (i == 0) name else "$name (mirror $i)", u, if (u.contains(".m3u8")) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO) {
@@ -163,6 +172,7 @@ class AvpleProvider : MainAPI() {
     private fun JsonNode.text(key: String): String? = get(key)?.takeIf { !it.isNull }?.asText()?.trim()?.ifBlank { null }
 
     companion object {
+        private const val DATA_TAG = "avple-play:"
         /** Tags left out: self-shot, hidden-camera and leaked kinds, and FC2PPV. */
         private val EXCLUDED = setOf("國產自拍", "国产自拍", "探花", "自拍流出", "素人自拍", "偷拍", "FC2PPV", "FC2")
         private val HOSTS = listOf("99fnq", "d862cp", "q2cyl7")
