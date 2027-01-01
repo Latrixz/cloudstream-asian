@@ -276,11 +276,16 @@ class CsBrowse private constructor(
         try {
             Handler(Looper.getMainLooper()).postDelayed({
                 try {
-                    val field = com.lagradost.cloudstream3.ui.APIRepository::class.java.getDeclaredField("cache")
+                    // Looked up by name while the app runs: newer CloudStream libraries dropped APIRepository
+                    // (2027-01-01), and naming it in code stopped every source from building.
+                    val repo = Class.forName("com.lagradost.cloudstream3.ui.APIRepository")
+                    val field = repo.getDeclaredField("cache")
                     field.isAccessible = true
                     val cache = field.get(null) as? MutableList<*> ?: return@postDelayed
                     val ours = cache.toList().filter { entry ->
-                        (entry as? com.lagradost.cloudstream3.ui.APIRepository.Companion.SavedLoadResponse)?.response?.url == url
+                        val response = entry?.javaClass?.methods?.firstOrNull { it.name == "getResponse" && it.parameterTypes.isEmpty() }
+                            ?.invoke(entry) as? LoadResponse
+                        response?.url == url
                     }
                     if (ours.isNotEmpty()) cache.removeAll(ours.toSet())
                 } catch (e: Throwable) {
