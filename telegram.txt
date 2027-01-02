@@ -1,15 +1,9 @@
-🩺 Source check 2027-01-01
-✅ 75 play · 🟡 8 unverified · ⚠️ 6 no video · ❌ 7 down
-
-Newly broken:
-❌ 华视界 Haotv: IllegalStateException: home page and search returned nothing
+🩺 Source check 2027-01-02
+✅ 76 play · 🟡 8 unverified · ⚠️ 5 no video · ❌ 7 down
 
 Working again:
-✅ DramaDünyam Русский
-✅ DramaDünyam ไทย
-✅ DramaDünyam Tiếng Việt
-✅ شاهد أنمي Shahiid Anime
+✅ DramaDünyam Filipino
 
-Still broken: Animenosub CS, AniZone CS, DramaDünyam Filipino, FlixVision, 剧迷 Gimy, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
+Still broken: Animenosub CS, AniZone CS, FlixVision, 剧迷 Gimy, 华视界 Haotv, MoviesMod CS, Movy, Rivestream, 唐人街 Trjvod, UHDMovies CS, VegaPlay, 小宝影院 Xiaobao
 
 https://github.com/Latrixz/cloudstream-asian/blob/watch/README.md
